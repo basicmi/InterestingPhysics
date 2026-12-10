@@ -59,7 +59,7 @@ function route() {
     return;
   }
   const n = notes[i], next = notes[i + 1];
-  panel.innerHTML = `<div class="reading"><div class="body"><p class="kicker">问题手记　/　讲稿 ${n.time}</p><h2 tabindex="-1">${n.title}</h2><p>${n.scene}</p><h3>物理解释</h3><p>${n.model}</p><h3>先做个预测</h3><p>${n.try}</p>${n.id === "orbit" ? '<button id="to-orbit" type="button">使用轨道实验台 ↓</button>' : n.id === "magnets" ? '<a class="next" href="#top">试试双磁铁实验台 ↑</a>' : ''}<details><summary>查看推演</summary><p>${n.answer}</p></details>${n.deeper ? `<h3>再追问一层</h3><p>${n.deeper}</p>` : ""}${n.research ? `<h3>怎样研究它？</h3><p>${n.research}</p>` : ""}${n.ref ? `<p><a class="next" href="${n.ref[0]}">${n.ref[1]} ↗</a></p>` : ""}<a class="next" href="${next ? '#' + next.id : '#questions'}">${next ? '下一问 · ' + next.title : '返回问题手记'} →</a></div></div>`;
+  panel.innerHTML = `<div class="reading"><div class="body"><p class="kicker">问题手记　/　讲稿 ${n.time}</p><h2 tabindex="-1">${n.title}</h2><p>${n.scene}</p><h3>物理解释</h3><p>${n.model}</p><h3>先做个预测</h3><p>${n.try}</p>${n.id === "orbit" ? '<button id="to-orbit" type="button">使用轨道实验台 ↓</button>' : n.id === "magnets" ? '<a class="next" href="#magnet-lab">试试双磁铁实验台 ↓</a>' : ''}<details><summary>查看推演</summary><p>${n.answer}</p></details>${n.deeper ? `<h3>再追问一层</h3><p>${n.deeper}</p>` : ""}${n.research ? `<h3>怎样研究它？</h3><p>${n.research}</p>` : ""}${n.ref ? `<p><a class="next" href="${n.ref[0]}">${n.ref[1]} ↗</a></p>` : ""}<a class="next" href="${next ? '#' + next.id : '#questions'}">${next ? '下一问 · ' + next.title : '返回问题手记'} →</a></div></div>`;
   $("#to-orbit")?.addEventListener("click", () => { $("#orbit-lab").scrollIntoView(); $("#speed").focus({preventScroll:true}); });
   panel.scrollIntoView();
   panel.querySelector("h2").focus({preventScroll:true});
@@ -105,3 +105,17 @@ $("#flip").addEventListener("click", () => {
   updateMagnets();
 });
 updateMagnets();
+
+const currentButtons = document.querySelectorAll("[data-current]");
+for (const button of currentButtons) {
+  button.addEventListener("click", () => {
+    const current = Number(button.dataset.current);
+    $("#needle").style.transform = "rotate(" + (-45 * current) + "deg)";
+    $("#compass-result").textContent = current === 0
+      ? "电路断开，针的北端指向地磁北方。"
+      : current > 0 ? "电流向北，针的北端偏向西北。" : "电流向南，针的北端偏向东北。";
+    for (const option of currentButtons) {
+      option.setAttribute("aria-pressed", String(option === button));
+    }
+  });
+}
