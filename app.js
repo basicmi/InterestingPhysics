@@ -1,9 +1,9 @@
-const notes = [
+const gravityNotes = [
   {
     id: "orbit", mark: "◌", time: "09:10 · 第 6 章", title: "月亮为何落不到地上？", intro: "把抛石子的弧线延长，一直延长到地球另一边。",
     scene: "想象在无空气的星球上，从高处水平抛出石子。第一秒内，石子偏离水平直线；与此同时，球形地面也偏离这条直线。哪一个弯得更快？",
     model: "在圆轨道半径 r 处，引力提供向心加速度，GM/r² = v²/r，所以圆轨道速度 v圆 = √(GM/r)。轨道上的卫星每一刻都在改变速度方向，即使它与地心的距离保持不变。月球的真实轨道接近椭圆。",
-    try: "回到页首实验台。先猜测，再把速度依次调到 0.55、1.00 和 1.42 倍圆轨道速度。哪一条轨迹碰到表面，哪一条能一直远去？",
+    try: "使用本课的轨道实验台。先猜测，再把速度依次调到 0.55、1.00 和 1.42 倍圆轨道速度。哪一条轨迹碰到表面，哪一条能一直远去？",
     answer: "在图示发射高度，0.55 倍的轨迹与地面相交；1.00 倍形成圆轨道；达到 √2 倍时，总机械能达到逃逸阈值。虚线表示发射半径处的参考圆。模型只含球对称天体的引力，忽略大气、自转和其他天体。"
   }, {
     id: "lift", mark: "↧", time: "19:36 · 第 11 章", title: "电梯里的秤在测什么？", intro: "关上门，能凭脚底的感觉区分火箭和地面吗？",
@@ -20,7 +20,7 @@ const notes = [
   }, {
     id: "tide", mark: "↔", time: "31:02 · 第 17 章", title: "在失重中还能测到引力吗？", intro: "释放两颗小球，观察它们之间的距离。",
     scene: "一个足够宽的自由落体舱里，两颗小球在同一高度并排释放，初始相对速度为零。每颗球都自由下落。若能测到极小的变化，它们之间的横向距离会怎样？",
-    model: "地球两侧附近的引力方向都指向地心。并排的球沿略微会聚的方向落下；若把球上下排开，下方的小球反而落得更快。自由落体能消去一点处的重力感，却留下这种相对加速度，称为潮汐效应。",
+    model: "两个小球所处位置的引力方向都指向地心。并排的球沿略微会聚的方向落下；若把球上下排开，下方的小球反而落得更快。自由落体能消去一点处的重力感，却留下这种相对加速度，称为潮汐效应。",
     try: "在球对称天体外，两球沿径向相隔很短距离 L，离地心约 r。若整套实验移到 2r，径向相对加速度约变成多少？",
     answer: "对 GM/r² 做一阶展开，径向加速度差的大小约为 2GML/r³。距离加倍后变为八分之一。单颗球的引力加速度则变为四分之一。"
   }, {
@@ -38,18 +38,29 @@ const notes = [
   }
 ];
 const $ = selector => document.querySelector(selector);
-$("#cards").innerHTML = notes.map(n => `<a class="card" href="#${n.id}"><span class="glyph" aria-hidden="true">${n.mark}</span><strong>${n.title}</strong><p>${n.intro}</p><span class="time">${n.time}　↗</span></a>`).join("");
+const groups = [
+  ["手上与脚下", everydayNotes.slice(0, 3)],
+  ["从苹果到夜空", everydayNotes.slice(3)],
+  ["从抛石子到时空", gravityNotes]
+];
+const notes = [...everydayNotes, ...gravityNotes];
+function card(n) {
+  return `<a class="card" href="#${n.id}"><span class="glyph" aria-hidden="true">${n.mark}</span><strong>${n.title}</strong><p>${n.intro}</p><span class="time">${n.time}　↗</span></a>`;
+}
+$("#cards").innerHTML = groups.map(([name, lessons]) => `<section class="shelf"><h3>${name}</h3><div class="card-grid">${lessons.map(card).join("")}</div></section>`).join("");
 function route() {
   const i = notes.findIndex(n => "#" + n.id === location.hash);
   const panel = $("#lesson");
   panel.hidden = i < 0;
+  $("#orbit-lab").hidden = notes[i]?.id !== "orbit";
   if (i < 0) {
     const target = document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView();
     return;
   }
   const n = notes[i], next = notes[i + 1];
-  panel.innerHTML = `<div class="reading"><div class="body"><p class="kicker">问题手记　/　讲稿 ${n.time}</p><h2 tabindex="-1">${n.title}</h2><p>${n.scene}</p><h3>物理解释</h3><p>${n.model}</p><h3>先做个预测</h3><p>${n.try}</p>${i === 0 ? '<p><a class="next" href="#top">打开轨道实验台 ↑</a></p>' : ''}<details><summary>查看推演</summary><p>${n.answer}</p></details><a class="next" href="${next ? '#' + next.id : '#questions'}">${next ? '下一问 · ' + next.title : '返回问题手记'} →</a></div></div>`;
+  panel.innerHTML = `<div class="reading"><div class="body"><p class="kicker">问题手记　/　讲稿 ${n.time}</p><h2 tabindex="-1">${n.title}</h2><p>${n.scene}</p><h3>物理解释</h3><p>${n.model}</p><h3>先做个预测</h3><p>${n.try}</p>${n.id === "orbit" ? '<button id="to-orbit" type="button">使用轨道实验台 ↓</button>' : n.id === "magnets" ? '<a class="next" href="#top">试试双磁铁实验台 ↑</a>' : ''}<details><summary>查看推演</summary><p>${n.answer}</p></details>${n.deeper ? `<h3>再追问一层</h3><p>${n.deeper}</p>` : ""}${n.research ? `<h3>怎样研究它？</h3><p>${n.research}</p>` : ""}${n.ref ? `<p><a class="next" href="${n.ref[0]}">${n.ref[1]} ↗</a></p>` : ""}<a class="next" href="${next ? '#' + next.id : '#questions'}">${next ? '下一问 · ' + next.title : '返回问题手记'} →</a></div></div>`;
+  $("#to-orbit")?.addEventListener("click", () => { $("#orbit-lab").scrollIntoView(); $("#speed").focus({preventScroll:true}); });
   panel.scrollIntoView();
   panel.querySelector("h2").focus({preventScroll:true});
 }
@@ -75,3 +86,22 @@ function drawOrbit() {
 }
 $("#speed").addEventListener("input", drawOrbit);
 drawOrbit();
+
+let opposite = false;
+function updateMagnets() {
+  const r = Number($("#distance").value) / 100;
+  $("#separation").textContent = r.toFixed(2) + " × 初始中心距";
+  const poles = $("#right-magnet").children;
+  poles[0].textContent = opposite ? "S" : "N";
+  poles[1].textContent = opposite ? "N" : "S";
+  for (const pole of poles) pole.className = pole.textContent === "N" ? "north" : "south";
+  $(".pair").style.width = (43 * r) + "%";
+  $("#forces").textContent = opposite ? "→　相吸　←" : "←　相斥　→";
+  $("#reading").textContent = (opposite ? "吸力" : "斥力") + "　" + (r ** -4).toFixed(4);
+}
+$("#distance").addEventListener("input", updateMagnets);
+$("#flip").addEventListener("click", () => {
+  opposite = !opposite;
+  updateMagnets();
+});
+updateMagnets();
