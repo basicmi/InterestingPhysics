@@ -1,0 +1,11 @@
+.story-page .chapter-bench {background:#f6f3e9;color:#163b3b;padding:clamp(16px,4vw,32px);border-radius:6px;border-top:4px solid #b7955e;margin:28px 0;scroll-margin-top:5rem;color-scheme:light}
+.story-page .chapter-bench h2 {color:#173837;margin:0 0 .5rem}
+.story-page .chapter-bench p {color:#294544;line-height:1.75;margin:.7rem 0}
+.chapter-bench figure {margin:1.1rem 0}.chapter-bench svg {display:block;width:100%;max-height:320px;background:#e9ebe2;border:1px solid #bcc9be;border-radius:4px;color:#213e3a}
+.chapter-bench svg text {font:12px system-ui,sans-serif;fill:currentColor}.chapter-bench figcaption {font-size:.88rem;line-height:1.6;color:#4d6259;margin-top:.55rem}
+.bench-controls {display:grid;gap:.7rem}.bench-controls fieldset {border:0;padding:0;margin:0;min-width:0}.bench-controls legend {margin-bottom:.3rem}.bench-controls fieldset label {display:inline-flex;align-items:center;padding:.4rem .55rem .4rem 0}
+.chapter-bench input {accent-color:#215f57}.chapter-bench .bench-range {display:grid;grid-template-columns:1fr auto;align-items:center;gap:.35rem}.bench-range span {font-variant-numeric:tabular-nums}.chapter-bench input[type=range] {width:100%;grid-column:1/-1;min-height:30px;margin:0}
+.bench-controls button {font:inherit;color:#23453e;background:#fafaf4;border:1px solid #758b80;border-radius:.35rem;min-height:40px;padding:.4rem .8rem;cursor:pointer}.bench-controls button[type=reset]{justify-self:start;background:transparent}.bench-actions {display:flex;flex-wrap:wrap;gap:.4rem}.chapter-bench :focus-visible{outline:3px solid #236c95;outline-offset:2px}
+.chapter-bench p.bench-reading {padding:.6rem .8rem;background:#e3ebe0;border-left:3px solid #347268;font-weight:600;font-variant-numeric:tabular-nums}.chapter-bench details {margin-top:1rem}.chapter-bench summary {cursor:pointer;color:#254e47}.book-toc a.bench-link {font-size:.88em;text-decoration:underline;color:#bbd9c2;margin-left:.35em}
+.chapter-bench input[type=radio] {width:1.1rem;height:1.1rem;margin:0 .35rem 0 0;flex:none}.chapter-bench fieldset label{min-height:42px;cursor:pointer}
+.chapter-bench details {background:#edeedf;border-color:#839578}.chapter-bench details summary {color:#254e47}
