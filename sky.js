@@ -18,6 +18,62 @@
     return svg;
   }
   const labs={
+    'cosmic-rays'(i,second) {
+      const height=['地面','至 200','200–500','500–1000','1000–2000','2000–3000','3000–4000','4000–5200'];
+      const q=second?[11.8,11.1,10.4,10.3,12.1,13.5,16.5,27.2]:[16.3,15.4,15.5,15.6,15.9,17.3,19.8,34.4];
+      const counts=second?[20,12,6,4,8,1,1,2]:[18,13,6,3,7,1,1,2];
+      const y=v=>184-3.5*v;
+      let svg=chart('电离率 · 从地面逐组升高',[],40);
+      height.forEach((h,j)=>{
+        const x=61+j*37;
+        svg+=label(x,206,j===0?'地面':j);
+        if(j<=i) svg+=box(x-12,y(q[j]),24,184-y(q[j]),j===i?copper:green)+label(x,y(q[j])-6,counts[j]);
+      });
+      svg+=path([[44,y(q[0])],[339,y(q[0])]],'#363c39',true);
+      const level=i?height[i]+' 米':'地面';
+      return [svg,level,`${level}，${counts[i]} 个样本的平均电离率为 ${q[i].toFixed(1)}，是地面值 ${q[0]} 的 ${(q[i]/q[0]).toFixed(2)} 倍。`];
+    },
+    redshift(delta,scale) {
+      const x=w=>20+(w-380)*.75;
+      const measured=[440,550,660];
+      const predicted=[400,500,600].map(w=>scale?w*(1+delta/400):w+delta);
+      let svg='';
+      [measured,predicted].forEach((lines,j)=>{
+        const y=35+91*j;
+        svg+=label(15,y-12,j?'模型预测 · nm':'模拟观测 · nm','start')+box(15,y,330,36,j?'#e9ce96':'#9acac0');
+        for(const w of lines) svg+=box(x(w)-2,y,4,36,'#163434')+label(x(w),y+54,+w.toFixed(2));
+      });
+      for(const w of measured) svg+=path([[x(w),94],[x(w),126]],green,true);
+      const errors=predicted.map((v,i)=>+(v-measured[i]).toFixed(2));
+      return [svg,delta+' nm',`预测减去观测（nm）为 ${errors.join('、')}。`+
+        (errors.every(v=>v===0)?'三条线同时吻合，红移 z = 0.10。':errors[0]===0?'第一条对齐了，后两条还有偏差。':'先试着让第一条线落在 440 nm。')];
+    },
+    rotations(r,flat) {
+      const speed=(d,m)=>200*(m?1:Math.sqrt(10/d));
+      const xy=(d,m)=>[44+295*(d-10)/40,184-140*speed(d,m)/240];
+      let svg=chart('公转速度（千米 / 秒）',[10,20,30,40,50],240);
+      for(const m of [!flat,flat]) svg+=path(series(80,i=>xy(10+i/2,m)),m===flat?green:copper,m!==flat);
+      svg+=dot(...xy(r,!flat),copper)+dot(...xy(r,flat));
+      return [svg,r+' kpc',`实线速度 ${speed(r,flat).toFixed(1)} 千米 / 秒，虚线速度 ${speed(r,!flat).toFixed(1)} 千米 / 秒。实线模型的轨道内质量为起点的 ${(flat?r/10:1).toFixed(1)} 倍。`];
+    },
+    supernovae(z,dust) {
+      // Flat FLRW: factors (1+z)c/H0 cancel in the distance ratio.
+      function excess(t) {
+        if(!t) return 0;
+        const step=t/128;
+        let integral=0;
+        for(let i=0;i<128;i++) integral+=step/Math.sqrt(.3*(1+(i+.5)*step)**3+.7);
+        return 5*Math.log10(integral/(2*(1-1/Math.sqrt(1+t))));
+      }
+      const slope=excess(.5)/.5;
+      const dim=(t,m)=>m?slope*t:excess(t);
+      const xy=(t,m)=>[44+295*t/1.5,184-140*dim(t,m)/1.4];
+      let svg=chart('相对变暗量（星等） · 横轴为红移',[0,0.5,1,1.5],1.4);
+      for(const m of [!dust,dust])svg+=path(series(90,i=>xy(i/60,m)),m===dust?green:copper,m!==dust);
+      svg+=dot(...xy(z,!dust),copper)+dot(...xy(z,dust));
+      return [svg,z.toFixed(2),`实线变暗 ${dim(z,dust).toFixed(3)} 星等，虚线变暗 ${dim(z,!dust).toFixed(3)} 星等。`+
+        (z===.5?'此处两者恰好重合。':`按未舍入值计算，相差 ${Math.abs(dim(z,true)-dim(z,false)).toFixed(3)} 星等。`)];
+    },
     'solar-lines'(width,absorb) {
       const lines=[588.995,589.592];
       const x=w=>20+320*(w-588.4)/1.8;
