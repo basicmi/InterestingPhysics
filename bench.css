@@ -13,3 +13,6 @@
 [data-wave] figcaption a {color:#205948;text-decoration:underline}
 [data-wave] .bench-controls label {min-height:38px;cursor:pointer}
 [data-wave] svg text {font-size:13px}
+[data-six] svg text {font-size:14px}
+[data-six] :is(figcaption,details) a {color:#205948;text-decoration:underline}
+[data-six] .bench-range {grid-template-columns:minmax(0,1fr) auto}
