@@ -9,3 +9,7 @@
 .chapter-bench p.bench-reading {padding:.6rem .8rem;background:#e3ebe0;border-left:3px solid #347268;font-weight:600;font-variant-numeric:tabular-nums}.chapter-bench details {margin-top:1rem}.chapter-bench summary {cursor:pointer;color:#254e47}.book-toc a.bench-link {font-size:.88em;text-decoration:underline;color:#bbd9c2;margin-left:.35em}
 .chapter-bench input[type=radio] {width:1.1rem;height:1.1rem;margin:0 .35rem 0 0;flex:none}.chapter-bench fieldset label{min-height:42px;cursor:pointer}
 .chapter-bench details {background:#edeedf;border-color:#839578}.chapter-bench details summary {color:#254e47}
+[data-wave] input[type=checkbox] {width:1.15rem;height:1.15rem;vertical-align:middle;margin:0 .35rem 0 0}
+[data-wave] figcaption a {color:#205948;text-decoration:underline}
+[data-wave] .bench-controls label {min-height:38px;cursor:pointer}
+[data-wave] svg text {font-size:13px}
