@@ -341,7 +341,8 @@
     ]
   ],
   ["重走发现之路", [["01", "try-galileo.html", "伽利略 · 斜面上，滚两秒能走多远？"], ["02", "try-kepler.html", "开普勒 · 火星轨道，肉眼能看出不圆吗？"], ["03", "try-rutherford.html", "卢瑟福 · 一万次穿过，能抵消一次折返吗？"], ["04", "try-einstein.html", "爱因斯坦 · 坐上快车，能看见静止的光吗？"], ["05", "try-bell.html", "贝尔 · 两张预先写好的答题卡，能得几分？"]]],
-  ["物理学未解之谜", [["01", "open-dark.html", "暗物质 · 称出了多余的质量，为什么还找不到它？"], ["02", "open-time.html", "时间之箭 · 牛奶散开以后，谁把倒带键拿走了？"], ["03", "open-measure.html", "量子测量 · 干涉条纹消失了，哪条路真的发生了？"], ["04", "open-origin.html", "宇宙起源 · 从最古老的光里，能看到时间的开头吗？"], ["05", "open-unity.html", "万物统一 · 如果引力也有量子性质，该把尺子缩到多短？"]]]
+  ["物理学未解之谜", [["01", "open-dark.html", "暗物质 · 称出了多余的质量，为什么还找不到它？"], ["02", "open-time.html", "时间之箭 · 牛奶散开以后，谁把倒带键拿走了？"], ["03", "open-measure.html", "量子测量 · 干涉条纹消失了，哪条路真的发生了？"], ["04", "open-origin.html", "宇宙起源 · 从最古老的光里，能看到时间的开头吗？"], ["05", "open-unity.html", "万物统一 · 如果引力也有量子性质，该把尺子缩到多短？"]]],
+  ["思想演化地图", [["图", "atlas.html", "三条路线 · 从牛顿、卡诺、法拉第到黑洞热力学"]]]
 ];
   const url = new URL('.', document.currentScript.src);
   const onBook = location.pathname.endsWith('/book.html');
@@ -362,7 +363,7 @@
   const search=panel.querySelector('input');
   const sections=groups.map(([title,items],i)=>{
     const el=document.createElement('details');
-    const number=i===11?'五问':i===10?'五次':i===9?'八台':i===8?'四场':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
+    const number=i===12?'导览':i===11?'五问':i===10?'五次':i===9?'八台':i===8?'四场':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
     el.innerHTML=`<summary><span>${number}</span>${title}</summary>`;
     for(const [n,path,name] of items){
       const a=document.createElement('a');
@@ -619,7 +620,7 @@
     list.querySelector('.ri-start span').textContent='已读 '+doneCount+' / 39 章';
     const last=read('last'),a=links.find(l=>relative(l)===last.page);
     resume.hidden=!a||last.page===page||!!search.value||onlySaved;
-    if(a){resume.href=url.href+last.page+'#resume';resume.textContent='续读 · '+a.childNodes[1].textContent}
+    if(a){resume.href=url.href+last.page+'#'+(read(last.page).station||'resume');resume.textContent='续读 · '+a.childNodes[1].textContent}
     if(toolbar){
       const v=read(page),[star,done]=toolbar.querySelectorAll('button');
       star.textContent=v.star?'★ 已收藏':'☆ 收藏';
@@ -635,6 +636,7 @@
     const ratio=()=>Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));
     function savePosition(){
       const v=read(page);
+      if(page==='atlas.html')v.station=document.querySelector('#notes article:not([hidden])')?.dataset.key;
       v.position=ratio();v.percent=Math.round(100*v.position);
       write(page,v);write('last',{page});
       toolbar.querySelector('span').textContent=persistent?'阅读 '+v.percent+'%':'仅本页暂存';
@@ -643,7 +645,7 @@
     window.addEventListener('scroll',()=>{clearTimeout(delay);delay=setTimeout(savePosition,150)},{passive:true});
     window.addEventListener('pagehide',()=>{clearTimeout(delay);savePosition()});
     const position=read(page).position;
-    if(position&&(!location.hash||location.hash==='#resume')&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+    if(page!=='atlas.html'&&position&&(!location.hash||location.hash==='#resume')&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
       window.addEventListener('load',()=>{if(scrollY<2)scrollTo(0,position*(document.documentElement.scrollHeight-innerHeight))},{once:true});
     }
   }

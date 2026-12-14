@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物理思想演化地图 · 物理发现史</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="atlas.css">
+<script defer src="atlas.js"></script><script defer src="contents.js"></script></head><body><header><a href="book.html">← 全书目录</a><span>物理发现史　/　思想地图</span></header>
+<main><h1>物理思想演化地图</h1><p>一台蒸汽机、一颗行星和一只线圈，怎么会把我们带到同一个黑洞？选一条路线，或点任意节点开始。连线表示问题之间的联系，同行的年代可以不同。</p>
+<div id="atlas"><div id="board"><div id="routes" aria-label="选择思想路线"><a href="#newton">引力与时空</a><a href="#engine">热与信息</a><a href="#induction">场与量子</a></div>
+<div id="network"><svg aria-hidden="true"></svg>
+<a href="#newton" class="pin"><span>1687</span>牛顿引力</a>
+<a href="#engine" class="pin"><span>1824</span>热机</a>
+<a href="#induction" class="pin"><span>1831</span>电磁感应</a>
+<a href="#mercury" class="pin"><span>1859</span>水星进动</a>
+<a href="#entropy" class="pin"><span>1865</span>热力学</a>
+<a href="#maxwell" class="pin"><span>1860 年代</span>麦克斯韦方程</a>
+<a href="#gr" class="pin"><span>1915</span>广义相对论</a>
+<a href="#stat" class="pin"><span>1870 年代</span>统计力学</a>
+<a href="#sr" class="pin"><span>1905</span>狭义相对论</a>
+<a href="#horizon" class="pin"><span>1916 起</span>事件视界</a>
+<a href="#info" class="pin"><span>1948—1961</span>信息与熵</a>
+<a href="#qft" class="pin"><span>20 世纪</span>量子场论</a>
+<a href="#hawking" class="pin"><span>1970 年代</span>黑洞热力学</a>
+<a href="#quantum" class="pin"><span>开放问题</span>量子引力</a>
+<a href="#paradox" class="pin"><span>开放问题</span>信息悖论</a>
+</div><a href="#hawking" class="all">查看三线交汇点 ↗</a></div><div id="notes">
+<article data-key="newton"><small>1687　/　引力与时空</small><h2>牛顿引力</h2><h3>月亮为什么没有掉下来？</h3>
+<p>把球水平抛出去，它落在脚边。再快一些，球飞行时地面也在脚下弯下去。若它每秒落下的距离正好赶上地表弯下的距离，球就一直在落，也一直碰不到地面。牛顿把月亮和抛出去的球放进了同一个问题里。</p><p>用月球的周期和距离估算指向地球的加速度，再按距离平方反比推回地面，得到的量级与落体加速度相符。这套算法也能反过来用。只要知道一颗卫星怎样绕行，就能估算中央天体的质量。</p><div class="reading"><a href="stories/mars.html">从火星轨道读起 ↗</a><a href="lab-orbit.html">把行星抛出去 ↗</a></div>
+<p class="bridge">水星也服从这套算法，唯独轨道的朝向还在悄悄挪动。</p><div class="turn"><a href="#mercury">水星进动 →</a><a class="back" href="#board">返回地图 ↑</a></div></article>
+<article data-key="engine"><small>1824　/　热与信息</small><h2>热机</h2><h3>蒸汽机能不能把热全变成功？</h3>
+<p>一台机器从锅炉吸热，推着活塞做功，最后又把一部分热交给冷凝器。工程师会想，冷凝器是不是白白浪费了燃料？卡诺把现实的摩擦和漏气暂时拿掉，试着让一台理想机器的每一步都能倒着走。</p><p>若另一台机器用同样的热做出更多功，就拿其中一部分功倒着驱动原来的机器，把热送回去。追踪两个热源的收支，会发现这个组合突破了热力学第二定律所允许的界限。即便理想机器也受冷热两端温度的制约。</p><div class="reading"><a href="stories/carnot.html">卡诺的蒸汽机 ↗</a><a href="lab-heat.html">比较三种压缩 ↗</a></div>
+<p class="bridge">既然能量守恒，机器运转以后，究竟少了什么？</p><div class="turn"><a href="#entropy">热力学 →</a><a class="back" href="#board">返回地图 ↑</a></div></article>
+<article data-key="induction"><small>1831　/　场与量子</small><h2>电磁感应</h2><h3>线圈里没装电池，电流从哪来？</h3>
+<p>法拉第把两组线圈绕在同一个铁环上。一组接电池，另一组连检流计。接通的一瞬间，指针偏转；保持通电，指针回到零；断开时，指针又向相反方向摆了一下。若只在接通很久以后读数，整个发现就会从眼前溜走。</p><p>穿过回路的磁通量随时间改变，回路中就出现感应电动势。把磁铁推进线圈，再以同样的速度拉出，你会看见两次方向相反的信号。变化本身进入了物理定律。</p><div class="reading"><a href="stories/compass.html">电流拨动指南针 ↗</a><a href="lab-magnet.html">观察磁场 ↗</a></div>
+<p class="bridge">变化的磁场能激起电场，变化的电场又会做什么？</p><div class="turn"><a href="#maxwell">麦克斯韦方程 →</a><a class="back" href="#board">返回地图 ↑</a></div></article>
+<article data-key="mercury"><small>1859　/　观测异常</small><h2>水星进动</h2><h3>多出来的 43 角秒该记在谁的账上？</h3>
+<p>画出水星每次离太阳最近时的位置。经过很多圈，这些点的方向会慢慢转动。其他行星也在拉水星，扣掉这些已知影响，仍有一小笔账对不上。勒威耶曾靠天王星的偏差预言海王星，这一次，太阳附近会不会也藏着一颗行星？</p><p>1859 年勒威耶报告了这一异常。后来得到的经典残差约为每世纪 43 角秒。这个数字是从许多大得多的贡献中扣出来的。若把它当成全部进动，连要解释的对象都会弄错。</p><div class="reading"><a href="stories/mercury.html">核对水星账本 ↗</a><a href="debate-orbit.html">参加水星争论 ↗</a></div>
+<p class="bridge">太阳附近始终没有找到那颗所需的行星。还有什么能改变轨道？</p><div class="turn"><a href="#newton">← 牛顿引力</a><a href="#gr">广义相对论 →</a><a class="back" href="#board">返回地图 ↑</a></div></article>
+<article data-key="entropy"><small>1865　/　热与信息</small><h2>热力学</h2><h3>一杯温水为什么不能自己分成冷热两层？</h3>
+<p>隔板一侧是热水，另一侧是冷水。抽掉隔板，热量从热处流到冷处，总能量没变。但原来可以利用温差驱动的小机器，现在停下了。只看能量账本，漏掉了过程的方向。</p><p>克劳修斯给熵命名。若极少量的热 Q 从温度为 T₁ 的热源流向温度较低的 T₂，热源减少的熵约为 Q/T₁，冷源增加的熵约为 Q/T₂。把温度换成开尔文，两项相减，净增量为正。</p><div class="reading"><a href="stories/joule.html">搅水与做功 ↗</a><a href="stories/math-heat.html">冷热如何散开 ↗</a></div>
+<p class="bridge">为什么一大群遵守可逆碰撞规则的分子会偏爱一个方向？</p><div class="turn"><a href="#engine">← 热机</a><a href="#stat">统计力学 →</a><a class="back" href="#board">返回地图 ↑</a></div></article>
+<article data-key="maxwell"><small>1860 年代　/　场与量子</small><h2>麦克斯韦方程</h2><h3>两块金属板中间，电流断了吗？</h3>
+<p>给电容器充电，导线里有电流，两块极板间却隔着绝缘层。如果只算通过导线的电流，围着同一个线圈选择不同的跨接面，竟会算出不同的磁场环量。极板之间正在增强的电场提供了缺少的一项。</p><p>麦克斯韦引入位移电流的思想。把变化的电场与磁场放在一起，方程允许波在真空中传播。由电磁常数算出的波速与光速相符。后来赫兹让相隔一段距离的金属环也跳出火花，使光与无线电有了共同的解释。</p><div class="reading"><a href="stories/radio.html">赫兹的火花 ↗</a><a href="stories/ether.html">寻找以太风 ↗</a></div>
+<p class="bridge">波速写进了方程。坐上一辆追赶光的快车，测到的速度会变吗？</p><div class="turn"><a href="#induction">← 电磁感应</a><a href="#sr">狭义相对论 →</a><a class="back" href="#board">返回地图 ↑</a></div></article>
+<article data-key="gr"><small>1915　/　经观测检验</small><h2>广义相对论</h2><h3>落体为什么感觉不到自己的重量？</h3>
+<p>在自由下落的电梯里，松手的钥匙会浮在身边。只看很小的区域，你很难分辨自己是在下落，还是远离一切天体。把实验放大，两把相隔很远的钥匙都落向地心，间距就会改变。这种潮汐效应无法靠换一个下落的房间消除。</p><p>爱因斯坦用时空曲率描述引力。用太阳质量和水星的轨道参数，就能算出那笔额外的进动。新理论还得通过别的考试，包括光线在太阳附近的偏折、不同高度的钟走得快慢不同。</p><div class="reading"><a href="stories/binary-clock.html">两颗星的钟 ↗</a><a href="stories/chirp.html">听见引力波 ↗</a></div>
+<p class="bridge">若把同样多的质量压进越来越小的区域，光还能离开吗？</p><div class="turn"><a href="#mercury">← 水星进动</a><a href="#horizon">事件视界 →</a><a class="back" href="#board">返回地图 ↑</a></div></article>
+<article data-key="stat"><small>1870 年代　/　热与信息</small><h2>统计力学</h2><h3>同一张照片里藏着多少种安排？</h3>
+<p>把一盒硬币撒在桌上。全是正面只有一种排法，一半正面却有许多种。若只拍一张模糊照片，记下正面总数，大量不同的细节就被压成了同一条记录。玻尔兹曼把类似的计数用在了气体上。</p><p>在等概率微观态的条件下，熵可以写成 S = k ln Ω，Ω 是与宏观描述相容的微观态数。两个独立盒子的安排数相乘，取对数以后熵就相加。但这并未交代最初是谁把硬币全摆成了正面。</p><div class="reading"><a href="stories/brown.html">从颗粒看见分子 ↗</a><a href="open-time.html">追问时间之箭 ↗</a></div>
+<p class="bridge">倘若有个小妖认得每一颗分子，它能靠手上的信息逆转过程吗？</p><div class="turn"><a href="#entropy">← 热力学</a><a href="#info">信息与熵 →</a><a class="back" href="#board">返回地图 ↑</a></div></article>
+<article data-key="sr"><small>1905　/　经实验检验</small><h2>狭义相对论</h2><h3>两头的钟，究竟是怎样对准的？</h3>
+<p>测量一辆车从街头到街尾的速度，要用两处的钟。若靠光信号校钟，换到运动的车厢里，地面上同时发生的两个事件可能就有了先后。把匀速运动下物理定律的等价性和真空光速不变放在一起，时间间隔与空间距离都得随参考系改变。</p><p>电与磁也会随观察者的运动而重新分配。磁铁靠近线圈，或线圈靠近磁铁，两套描述可以把电动势的来源写得很不一样，却必须对同一次仪表读数给出相容的预言。</p><div class="reading"><a href="try-einstein.html">追赶光束 ↗</a><a href="lab-relativity.html">比较两只钟 ↗</a></div>
+<p class="bridge">高速粒子碰撞时，能量还能变成新的粒子。只追踪固定数目的小球够用吗？</p><div class="turn"><a href="#maxwell">← 麦克斯韦方程</a><a href="#qft">量子场论 →</a><a class="back" href="#board">返回地图 ↑</a></div></article>
+<article data-key="horizon"><small>1916 起　/　经典引力</small><h2>事件视界</h2><h3>从哪里开始，发出的光也不再抵达远方？</h3>
+<p>史瓦西给出了球对称真空引力场的精确解。对一个不旋转、不带电的孤立黑洞，视界半径是 2GM/c²。想象一个向内坠落的信标不断向外发光。远处的人收到的脉冲越来越稀，颜色越来越红。</p><p>视界是能否向遥远外界发送消息的因果边界。黑洞合并的引力波和黑洞周围的明亮环状图像都能检验强引力模型。那圈亮光来自外面的物质，不能把它当成视界本身发热的照片。</p><div class="reading"><a href="stories/chirp.html">合并留下的信号 ↗</a><a href="stories/unification.html">追踪黑洞温度 ↗</a></div>
+<p class="bridge">若一箱带着熵的热气掉进视界，外面的熵账本还平得了吗？</p><div class="turn"><a href="#gr">← 广义相对论</a><a href="#hawking">黑洞热力学 →</a><a class="back" href="#board">返回地图 ↑</a></div></article>
+<article data-key="info"><small>1948—1961　/　热与信息</small><h2>信息与熵</h2><h3>小妖的记事本写满以后怎么办？</h3>
+<p>麦克斯韦的小妖守着一道门，根据分子快慢决定放谁通过。把小妖换成一台有记忆的机器，难题就更具体了。若它想一遍遍工作，总得整理上一次的记录。香农的信息熵可以量化记录的不确定性，兰道尔追问了清除记录的物理代价。</p><p>在标准的等能存储模型中，把一个等概率、无旁信息的随机比特复位到零，理想等温极限下至少向温度 T 的热浴放出 kT ln 2 的热。复制、读取和擦除是不同操作，不能给每次计算一概贴上这个价签。</p><div class="reading"><a href="stories/demon.html">再审麦克斯韦妖 ↗</a><a href="open-time.html">追问低熵起点 ↗</a></div>
+<p class="bridge">如果整本记事簿掉进黑洞，外部观察者失去的那些信息该怎么算？</p><div class="turn"><a href="#stat">← 统计力学</a><a href="#hawking">黑洞热力学 →</a><a class="back" href="#board">返回地图 ↑</a></div></article>
+<article data-key="qft"><small>20 世纪　/　场与量子</small><h2>量子场论</h2><h3>光能一份份被吸收，场还能连续地铺满空间吗？</h3>
+<p>天线可以用连续变化的电磁场描述，弱光照到探测器上却留下一个个离散的信号。量子场论把场本身量子化，光子就是电磁场的量子激发。在满足能量、动量等守恒条件时，粒子可以产生和湮灭。</p><p>把狭义相对论与量子原理结合，量子电动力学能极精确地预言电子磁矩等可测量。它的成功还留下一个前提。我们先给定时空背景，才在上面讨论场。广义相对论恰好让这个背景本身也会改变。</p><div class="reading"><a href="stories/photoelectric.html">光电效应 ↗</a><a href="stories/inside-proton.html">质子内部 ↗</a></div>
+<p class="bridge">先走半步。让量子场生活在给定的弯曲时空里，会发生什么？</p><div class="turn"><a href="#sr">← 狭义相对论</a><a href="#hawking">黑洞热力学 →</a><a class="back" href="#board">返回地图 ↑</a></div></article>
+<article data-key="hawking"><small>1970 年代　/　三线交汇 · 理论预言</small><h2>黑洞热力学</h2><h3>黑洞会不会发热？</h3>
+<p>把一杯热茶扔进黑洞。茶的熵从外部世界消失了，黑洞的视界面积却变大了。贝肯斯坦提出把面积也计入熵的账本。可如果黑洞有熵和温度，为什么经典理论又说它只进不出？</p><p>霍金研究坍缩时空中的量子场，算出远方会收到近似热谱的辐射。对孤立、无电荷且不旋转的黑洞，质量越大，温度越低。这里用到了引力给出的几何、热力学的温度和量子场的激发。天体黑洞的这种辐射还没有得到直接观测。</p><div class="reading"><a href="stories/unification.html">黑洞与两套物理 ↗</a><a href="open-unity.html">统一的实验线索 ↗</a></div>
+<p class="bridge">两条追问从这里分开。蒸发后茶的信息在哪里？如果几何本身也要量子化，计算又该怎样改写？</p><div class="turn"><a href="#quantum">量子引力 →</a><a href="#paradox">信息悖论 →</a><a class="back" href="#board">返回地图 ↑</a></div></article>
+<article data-key="quantum"><small>开放问题　/　仍待检验</small><h2>量子引力</h2><h3>如果时空也能叠加，谁来定义距离？</h3>
+<p>把一颗小质量物体制备在两个位置的量子叠加中。按经典直觉，每个位置都该产生不同的引力场。旁边的另一颗小球会怎样响应？理论家希望研究两个物体只通过引力相互作用时，能否建立量子纠缠。</p><p>这样的实验要极力排除残余电磁相互作用和环境噪声，还要说明对引力媒介作了哪些假设。即便观察到纠缠，也不能仅凭这一项挑出弦理论或圈量子引力。一个问题可以先辨别一类解释，再慢慢缩小范围。</p><div class="reading"><a href="open-unity.html">短程引力实验 ↗</a><a href="try-bell.html">理解纠缠检验 ↗</a></div>
+<p class="bridge">回到地图，比较经典几何与量子场各自在计算里扮演的角色。</p><div class="turn"><a href="#hawking">← 黑洞热力学</a><a href="#gr">广义相对论 →</a><a class="back" href="#board">返回地图 ↑</a></div></article>
+<article data-key="paradox"><small>开放问题　/　仍待解释</small><h2>信息悖论</h2><h3>两本不同的书掉进去，出来的辐射会一样吗？</h3>
+<p>想象两本书质量相同，字句不同。让它们分别落入两个初始条件相同的黑洞。若蒸发结束只剩下一模一样、毫无额外关联的热辐射，外界就再也无法从最终状态区分那两本书。这与封闭系统的幺正演化发生冲突。</p><p>单独观察每一小段辐射，都像热噪声，并不意味着合起来也没有信息。把两枚硬币分别藏好，每枚单看都随机，两枚始终同面或始终反面却可以编码一个比特。这个比喻说明关联的重要性。真实黑洞中信息如何编码和返回，还需要微观理论解释。</p><div class="reading"><a href="stories/demon.html">信息的代价 ↗</a><a href="open-measure.html">藏在关联里的记录 ↗</a></div>
+<p class="bridge">退回到小妖的记事本，区分信息暂时不可见与信息在基本规律中消失。</p><div class="turn"><a href="#hawking">← 黑洞热力学</a><a href="#info">信息与熵 →</a><a class="back" href="#board">返回地图 ↑</a></div></article>
+</div></div><details><summary>史料与延伸阅读</summary><ul>
+<li><a href="https://www.einstein-online.info/en/planetAstray/">爱因斯坦在线 · 水星进动</a></li>
+<li><a href="https://research.ibm.com/publications/notes-on-landauers-principle-reversible-computation-and-maxwells-demon">IBM · 兰道尔原理与麦克斯韦妖</a></li>
+<li><a href="https://www.nobelprize.org/uploads/2018/06/schwinger-lecture.pdf">施温格 · 量子场论的诺奖演讲（PDF）</a></li>
+<li><a href="https://www.einstein-online.info/en/explandict/black-hole/">爱因斯坦在线 · 黑洞与霍金辐射</a></li>
+<li><a href="https://arxiv.org/abs/1707.06050">Bose 等 · 通过自旋纠缠检验量子引力的提案</a></li>
+</ul></details></main></body></html>
