@@ -1,0 +1,35 @@
+main,header{width:min(93%,1040px)}
+h1{font-size:clamp(29px,4vw,46px);margin-top:32px}
+#cases{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;scroll-margin-top:8px}
+#cases a{display:flex;flex-direction:column;align-items:center;background:#e9ede4;text-decoration:none;border-radius:7px;padding:9px 2px;color:#174541;font-weight:600;line-height:1.6}
+#cases a[aria-current]{background:#153d3d;color:#fff3d9}
+#cases span,#cases i,.memory{font:13px/1.7 system-ui}
+#cases i{color:inherit}
+.memory{text-align:right;color:#52655f;margin:6px 0 20px}
+article{max-width:none}
+article>p,main>p{max-width:46em}
+.bench{display:grid;grid-template-columns:1.08fr 1fr;gap:22px;background:#e8ece3;padding:20px;border-radius:10px}
+.bench svg{background:#102e32;margin:0;border-radius:6px}
+.bench svg text{fill:#f6edd9;font:13px system-ui}
+.bench p,.caption{font-size:16px;line-height:1.7;margin:0}
+.caption{margin-top:10px;color:#135448;font-weight:600}
+.checks{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.checks button,.decision button,.again{font:600 15px/1.5 system-ui;border:1px solid #8ba7a0;color:#194b46;background:#fffdf7;padding:9px}
+.checks button.done:before{content:"✓ "}
+button[aria-pressed=true]{background:#1e534f;color:white}
+button:hover,#cases a:hover{outline:2px solid #b1753f}
+.evidence,.feedback{border-left:3px solid #b57c44;padding-left:12px}
+.decision,.story{max-width:730px;margin:28px auto;scroll-margin:20px}
+.decision button{display:block;width:100%;text-align:left;margin:8px 0}
+.go,.again{margin-top:18px}
+.again{font-weight:400;font-size:14px}
+@media(max-width:760px){
+ #cases{grid-template-columns:repeat(6,1fr);gap:4px}
+ #cases a{grid-column:span 2;font-size:14px;padding:5px 0}
+ #cases a:nth-child(n+4){grid-column:span 3}
+ #cases span,#cases i{font-size:12px}
+ .bench{grid-template-columns:1fr;padding:12px;gap:10px}
+ .checks button{flex:1;font-size:14px;padding:6px 3px;min-width:75px}
+ main{padding-bottom:100px}
+}
+.verdict:not(:empty){display:block;color:#884423;margin-top:20px}.excerpt{padding:12px;background:#efe9db}
