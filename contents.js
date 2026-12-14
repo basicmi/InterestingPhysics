@@ -273,6 +273,7 @@
   [
     "科学争论",
     [
+      ["新", "forum.html", "物理学家的争论 · 光、原子与量子理论的九轮判断"],
       [
         "01",
         "debate-rays.html",
@@ -363,7 +364,7 @@
   const search=panel.querySelector('input');
   const sections=groups.map(([title,items],i)=>{
     const el=document.createElement('details');
-    const number=i===12?'导览':i===11?'五问':i===10?'五次':i===9?'八台':i===8?'四场':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
+    const number=i===12?'导览':i===11?'五问':i===10?'五次':i===9?'八台':i===8?'专题':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
     el.innerHTML=`<summary><span>${number}</span>${title}</summary>`;
     for(const [n,path,name] of items){
       const a=document.createElement('a');

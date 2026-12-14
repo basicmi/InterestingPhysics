@@ -1,0 +1,31 @@
+main{max-width:760px;padding-bottom:100px}
+h1{font-size:clamp(30px,5vw,45px);margin-top:32px}
+h3{margin:10px 0}
+#tabs,.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#tabs a,.steps button,.answers button,.restart{font:600 16px/1.5 system-ui;background:#e6ece3;border:1px solid transparent;color:#17463e;padding:10px;border-radius:6px;text-decoration:none;text-align:center}
+#tabs a[aria-current],.steps button[aria-current],.answers button[aria-pressed=true]{background:#174c47;color:#fff8e7}
+#tabs span{display:block;font:13px/1.5 system-ui;margin-top:5px}
+#save{font-size:13px;color:#54695e;text-align:right;margin:6px 0 20px}
+.steps{margin:24px 0 0}
+.steps button{font-size:14px;padding:9px 3px}
+.steps button:disabled{background:transparent;border:1px dashed #b3bfb6;color:#606963;cursor:default}
+section{padding:20px 0;scroll-margin:12px}
+.answers button{display:block;width:100%;margin:8px 0;text-align:left;background:#fffdf6;border-color:#b7c5b9}
+.answers button::before{content:"A　";font-family:Georgia}
+.answers button+button::before{content:"B　"}
+button:enabled:hover,#tabs a:hover{outline:2px solid #ad7848;outline-offset:-2px}
+.ask{font-weight:650}
+.result{background:#ede9dd;margin-top:20px;padding:clamp(12px,3vw,26px);border-radius:6px;scroll-margin:16px}
+.result p{margin:10px 0}
+.reply{border-left:3px solid #a0562f;padding-left:12px;color:#693924}
+.review,.summary li{font-size:15px;margin:14px 0}
+.summary ol{padding-left:20px}
+.summary li span{display:block;color:#37564e}
+details,.go,.restart{margin-top:20px}
+.restart{font-size:14px;font-weight:400}
+.figure{margin:14px 0;padding:10px;border-radius:6px;background:#fffdf6}
+.figure svg{margin:0;max-height:220px}
+.figure output{font-weight:bold}
+.figure label{font-size:15px}
+@media(max-width:510px){#tabs a{font-size:14px;padding:10px 3px}#tabs span{font-size:12px}.steps button{font-size:13px}#tabs a:last-child{font-size:13px}}
+.excerpt{padding:14px;background:#eee7d6;margin:16px 0}.excerpt p{margin:5px 0}
