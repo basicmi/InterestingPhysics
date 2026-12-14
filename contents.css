@@ -102,4 +102,5 @@ main.story-page figure.rp-plate{display:grid;grid-template-columns:1fr 1fr;gap:1
 .forum-entry{display:grid;gap:5px;background:#f3ecdb;border-left:4px solid #986438;margin:20px 0 30px;padding:16px 20px;text-decoration:none;color:#714321;font:15px/1.6 system-ui}
 .forum-entry b{font:600 clamp(18px,2vw,23px)/1.5 Georgia,"Songti SC",serif;color:#16453e}
 .forum-entry em{font:14px/1.6 system-ui;color:#4a605d}
+.forum-entry.sky-forum{background:#e0ece7;border-color:#2d776b;color:#145448}
 .forum-entry:hover{background:#ede2cb}

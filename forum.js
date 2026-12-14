@@ -105,6 +105,9 @@
  const text=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>';
  const line=(x,y,u,v,c,w=2)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>';
  const teal='#16675d',rust='#ac5226';
+ if(document.body.hasAttribute('data-sky')){
+  window.cosmicFigures({figure,text,line,teal,rust});
+ }else{
  figure(0,1,'屏上探测点偏移',-40,40,0,1,y=>{
   const a=Math.hypot(160,40+y),b=Math.hypot(160,40-y);
   let g=text(48,20,'点光源')+text(110,20,'圆盘')+text(269,20,'屏');
@@ -127,6 +130,7 @@
   g+=text(80,119,'B₀ + B₁ = '+(c+d))+text(238,119,'B₀ − B₁ = '+(c-d));
   return [g,(n+1)+' / 16','第一项为 '+a*(c+d)+'，第二项为 '+b*(c-d)+'，总和为 '+(a*(c+d)+b*(c-d))+'。'];
  });
+ }
  window.addEventListener('hashchange',sync);
  sync();
 })();
