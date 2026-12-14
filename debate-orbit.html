@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>缺一颗行星，还是要改引力定律？ · 物理发现史</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="debate.css"><script defer src="debate.js"></script><script defer src="contents.js"></script></head>
+<body data-debate="orbit"><header><a href="book.html">← 全书目录</a><span>历史推演　/　04</span></header>
+<main><article><div class="intro-card"><small>1859　/　水星疑案</small><h1>缺一颗行星，还是要改引力定律？</h1><p class="standfirst">天文学家送来一份不合账的轨道记录。水星每次最靠近太阳时，那个位置会慢慢转动。把其他行星的引力都算进去，还有一点转动没能解释。你愿意把下一笔观测经费用在哪里？</p></div>
+<p>先回到 1846 年。天王星也曾偏离预报，勒威耶用牛顿引力反推一颗未知行星的位置。柏林的伽勒等人朝预报方向找，真的找到了海王星。十三年后，勒威耶指出水星也有偏差。这次，太阳附近的耀眼天光正好能藏起一颗小行星。</p><small>以下立场按史料改写，实验跨越不同年代。请把自己的判断放回当时，暂时搁置后来学到的答案。</small>
+<section id="choose"><small>01　/　先作判断</small><h2>你更愿意从哪一种解释出发？</h2>
+<h3>继续寻找漏掉的质量</h3><p>若水星轨道以内另有行星，它的引力会改变水星轨道。人们给这颗假想的行星起名“祝融星”。如果能从多次观测中拼出同一条轨道，甚至预报它何时再从太阳面前经过，就有机会重演海王星的成功。</p><h3>重新检查引力规律</h3><p>水星比其他大行星更靠近太阳，运行也更快。若牛顿的公式在这种条件下只是一阶近似，最明显的偏差或许就会先在这里露面。但新公式也必须保住牛顿理论已经算准的其他轨道。</p>
+<div class="votes"></div>
+<label class="reason">写下理由，或说说什么证据会改变你的看法（选填）<textarea maxlength="500" rows="3" placeholder="如果我观察到……"></textarea></label>
+<button class="next" disabled>锁定初判，选择实验 →</button></section>
+<section id="test" hidden><small>02　/　寻找证据</small><h2>只有一次优先选择，你先测什么？</h2>
+<div class="options"><button>给缺失的进动补一个参数</button><button>换一颗行星再算一次</button></div>
+<p class="hint">选一项查看读数，再切换到另一项比较。图中数值来自教学模型。</p>
+<div class="trial" hidden><h3>能把差数调到零吗？</h3><svg viewBox="0 0 340 184" role="img" aria-label="能把差数调到零吗？"></svg>
+  <label>假设的额外进动（角秒 / 世纪） <output for="param0"></output><input id="param0" type="range" min="0" max="80" step="1" value="15"></label>
+  <p class="reading" role="status"></p><small>以现代常用的近似差数 43 角秒为目标。只拟合一个自由参数，并未模拟某颗假想行星的引力。</small><p>把额外进动调到每世纪 43 角秒，账就平了。可是这个数本来就来自需要解释的观测。它没有告诉你行星在天空中的位置，甚至不能唯一确定行星的质量。历史上报告过的太阳面小黑点，也没能给出一条可重复预报的祝融星轨道。</p></div><div class="trial" hidden><h3>同一条公式离开水星还管用吗？</h3><svg viewBox="0 0 340 184" role="img" aria-label="同一条公式离开水星还管用吗？"></svg>
+  <label>行星 <output for="param1"></output><input id="param1" type="range" min="0" max="3" step="1" value="0"></label>
+  <p class="reading" role="status"></p><small>计算太阳引起的广义相对论最低阶修正，单位为每世纪角秒。忽略太阳扁率和行星间扰动。结果是理论值，不是各行星的观测总进动。</small><p>把时间推进到 1915 年。广义相对论在弱场近似下给出每绕行一圈的额外进动 6πGM / [a(1−e²)c²]。这里需要的是太阳的引力参数、轨道半长轴 a、偏心率 e 和光速 c。切换行星，既要重算每圈的进动，还要数清一百年里各自绕了几圈。</p></div>
+<button class="next" disabled>看完证据，重新判断 →</button></section>
+<section id="judge" hidden><small>03　/　回看初判</small><h2>你会改主意吗？</h2><div class="record"></div>
+<div class="votes"></div><button class="next" disabled>查看历史结果 →</button></section>
+<section id="final" hidden><small>04　/　历史结果与边界</small><h2>为什么同样得到 43，分量却不同？</h2><p>水星的差数在广义相对论完成前就已为人所知，爱因斯坦也拿它检验过自己的想法。称它为完全未知的预言会抹去这段历史。关键在于最终公式里没有一颗专为填平差数添进去的行星，也不需要为水星另定一个常数。另一项检验随后来到，太阳附近的星光究竟会偏折多少？</p><p class="prompt">回到 1846 年和 1859 年。在两种情况下都怀疑有漏算的物质，其实相当合理。假如下一张照片真出现了一个小黑点，你还需要哪些记录，才肯宣布发现了一颗行星？</p>
+<h3>回到实验室</h3><footer><a href="stories/mercury.html">水星账本里，多出来的 43 角秒</a><a href="stories/rotations.html">星系外围的物质，为什么转得这么快？</a><a href="lab-orbit.html">发射一颗行星</a></footer>
+<a class="go" href="debate-rays.html">下一场 · 牛顿与惠更斯 →</a></section>
+<div class="foot"><span id="status"></span><button id="reset">重新推演</button></div>
+<details><summary>史料与延伸阅读</summary><footer><a href="https://ssd.jpl.nasa.gov/planets/discovery.html">NASA JPL · 海王星的发现 ↗</a><a href="https://doi.org/10.1103/PhysRevLett.120.191101">水星近日点进动与历史背景 ↗</a></footer></details></article></main></body></html>

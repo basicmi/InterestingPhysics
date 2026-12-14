@@ -269,8 +269,58 @@
         "世界可以被统一吗"
       ]
     ]
+  ],
+  [
+    "科学争论",
+    [
+      [
+        "01",
+        "debate-rays.html",
+        "牛顿与惠更斯 · 光进入水里，跑得更快还是更慢？"
+      ],
+      [
+        "02",
+        "debate-atoms.html",
+        "玻尔兹曼与奥斯特瓦尔德 · 能算准气压，就算找到了原子吗？"
+      ],
+      [
+        "03",
+        "debate-epr.html",
+        "爱因斯坦与玻尔 · 两地的答案，能在出发前写好吗？"
+      ],
+      [
+        "04",
+        "debate-orbit.html",
+        "水星疑案 · 缺一颗行星，还是要改引力定律？"
+      ]
+    ]
+  ],
+  [
+    "虚拟实验室",
+    [
+      [
+        "01",
+        "lab-magnet.html",
+        "电磁场 · 两块磁铁之间，哪里指不出北？"
+      ],
+      [
+        "02",
+        "lab-slits.html",
+        "双缝干涉 · 一个光子一次，条纹从哪里来？"
+      ],
+      [
+        "03",
+        "lab-orbit.html",
+        "引力轨道 · 把行星扔得多快，它才不会回来？"
+      ],
+      [
+        "04",
+        "lab-pendulum.html",
+        "混沌双摆 · 只差 0.1°，多久后会各走各路？"
+      ]
+    ]
   ]
-,["科学争论",[["01", "debate-rays.html", "牛顿与惠更斯 · 光进入水里，跑得更快还是更慢？"], ["02", "debate-atoms.html", "玻尔兹曼与奥斯特瓦尔德 · 能算准气压，就算找到了原子吗？"], ["03", "debate-epr.html", "爱因斯坦与玻尔 · 两地的答案，能在出发前写好吗？"]]]];
+];
   const url = new URL('.', document.currentScript.src);
   const onBook = location.pathname.endsWith('/book.html');
   const onHome = location.pathname.endsWith('/') || location.pathname.endsWith('/index.html');
@@ -290,7 +340,7 @@
   const search=panel.querySelector('input');
   const sections=groups.map(([title,items],i)=>{
     const el=document.createElement('details');
-    const number=i===8?'三场':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
+    const number=i===9?'四台':i===8?'四场':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
     el.innerHTML=`<summary><span>${number}</span>${title}</summary>`;
     for(const [n,path,name] of items){
       const a=document.createElement('a');

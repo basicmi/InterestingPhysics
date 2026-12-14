@@ -39,6 +39,17 @@
    return s;
  }
  const models={
+  orbit:[
+   extra=>[compare('进动（角秒 / 世纪）',['待解释','假设贡献'],[43,extra],80),extra+'″',`剩余差数 ${43-extra} 角秒 / 世纪。把参数调到 43 就能精确吻合。`],
+   i=>{
+     const names=['水星','金星','地球','火星'];
+     const rates=[[.3871,.20563],[.72333,.00677],[1,.01671],[1.52368,.0934]].map(([a,e])=>
+       6*Math.PI*1476.625/(a*149597870700*(1-e*e))*206264.806*100/a**1.5);
+     let svg=txt(170,21,'额外进动 · 角秒 / 世纪');
+     rates.forEach((n,j)=>svg+=txt(32,52+j*36,names[j])+bar(66,39+j*36,n*5,16,i===j?teal:faint)+txt(313,52+j*36,n.toFixed(2)));
+     return [svg,names[i],`${names[i]}的理论修正约为每世纪 ${rates[i].toFixed(2)} 角秒。`];
+   }
+  ],
   rays:[
    angle=>{
      const b=Math.asin(.75*Math.sin(rad(angle)));

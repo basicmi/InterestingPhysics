@@ -84,3 +84,8 @@ main.story-page figure.rp-plate{display:grid;grid-template-columns:1fr 1fr;gap:1
 .hearings a:hover,.hearings a:focus-visible{border-color:#be9957;color:#73451d}
 .hearings img{width:62px;height:84px;object-fit:cover;object-position:center 26%;border-radius:4px}
 .hearings b{display:block;color:#183d37;font-size:16px;margin-top:4px}
+.lab-shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(142px,100%),1fr));gap:8px;margin:16px 0 30px}
+.lab-shelf a{background:#234c49;color:#fff7e4;display:flex;align-items:center;gap:9px;font:600 16px/1.5 system-ui;padding:15px 11px;text-decoration:none;border-radius:5px}
+.lab-shelf a:hover{color:#ffda96;background:#28615a}
+.lab-shelf span{font:italic 16px Georgia;color:#e6c388}
+@media(max-width:380px){.lab-shelf{grid-template-columns:1fr 1fr}.lab-shelf a{font-size:14px;gap:5px;padding:11px 6px}}

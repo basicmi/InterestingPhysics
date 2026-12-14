@@ -1,0 +1,16 @@
+body[data-lab] main{padding-bottom:90px}
+h1{font-size:clamp(28px,4vw,43px);margin-top:28px}
+.work{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);gap:16px;background:#e9ede3;border:1px solid #d4dccf;padding:16px;border-radius:10px}
+.view,.tools{min-width:0}
+canvas{display:block;width:100%;height:auto;border-radius:7px;background:#112d30;touch-action:none;cursor:crosshair}
+[data-lab="slits"] canvas{touch-action:auto;cursor:default}
+.tools label{display:block;font-size:15px;padding-top:15px}
+.tools output{font-weight:600;font-variant-numeric:tabular-nums}
+.tools input{box-sizing:border-box;margin:4px 0;min-height:28px;cursor:pointer}
+.actions,.presets{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.work button,.work select{cursor:pointer;font:14px system-ui;min-height:40px;padding:7px 10px;border:1px solid #849c91;background:#fcfaf4;color:#19423b;border-radius:5px}
+.work button:hover,.work button[aria-pressed=true],.work #run{background:#195c52;color:white}
+#readout{font:15px/1.7 system-ui;font-variant-numeric:tabular-nums;border-left:3px solid #b47447;padding:0 10px;min-height:3.4em}
+article{padding:26px 0}
+summary{cursor:pointer;color:#166052}
+@media(max-width:815px){.work{display:block;padding:10px}.tools{border-top:1px solid #c5cec3;padding-top:12px;margin-top:12px}.tools label{padding-top:7px}.work button,.work select{padding:6px 8px;font-size:14px}.actions{gap:4px}.rp-tools{margin-bottom:0}body[data-lab] main>p{font-size:15px}}
