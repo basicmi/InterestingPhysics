@@ -89,3 +89,7 @@ main.story-page figure.rp-plate{display:grid;grid-template-columns:1fr 1fr;gap:1
 .lab-shelf a:hover{color:#ffda96;background:#28615a}
 .lab-shelf span{font:italic 16px Georgia;color:#e6c388}
 @media(max-width:380px){.lab-shelf{grid-template-columns:1fr 1fr}.lab-shelf a{font-size:14px;gap:5px;padding:11px 6px}}
+.daily-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:8px;margin:20px 0 26px}
+.daily-list strong{grid-column:1/-1}
+.daily-list a{padding:11px 14px;border-left:3px solid #c19b65;background:#203b3b;color:#edf0dc;font-size:15px}
+.daily-list a:hover{color:#ffdf96}

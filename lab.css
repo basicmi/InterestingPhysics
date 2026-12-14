@@ -14,3 +14,8 @@ canvas{display:block;width:100%;height:auto;border-radius:7px;background:#112d30
 article{padding:26px 0}
 summary{cursor:pointer;color:#166052}
 @media(max-width:815px){.work{display:block;padding:10px}.tools{border-top:1px solid #c5cec3;padding-top:12px;margin-top:12px}.tools label{padding-top:7px}.work button,.work select{padding:6px 8px;font-size:14px}.actions{gap:4px}.rp-tools{margin-bottom:0}body[data-lab] main>p{font-size:15px}}
+:is([data-lab="heat"],[data-lab="relativity"],[data-lab="cosmos"]) canvas{touch-action:auto;cursor:default}
+#story{margin-top:30px;border-top:2px solid #a26742;padding-top:24px}
+#story p{line-height:1.95}
+#story h3{font-size:21px}
+#bench{scroll-margin-top:16px}

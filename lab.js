@@ -184,7 +184,133 @@
    text(240,311,'原摆能量漂移 '+Math.abs(E(pair[0])-initialEnergy).toExponential(1)+' J',pale,14);
    readout.textContent=cross===null?'下端间距还未超过 0.5 米。试试让两摆多走几秒。':`首次相距超过 0.5 米的时刻为 ${cross.toFixed(2)} 秒。轨迹显示最近 4 秒。`;
  }
+ // The four experiments below share a seekable playhead. The scale-factor
+ // experiment advances in cosmic time, not equal increments of scale factor.
+ let cursor,scaleOnCanvas,cosmicTable=[],cosmicKey='';
+ function clock(x,y,t,label,color){
+   c.beginPath();c.arc(x,y,48,0,pi*2);c.fillStyle='#17373a';c.fill();c.strokeStyle=color;c.lineWidth=2;c.stroke();
+   for(let j=0;j<12;j++)dot(x+41*sin(j*pi/6),y-41*cos(j*pi/6),1.8,pale);
+   const a=t*2*pi;
+   path([[x,y],[x+33*sin(a),y-33*cos(a)]],color,3);
+   dot(x,y,4,color);text(x,y+73,label+' '+t.toFixed(2)+' 年',color,17);
+ }
+ function drawRelativity(){
+   const d=v('distance'),b=v('beta')/100,t=2*d*cursor/b,tau=t*sqrt(1-b*b);
+   const x=50+380*(1-Math.abs(1-2*cursor));
+   path([[50,82],[430,82]],pale,2,[4,4]);
+   dot(50,82,15,'#458ec5');dot(430,82,10,gold);
+   text(50,116,'地球');text(427,116,'折返点');
+   text(240,27,'单程 '+d+' 光年 · '+(cursor>=1?'重逢':cursor===.5?'折返':cursor<.5?'去程':'返程'));
+   c.save();c.translate(x,57);c.scale(cursor<=.5?1:-1,1);
+   c.fillStyle=mint;c.beginPath();c.moveTo(17,0);c.lineTo(-12,-9);c.lineTo(-6,0);c.lineTo(-12,9);c.fill();c.restore();
+   path([[x,69],[x,92]],mint,2);
+   clock(122,203,t,'地球钟',gold);clock(358,203,tau,'飞船钟',mint);
+   text(240,307,'指针每转一圈为一年',pale,14);
+   readout.textContent=`两钟相差 ${(t-tau).toFixed(2)} 年。抵达终点再返回，地球经过 ${(2*d/b).toFixed(2)} 年，飞船经过 ${(2*d/b*sqrt(1-b*b)).toFixed(2)} 年。`;
+ }
+ function drawHeat(){
+   const n=[1.4,1,1.2][mode],r=1-(1-v('volume')/100)*cursor,T0=v('temp'),T=T0*r**(1-n);
+   const work=n===1?-8.314*T0*Math.log(r):8.314*(T-T0)/(n-1);
+   const delta=2.5*8.314*(T-T0),p=r**(-n),wall=35+400*r;
+   text(240,28,`温度 ${T.toFixed(1)} K　 压力 ${p.toFixed(2)} 倍`,chalk,18);
+   c.fillStyle='rgba(244,156,68,'+(.04+.22*cursor*(n-1)/.4)+')';c.fillRect(35,54,400*r,125);
+   path([[444,54],[35,54],[35,179],[444,179]],pale,4);
+   path([[wall,116],[461,116]],pale,9);path([[wall,56],[wall,177]],chalk,11);
+   const bounce=x=>1-Math.abs((x%2)-1);
+   for(let i=1;i<=65;i++){
+     const f=cursor*8*sqrt(T/T0);
+     dot(42+(400*r-22)*bounce(i*.618+f*(1+.3*sin(i))),61+110*bounce(i*.371+f*(1+.42*cos(i))),3.1,n===1?mint:gold);
+   }
+   const factor=246/4500;
+   for(const [j,label,val,color] of [[0,'外界做功',work,chalk],[1,'内能增加',delta,gold],[2,'向外放热',work-delta,mint]]){
+     const y=205+j*38;
+     text(58,y+5,label,color);path([[110,y],[110+Math.max(0,val)*factor,y]],color,10);
+     text(412,y+5,Math.round(val)+' J',color);
+   }
+   readout.textContent=`体积剩余 ${(100*r).toFixed(1)}% · 气温升高 ${(T-T0).toFixed(1)} K。外界做功 = 内能增加 + 向外放热（各项独立取整）。`;
+ }
+ function drawLens(){
+   const u=v('phase'),f=v('focus'),h=v('height'),image=u===f?null:f*u/(u-f);
+   const k=Math.min(193/Math.max(u,f),110/h,212/f,210/Math.min(Math.abs(image||1),42),120/Math.min(Math.abs((image||1)*h/u),20));
+   scaleOnCanvas=k;
+   const at=(x,y)=>[240+k*x,155-k*y];
+   path([[12,155],[468,155]],pale);
+   c.beginPath();c.ellipse(240,155,9,128,0,0,2*pi);c.fillStyle='#76cbd251';c.fill();c.strokeStyle=mint;c.stroke();
+   for(const x of [-f,f]){dot(...at(x,0),3,chalk);text(at(x,0)[0],176,'F')}
+   arrow(...at(-u,0),0,-k*h,gold,3);
+   const far=238/k;
+   c.save();c.beginPath();c.rect(0,18,480,265);c.clip();
+   for(const [y,slope,color] of [[h,-h/f,gold],[0,-h/u,chalk]]){
+     path([at(-u,h),at(0,y),at(far,y+slope*far)],color,1.8);
+     if(image<0)path([at(0,y),at(image,y+slope*image)],color,1.6,[5,5]);
+   }
+   let desc='出射光平行，像在无穷远。';
+   if(image!==null){
+     const m=-image/u,inside=Math.abs(image*k)<225&&Math.abs(m*h*k)<125;
+     if(inside)arrow(...at(image,0),0,-m*h*k,mint,3);
+     desc=`${m>0?'正立虚像':'倒立实像'} · 像距 ${image.toFixed(1)} cm · 像高为物高的 ${Math.abs(m).toFixed(2)} 倍。${inside?'':'像超出当前视窗。'}`;
+   }
+   c.restore();
+   text(240,304,`物距 ${u} cm　焦距 ${f} cm　${image===null?'平行出射':image>0?'实像':'虚像'}`,mint,17);
+   readout.textContent=desc;
+ }
+ function fractions(){
+   const m=v('matter')/100,r=v('radiation')/100;
+   return [m,r,Math.max(0,1-m-r)];
+ }
+ function cosmos(){
+   const [m,r,L]=fractions(),sig=[m,r].join('/');
+   if(cosmicKey!==sig){
+     cosmicKey=sig;cosmicTable=[0];
+     for(let i=1;i<=1900;i++){
+       const a=.1+(i-.5)/1000;
+       cosmicTable.push(cosmicTable[i-1]+.01396846*a/sqrt(r+m*a+L*a**4));
+     }
+   }
+ }
+ function elapsed(a){
+   const n=clamp((a-.1)*1000,0,1900),i=Math.floor(n);
+   return cosmicTable[i]+(n-i)*((cosmicTable[i+1]??cosmicTable[i])-cosmicTable[i]);
+ }
+ function drawCosmos(){
+   const [m,r,L]=fractions(),a=cursor,t=elapsed(a);
+   const accel=L-m/(2*a**3)-r/a**4,H=70*sqrt(r/a**4+m/a**3+L);
+   const x=t=>50+394*t/cosmicTable[1900],y=a=>283-64*a;
+   for(let j=0;j<3;j++)for(let i=0;i<5;i++)dot(240+(i-2)*47*a,86+(j-1)*24*a,3,i===2&&j===1?gold:mint);
+   text(240,25,`a = ${a.toFixed(2)}  ·  ${Math.abs(accel)<1e-8?'加速度为零':accel>0?'加速膨胀':'减速膨胀'}`,gold,18);
+   path([[50,150],[50,283],[446,283]],pale);
+   path([[50,y(1)],[445,y(1)]],pale,1,[5,5]);text(25,y(1)+5,'1');text(25,160,'2');
+   path(cosmicTable.map((t,i)=>[x(t),y(.1+i/1000)]),mint,2);
+   dot(x(t),y(a),6,gold);
+   text(245,306,`经过 ${t.toFixed(2)} / ${cosmicTable[1900].toFixed(2)} 十亿年`,chalk);
+   readout.textContent=`今日宇宙学常数占比 ${Math.round(100*L)}% · 所选时刻 H = ${H.toFixed(1)} km/s/Mpc。曲线纵轴为尺度因子，虚线标记今天。`;
+ }
+ function timeline(draw,settings,step){
+   const lens=key==='lens',space=key==='cosmos',min=+sliders[0].min,max=+sliders[0].max;
+   return {draw,settings,step:0,init(){
+     if(space)cosmos();
+     cursor=lens||space?v('phase'):v('phase')/100;
+     ended=lens?cursor<=min:space?cursor>=max:cursor>=1;
+   },advance(dt){
+     if(ended){cursor=lens?max:space?min:0;ended=false}
+     if(space){
+       const target=elapsed(cursor)+dt*cosmicTable[1900]/12;
+       let lo=.1,hi=2;
+       for(let j=0;j<24;j++){const mid=(lo+hi)/2;if(elapsed(mid)<target)lo=mid;else hi=mid}
+       cursor=dt===0?Math.min(2,cursor+step):target>=cosmicTable[1900]?2:hi;
+     }else if(lens)cursor=Math.max(min,cursor-(dt?dt*3:step));
+     else cursor=Math.min(1,cursor+(dt?dt/12:step));
+     set('phase',lens||space?cursor:100*cursor);
+     if(lens||space)mode=-1;
+     ended=lens?cursor<=min:space?cursor>=max:cursor>=1;
+     if(ended)pause();
+   }};
+ }
  const labs={
+  relativity:timeline(drawRelativity,[[0,80,4],[0,99,4],[0,10,4]],.05),
+  heat:timeline(drawHeat,[[0,50,300],[0,50,300],[0,50,300]],.05),
+  lens:timeline(drawLens,[[24,10,2],[6,10,2],[10,10,2]],1),
+  cosmos:timeline(drawCosmos,[[.1,30,0],[.1,100,0],[.1,0,100]],.05),
   magnet:{init:()=>{rotation=v('angle')},draw:drawMagnet,advance:dt=>{
    rotation=(rotation+dt*30)%360;set('angle',Math.round(rotation/5)*5);mode=-1;
   },step:5/30,settings:[[220,180,100],[220,0,100],[220,0,0]]},
@@ -206,18 +332,24 @@
  }
  function preset(i){
    mode=i;probe=[240,160];
+
    sliders.forEach((s,j)=>s.value=lab.settings[i][j]);refresh();
  }
  run.onclick=()=>{
    if(active){pause();return}
-   if(ended)refresh();
+   if(ended&&!$('phase'))refresh();
    active=true;last=performance.now();run.textContent='暂停';frame=requestAnimationFrame(tick);
  };
- $('step').onclick=()=>{pause();if(ended)refresh();lab.advance(lab.step);render()};
+ $('step').onclick=()=>{pause();if(ended&&!$('phase'))refresh();lab.advance(lab.step);render()};
  $('reset').onclick=()=>{set('rate',1);preset(0)};
- presets.forEach((b,i)=>b.onclick=()=>preset(i));
+ presets.forEach((b,i)=>b.onclick=()=>{if(key==='heat'){mode=i;refresh()}else preset(i)});
  sliders.forEach(s=>s.oninput=()=>{
-   if(key==='slits'){
+   if(key==='cosmos'){
+     if(v('matter')+v('radiation')>100)set(s.id==='matter'?'radiation':'matter',100-v(s.id));
+     if(s.id!=='phase')mode=-1;
+   }else if(key==='heat'||s.id==='phase'){
+     if(key==='lens')mode=-1;
+   }else if(key==='slits'){
      if(s.id==='mark')mode=v('mark')===100?1:0;
    }else mode=-1;
    refresh();
@@ -227,6 +359,7 @@
  }
  function move(e){
    if(drag===null)return;
+   if(key==='lens'){set('phase',(240-coords(e)[0])/drag.scale);mode=-1;refresh();return}
    const [x,y]=coords(e);
    if(key==='magnet'){
      if(drag==='probe')probe=[clamp(x,21,459),clamp(y,21,299)];
@@ -243,10 +376,11 @@
    render();
  }
  canvas.onpointerdown=e=>{
-   if(key==='slits'||!e.isPrimary)return;
+   if(['slits','heat','relativity','cosmos'].includes(key)||!e.isPrimary)return;
    pause();canvas.setPointerCapture(e.pointerId);
    const [x,y]=coords(e),dist=([a,b])=>hypot(a-x,b-y);
    if(key==='magnet')drag=magnets().some(m=>m[3]&&dist(m)<43)?'magnet':'probe';
+   if(key==='lens')drag={scale:scaleOnCanvas};
    if(key==='orbit')drag='launch';
    if(key==='pendulum'){
      const pts=points(pair[0]);

@@ -317,6 +317,26 @@
         "04",
         "lab-pendulum.html",
         "混沌双摆 · 只差 0.1°，多久后会各走各路？"
+      ],
+      [
+        "05",
+        "lab-relativity.html",
+        "相对论 · 两只对准的钟，重逢时还一样吗？"
+      ],
+      [
+        "06",
+        "lab-heat.html",
+        "热力学 · 打气筒发热，能全怪摩擦吗？"
+      ],
+      [
+        "07",
+        "lab-lens.html",
+        "光学 · 放大镜为什么会把字倒过来？"
+      ],
+      [
+        "08",
+        "lab-cosmos.html",
+        "宇宙演化 · 宇宙一直在膨胀，为什么还会减速？"
       ]
     ]
   ]
@@ -340,7 +360,7 @@
   const search=panel.querySelector('input');
   const sections=groups.map(([title,items],i)=>{
     const el=document.createElement('details');
-    const number=i===9?'四台':i===8?'四场':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
+    const number=i===9?'八台':i===8?'四场':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
     el.innerHTML=`<summary><span>${number}</span>${title}</summary>`;
     for(const [n,path,name] of items){
       const a=document.createElement('a');
