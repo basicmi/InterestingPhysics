@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光进入水里，跑得更快还是更慢？ · 物理发现史</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="debate.css"><script defer src="debate.js"></script><script defer src="contents.js"></script></head>
+<body data-debate="rays"><header><a href="book.html">← 全书目录</a><span>历史推演　/　01</span></header>
+<main><article><div class="intro-card"><small>1704　/　牛顿与惠更斯</small><h1>光进入水里，跑得更快还是更慢？</h1><p class="standfirst">把一根筷子斜插进玻璃杯，从侧面看，它像是在水面折了一下。你在桌上摆一块量角器，打算用这道弯折解决一场关于光的争论。你会量什么？</p></div>
+<p>惠更斯的《光论》已在 1690 年问世。1704 年，牛顿出版《光学》。此时惠更斯已经去世，两本书留下了可以隔空交锋的预言。两人都得面对同一条老规矩，光从空气斜射进水里，方向会靠近水面的法线，也就是垂直于水面的那条线。</p><small>以下立场按史料改写，实验跨越不同年代。请暂时搁置后来学到的答案。选择与理由保存在当前浏览器。</small>
+<section id="choose"><small>01　/　先作判断</small><h2>你更愿意从哪一种解释出发？</h2>
+<h3>微粒图景</h3><p>想象一颗小球贴近水面时，受到垂直指向水里的吸引。平行水面的分速度不变，垂直分速度增大，运动方向便更靠近法线。按这套力学模型，微粒入水后应该加速。</p><h3>波前图景</h3><p>想象一排人斜着从石路走进沙地。先踩到沙的一端慢下来，队列就转了向。惠更斯用波前的逐点传播解释折射。要让光朝法线偏转，水里的波必须走得更慢。</p>
+<div class="votes"></div>
+<label class="reason">写下理由，或说说什么证据会改变你的看法（选填）<textarea maxlength="500" rows="3" placeholder="如果我观察到……"></textarea></label>
+<button class="next" disabled>锁定初判，选择实验 →</button></section>
+<section id="test" hidden><small>02　/　寻找证据</small><h2>只有一次优先选择，你先测什么？</h2>
+<div class="options"><button>量水中的折射角</button><button>比较等长水路和空气路的用时</button></div>
+<p class="hint">选一项查看读数，再切换到另一项比较。图中数值来自教学模型。</p>
+<div class="trial" hidden><h3>角度怎样变化？</h3><svg viewBox="0 0 340 184" role="img" aria-label="角度怎样变化？"></svg>
+  <label>空气中的入射角 <output for="param0"></output><input id="param0" type="range" min="0" max="80" step="5" value="45"></label>
+  <p class="reading" role="status"></p><small>固定水相对空气的折射率为 4/3，角度相对法线测量。蓝绿色与棕色虚线代表两模型共同预言的方向。</small><p>把入射角调到 45°。两套模型都给出约 32° 的折射角。微粒模型保留了沿界面的速度分量，波动模型要求界面两边的波峰衔接；代入各自的速度比，正弦定律竟然一样。再精细的量角器也无法仅凭这一个结果作出选择。</p></div><div class="trial" hidden><h3>哪条路耗时更久？</h3><svg viewBox="0 0 340 184" role="img" aria-label="哪条路耗时更久？"></svg>
+  <label>单程路长 <output for="param1"></output><input id="param1" type="range" min="3" max="30" step="1" value="9"></label>
+  <p class="reading" role="status"></p><small>取空气中光速约为每纳秒 0.30 米。色条显示两种假说的水中单程用时，竖线为空气基准。忽略色散，数值为模型换算。</small><p>旋转镜在光往返的间隙也转过了一点角度。让光多花一点时间，反射像就会额外偏移。1850 年，傅科用这种思路比较两种介质，发现光在水中传播得更慢。若光在空气中走这段路需 3 纳秒，图中的两个模型分别预言约 2.25 和 4 纳秒，连变化的方向都相反。</p></div>
+<button class="next" disabled>看完证据，重新判断 →</button></section>
+<section id="judge" hidden><small>03　/　回看初判</small><h2>你会改主意吗？</h2><div class="record"></div>
+<div class="votes"></div><button class="next" disabled>查看历史结果 →</button></section>
+<section id="final" hidden><small>04　/　历史结果与边界</small><h2>傅科排除了哪一种微粒？</h2><p>被击中的是那种靠界面吸引来加速的经典微粒模型。后来爱因斯坦为解释光与物质的能量交换提出光量子时，并没有把这条错误的水中速度预言带回来。单个光子能让计数器响一下，而许多次计数又会画出干涉条纹。旧争论里捆在一起的几个问题，到这里必须分开问。</p><p class="prompt">若只知道光在水里更慢，你能据此预言一个光子下一次会触发哪一只探测器吗？</p>
+<h3>回到实验室</h3><footer><a href="stories/prism.html">彩虹的颜色，原先藏在光里还是玻璃里？</a><a href="stories/interference.html">让两束光相遇，为什么反倒会暗下去？</a><a href="stories/photoelectric.html">换一盏更亮的红灯，为什么仍赶不走电子？</a><a href="light.html#lab">操作单光子干涉仪</a></footer>
+<a class="go" href="debate-atoms.html">下一场 · 玻尔兹曼与奥斯特瓦尔德 →</a></section>
+<div class="foot"><span id="status"></span><button id="reset">重新推演</button></div>
+<details><summary>史料与延伸阅读</summary><footer><a href="https://darwin-online.org.uk/converted/pdf/1864_Smithsonian_Annual_Report_A6846.pdf#page=165">傅科的水中光速实验 · 历史文献英译 ↗</a><a href="https://www.hyperphysics.phy-astr.gsu.edu/hbase/geoopt/refr.html">惠更斯原理与折射 ↗</a></footer></details></article></main></body></html>

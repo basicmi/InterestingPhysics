@@ -1,0 +1,26 @@
+body[data-debate] main{max-width:740px}
+.intro-card{padding-top:36px}
+.intro-card h1{font-size:clamp(32px,5vw,52px)}
+.intro-card .rp-plate{display:grid;grid-template-columns:38% 1fr;align-items:center;background:#e9ede2;margin:24px 0;padding:18px;gap:24px;border-radius:6px}
+.rp-plate img{display:block;width:100%;max-height:255px;object-fit:contain}
+.rp-plate button{background:none;padding:0;color:#18564f;cursor:zoom-in}
+.rp-plate figcaption strong{display:block;font-size:17px;margin-bottom:10px;color:#183b37}
+.rp-plate figcaption button{display:block;text-decoration:underline;margin-top:12px}
+.votes,.options,.foot{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.votes button,.options button,#reset{border:1px solid #8c9e92;color:#194c45;background:transparent;font-size:15px}
+button[aria-pressed=true]{background:#1d534b;color:white;border-color:#1d534b}
+button:disabled{background:#e5e8df;color:#626e68;cursor:default}
+button:focus-visible,textarea:focus-visible{outline:3px solid #b16c36;outline-offset:3px}
+.reason,.foot,.hint{color:#536558;font-size:15px}
+textarea{width:100%;display:block;background:#fffef8;border-radius:5px;font:16px/1.6 system-ui;color:#173e39;border:1px solid #9eada2;margin:8px 0 20px;padding:12px;box-sizing:border-box}
+.trial{background:#e9eee4;border-radius:8px;padding:clamp(14px,4vw,30px);margin:20px 0}
+.trial h3{margin-top:0}.trial svg{background:#fcfbf6;border-radius:5px;max-height:300px}
+.trial small{font-weight:400;letter-spacing:0;color:#526358}
+.reading,.prompt,.record{border-left:3px solid #b87945;padding-left:14px;font-weight:550;overflow-wrap:anywhere;white-space:pre-line}
+.foot{align-items:center;justify-content:space-between}
+#final .go{margin-top:24px}
+@media(max-width:540px){.intro-card .rp-plate{grid-template-columns:1fr;gap:4px}.rp-plate img{max-height:210px}.votes button,.options button{flex:1 1 100%}}
+.votes button:disabled{color:#4f6158;background:#edf0e7}
+.votes button[aria-pressed=true]:disabled{color:#163f36;background:#d4e7da;box-shadow:inset 0 0 0 1px #346b57}
+.foot{padding-bottom:12px}
+@media(max-width:700px){body[data-debate] main{padding-bottom:100px}}

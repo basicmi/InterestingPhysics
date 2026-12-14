@@ -78,3 +78,9 @@ main.story-page figure.rp-plate{display:grid;grid-template-columns:1fr 1fr;gap:1
 .rp-plate figcaption strong{display:block;font-size:17px;margin-bottom:8px}
 .rp-plate figcaption button{display:block;text-decoration:underline;margin-top:12px}
 @media(max-width:560px){main.story-page figure.rp-plate{grid-template-columns:1fr}.rp-tools button{padding:9px}.rp-grid{grid-template-columns:1fr 1fr;gap:6px}.rp-grid img{height:105px}.rp-grid button{font-size:13px}}
+.hearings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:10px;margin:20px 0 28px}
+.hearings strong{grid-column:1/-1;font-size:18px}
+.hearings a{display:flex;align-items:center;gap:14px;padding:12px;background:#f6f2e7;border-radius:7px;color:#714328;text-decoration:none;border:2px solid transparent;font:13px/1.6 system-ui}
+.hearings a:hover,.hearings a:focus-visible{border-color:#be9957;color:#73451d}
+.hearings img{width:62px;height:84px;object-fit:cover;object-position:center 26%;border-radius:4px}
+.hearings b{display:block;color:#183d37;font-size:16px;margin-top:4px}

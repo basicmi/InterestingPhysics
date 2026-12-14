@@ -270,7 +270,7 @@
       ]
     ]
   ]
-];
+,["科学争论",[["01", "debate-rays.html", "牛顿与惠更斯 · 光进入水里，跑得更快还是更慢？"], ["02", "debate-atoms.html", "玻尔兹曼与奥斯特瓦尔德 · 能算准气压，就算找到了原子吗？"], ["03", "debate-epr.html", "爱因斯坦与玻尔 · 两地的答案，能在出发前写好吗？"]]]];
   const url = new URL('.', document.currentScript.src);
   const onBook = location.pathname.endsWith('/book.html');
   const onHome = location.pathname.endsWith('/') || location.pathname.endsWith('/index.html');
@@ -290,7 +290,7 @@
   const search=panel.querySelector('input');
   const sections=groups.map(([title,items],i)=>{
     const el=document.createElement('details');
-    const number=i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
+    const number=i===8?'三场':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
     el.innerHTML=`<summary><span>${number}</span>${title}</summary>`;
     for(const [n,path,name] of items){
       const a=document.createElement('a');
@@ -326,7 +326,7 @@
     const focus=part?el.querySelector('summary'):current;
     if(focus&&!search.value)list.scrollTop+=focus.getBoundingClientRect().top-list.getBoundingClientRect().top-120;
   }
-  const archive={
+  const archive={"debate-rays.html": ["media/archive/debate5.webp", "1674 · 惠更斯肖像", "惠更斯用波前构造解释折射。看完两种解释，再决定是拿起量角器，还是想办法把光的路程变成钟上的时间。", "Gérard Edelinck · 荷兰国立博物馆", "公有领域", "https://commons.wikimedia.org/wiki/File:Christiaan_Huygens_(1674)_Portrait.png"], "debate-atoms.html": ["media/archive/debate1.webp", "1902 · 路德维希·玻尔兹曼", "玻尔兹曼于 1906 年去世。佩兰随后对布朗运动的定量测量，为此前的原子论争论带来了新的证据。", "摄影者不详 · 维也纳大学资料", "公有领域", "https://commons.wikimedia.org/wiki/File:Boltzmann-Ludwig.jpg"], "debate-epr.html": ["media/archive/debate2.webp", "1925 · 玻尔与爱因斯坦在莱顿", "埃伦费斯特在家里拍下了两位物理学家。距离 EPR 论文发表还有十年，这张照片记录的是更早的一次相聚。", "Paul Ehrenfest", "公有领域", "https://commons.wikimedia.org/wiki/File:Niels_Bohr_Albert_Einstein_by_Ehrenfest.jpg"],
   "stories/jovian.html": [
     "media/jupiter.png",
     "1610 年观测 · 木星旁的亮点",
@@ -447,7 +447,7 @@
   function picture(path){
     const [file,title,desc,author,license,source]=archive[path];
     const credit=license.startsWith('CC')?`<a href="https://creativecommons.org/licenses/by-sa/${license.slice(-3)}/">${license}</a>`:license;
-    const name=links.find(a=>relative(a)===path).lastChild.textContent;
+    const name=links.find(a=>relative(a)===path).childNodes[1].textContent;
     const sheet=node('div','rp-photo',`<h2>${title}</h2><a href="${url+file}" target="_blank" rel="noopener"><img src="${url+file}" alt="${title}"></a>
       <p>${desc}</p><small>${author} · ${credit} · <a href="${source}" target="_blank" rel="noopener">来源与原图 ↗</a></small>
       <div><button type="button">← 上一张</button><button type="button">下一张 →</button></div><a href="${url+path}">${name}</a>`);
@@ -467,7 +467,7 @@
   }
   album.onclick=gallery;
   if(onBook||onHome){
-    const link=node('button','rp-launch','浏览史料图册　·　10 份图像　↗');
+    const link=node('button','rp-launch','浏览史料图册　·　13 份图像　↗');
     link.onclick=gallery;document.querySelector('.paths').after(link);
   }
   if(archive[page]){

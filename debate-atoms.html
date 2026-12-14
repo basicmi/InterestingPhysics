@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>能算准气压，就算找到了原子吗？ · 物理发现史</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="debate.css"><script defer src="debate.js"></script><script defer src="contents.js"></script></head>
+<body data-debate="atoms"><header><a href="book.html">← 全书目录</a><span>历史推演　/　02</span></header>
+<main><article><div class="intro-card"><small>1895　/　玻尔兹曼与奥斯特瓦尔德</small><h1>能算准气压，就算找到了原子吗？</h1><p class="standfirst">一团气体关在活塞下面。你压缩它，压力表的指针跟着上升。坐在旁边的两位物理学家都能算准指针停在哪里，却只有一位愿意把看不见的微粒当作解释的起点。</p></div>
+<p>十九世纪末，热力学已经能帮工程师算出许多可靠的结果。一个做实验的人有理由问，既然可以直接量热量、压力和体积，为什么还要押上一整套从未逐个看见的分子？玻尔兹曼与奥斯特瓦尔德对什么才算好解释有不同的判断。</p><small>以下立场按史料改写，实验跨越不同年代。请暂时搁置后来学到的答案。选择与理由保存在当前浏览器。</small>
+<section id="choose"><small>01　/　先作判断</small><h2>你更愿意从哪一种解释出发？</h2>
+<h3>原子与统计</h3><p>玻尔兹曼把压力与分子的碰撞联系起来，把热力学规律与大量微观状态的统计性质联系起来。这个方案有一项风险，也有一项好处。若物质真由有限数目的分子组成，平均值应当偶尔露出细小的起伏。</p><h3>先从可测量的能量出发</h3><p>奥斯特瓦尔德主张用能量及其转化来组织物理和化学。一个模型算得方便，未必能保证模型里画的每一样东西都真实存在。要说服这位怀疑者，你最好拿出一项独立可测的结果。</p>
+<div class="votes"></div>
+<label class="reason">写下理由，或说说什么证据会改变你的看法（选填）<textarea maxlength="500" rows="3" placeholder="如果我观察到……"></textarea></label>
+<button class="next" disabled>锁定初判，选择实验 →</button></section>
+<section id="test" hidden><small>02　/　寻找证据</small><h2>只有一次优先选择，你先测什么？</h2>
+<div class="options"><button>压缩稀薄气体</button><button>追踪悬浮小颗粒</button></div>
+<p class="hint">选一项查看读数，再切换到另一项比较。图中数值来自教学模型。</p>
+<div class="trial" hidden><h3>压缩后压力如何变化？</h3><svg viewBox="0 0 340 184" role="img" aria-label="压缩后压力如何变化？"></svg>
+  <label>剩余体积 <output for="param0"></output><input id="param0" type="range" min="25" max="100" step="5" value="50"></label>
+  <p class="reading" role="status"></p><small>以初始压力为 1，假定气体足够稀薄、温度固定。曲线为 p/p₀ = V₀/V。</small><p>恒温下，把体积压成一半，压力约为两倍。你可以用单位时间打到器壁上的分子变多来解释；也可以把玻意耳定律作为测得的宏观关系直接使用。这个实验测得很准，却没有独立给出一滴水里有多少分子。</p></div><div class="trial" hidden><h3>等待四倍时间，典型位移变成几倍？</h3><svg viewBox="0 0 340 184" role="img" aria-label="等待四倍时间，典型位移变成几倍？"></svg>
+  <label>观察间隔 <output for="param1"></output><input id="param1" type="range" min="1" max="16" step="1" value="4"></label>
+  <p class="reading" role="status"></p><small>教学模型取扩散系数 0.5 平方微米每秒，对照水流速度 1 微米每秒。比较一维均方根位移与匀速位移，曲线并非单颗粒轨迹。</small><p>1905 年，爱因斯坦给出了可测的量。在一条坐标轴上，若颗粒经历扩散，位移平方的平均值为 2Dt。把时间从 1 秒增至 4 秒，均方根位移只增至两倍。若是稳定水流推着它走，同样时间里位移会增至四倍。先从数据中扣去整体漂移，才能把抖动单独量出来。</p></div>
+<button class="next" disabled>看完证据，重新判断 →</button></section>
+<section id="judge" hidden><small>03　/　回看初判</small><h2>你会改主意吗？</h2><div class="record"></div>
+<div class="votes"></div><button class="next" disabled>查看历史结果 →</button></section>
+<section id="final" hidden><small>04　/　历史结果与边界</small><h2>佩兰为什么还要沿着高度数颗粒？</h2><p>测出扩散系数，再量颗粒半径、温度和液体黏度，可以用爱因斯坦的关系反推玻尔兹曼常数。佩兰又把显微镜的焦点一点点往上移。颗粒因重力在低处较多，热运动却使它们不至于全沉到底。不同高度上浓度的下降速度，也能给出同一个常数。两种方法一条看运动，一条看分布，最后推得相近的阿伏伽德罗常数。这比在一条曲线上调参数更难碰巧做到。</p><p class="prompt">假如你量错了颗粒半径，两种方法会一起出错吗？一致性检验有多强，取决于两种方法共享了哪些假设。</p>
+<h3>回到实验室</h3><footer><a href="stories/gas.html">堵住针筒，把空气压到一半会怎样？</a><a href="stories/brown.html">水已经静了，花粉里的颗粒为什么还在抖？</a><a href="stories/demon.html">一个只管开门的小妖，能把冷热分开吗？</a><a href="arrow.html#lab">倒放一盒小球的历史</a></footer>
+<a class="go" href="debate-epr.html">下一场 · 爱因斯坦与玻尔 →</a></section>
+<div class="foot"><span id="status"></span><button id="reset">重新推演</button></div>
+<details><summary>史料与延伸阅读</summary><footer><a href="https://plato.stanford.edu/entries/statphys-Boltzmann/">斯坦福哲学百科 · 玻尔兹曼与原子论 ↗</a><a href="https://webserver.lemoyne.edu/giunta/perrin.html">佩兰 · 布朗运动与分子实在 ↗</a></footer></details></article></main></body></html>
