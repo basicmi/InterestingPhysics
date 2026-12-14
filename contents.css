@@ -33,3 +33,48 @@ body.ri-modal{overflow:hidden}
 @media print{body.ri-docked{padding-left:0}#reader-index[open],#reader-open{display:none}}
 #reader-index .ri-list [hidden]{display:none}
 #reader-index summary,#reader-index .ri-head a{color:#20483d}
+#reader-index .ri-options{display:flex;gap:4px;margin:0 12px 9px}
+#reader-index .ri-options button{font:500 13px/1 system-ui;width:auto;flex:1;padding:0}
+#reader-index .ri-options button[aria-pressed=true]{background:#1d554b;color:white}
+#reader-index .ri-resume{margin:0 14px 8px;border-radius:5px;padding:8px;background:#e3ebdf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#reader-index .ri-count,#reader-index .ri-list p{color:#4a645c;font-size:13px;margin:5px}
+#reader-index .ri-list details a{display:block}
+#reader-index details a span{display:inline-block;margin-right:6px}
+#reader-index .ri-excerpt{display:block;margin:6px 0;line-height:1.6;color:#556861;overflow-wrap:anywhere}
+#reader-index .ri-excerpt mark{background:#f4db9d;color:#623308}
+#reader-index a.ri-star span:before{content:'★ ';color:#985617}
+#reader-index a.ri-done span:after{content:' ✓';color:#20594a}
+.rp-found{outline:2px solid #c0944f;outline-offset:5px;border-radius:3px}
+.rp-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 22px;font:14px system-ui}
+.rp-tools span{opacity:.8;margin-right:auto}
+.rp-tools button,.rp-launch{font:14px system-ui;background:transparent;color:inherit;border:1px solid #7f9589;border-radius:6px;padding:9px 12px;cursor:pointer}
+.rp-tools button[aria-pressed=true],.rp-launch:hover{background:#dce9d8;color:#18483c}
+.rp-launch{margin:0 0 12px}
+button.rp-word{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline dotted #b88a4c;text-underline-offset:.22em;cursor:help}
+.rp-tip,.rp-dialog{box-sizing:border-box;font:16px/1.75 system-ui;color-scheme:light;color:#223d39;background:#f9f8f1;border:1px solid #becbbb;border-radius:10px;box-shadow:0 12px 60px #0b1d1e40}
+.rp-tip{position:fixed;max-width:min(325px,94vw);padding:14px;z-index:1100;pointer-events:none}
+.rp-dialog{padding:clamp(16px,4vw,32px);width:min(92vw,800px);max-height:88dvh;overscroll-behavior:contain}
+.rp-dialog::backdrop{background:#051b1bcc}
+.rp-dialog:has(>.rp-entry){max-width:430px}
+.rp-dialog button{font:15px system-ui;color:#1c4d44;background:#eef1e7;padding:9px;cursor:pointer;border:1px solid #b6c4bb;border-radius:6px}
+.rp-dialog .rp-close{float:right;position:sticky;top:0;z-index:2;width:40px;height:40px;padding:0;font-size:24px}
+.rp-dialog h2{font:700 21px/1.5 system-ui;color:#203b35;margin:0 42px 18px 0}
+.rp-dialog a{color:#1e5c4f;text-decoration:underline}
+.rp-entry{padding:10px 0}
+.rp-entry strong,.rp-entry small{display:block;margin-right:32px}
+.rp-entry small,.rp-photo small{color:#7e5024;font-size:14px}
+.rp-entry p,.rp-photo p{margin:8px 0}
+.rp-gloss .rp-entry{border-bottom:1px solid #d8e0d7}
+.rp-gloss input{display:block;width:100%;padding:10px;border:1px solid #a6b7ae;background:white;color:#223d39;border-radius:6px;font:16px system-ui}
+.rp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(192px,100%),1fr));gap:14px;clear:both}
+.rp-grid h2{grid-column:1/-1}
+.rp-grid img{display:block;width:100%;height:160px;object-fit:contain;margin-bottom:10px}
+.rp-photo img{display:block;width:100%;max-height:52vh;object-fit:contain}
+.rp-photo div{display:flex;gap:8px;margin:12px 0}
+main.story-page figure.rp-plate{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;padding:18px;background:#f5f2e8;color:#214039;border-radius:7px;margin:24px 0}
+.rp-plate img{display:block;max-height:245px;width:100%;object-fit:contain}
+.rp-plate button{background:none;border:0;color:#24594c;padding:0;cursor:zoom-in}
+.rp-plate figcaption{font:15px/1.75 system-ui;color:#294d45}
+.rp-plate figcaption strong{display:block;font-size:17px;margin-bottom:8px}
+.rp-plate figcaption button{display:block;text-decoration:underline;margin-top:12px}
+@media(max-width:560px){main.story-page figure.rp-plate{grid-template-columns:1fr}.rp-tools button{padding:9px}.rp-grid{grid-template-columns:1fr 1fr;gap:6px}.rp-grid img{height:105px}.rp-grid button{font-size:13px}}

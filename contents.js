@@ -321,31 +321,333 @@
   function reveal(){
     const part=onBook?document.querySelector('.book-part:target'):null;
     const el=part?sections[Number(part.id.slice(5))-1]:current?.parentElement||sections[0];
-    if(!search.value)el.open=true;
+    if(!search.value&&!onlySaved)el.open=true;
+    if(onlySaved)return;
     const focus=part?el.querySelector('summary'):current;
     if(focus&&!search.value)list.scrollTop+=focus.getBoundingClientRect().top-list.getBoundingClientRect().top-120;
   }
+  const archive={
+  "stories/jovian.html": [
+    "media/jupiter.png",
+    "1610 年观测 · 木星旁的亮点",
+    "先找每行的大圆。小点从两边聚到一边，图二到图三之间还漏掉了一个阴天。",
+    "伽利略《星际信使》英译本",
+    "公版图版",
+    "https://www.gutenberg.org/files/46036/46036-h/46036-h.htm#Page_45"
+  ],
+  "stories/prism.html": [
+    "media/archive/12.webp",
+    "1672 · 牛顿的棱镜实验图",
+    "沿图底部的光路找两块棱镜。中间的小孔只让一部分光继续前进，这一步让第二次折射成为检验。",
+    "美国国会图书馆 · LCCN 92518608",
+    "美国公有领域",
+    "https://commons.wikimedia.org/wiki/File:Diagram_of_experiment_with_prisms_that_led_Newton_to_conclude_light_is_a_mixture_of_differently_refrangible_rays;_with_surrounding_text_LCCN92518608.jpg"
+  ],
+  "stories/earth-mass.html": [
+    "media/archive/0.webp",
+    "1798 · 卡文迪许的扭秤",
+    "沿中间的悬线往下看。横杆两端的小球离转轴很远，微弱引力也能产生可测的扭转。",
+    "Henry Cavendish · 原论文插图",
+    "公有领域",
+    "https://commons.wikimedia.org/wiki/File:Cavendish_Experiment.png"
+  ],
+  "stories/joule.html": [
+    "media/archive/1.webp",
+    "2008 年摄 · 焦耳的搅水装置",
+    "左边的容器与右边的桨叶原本要合在一起工作。试想把它们的热容量漏掉，估出的热量会偏大还是偏小？",
+    "Dr. Mirko Junge · 网页版缩放转码",
+    "CC BY-SA 3.0",
+    "https://commons.wikimedia.org/wiki/File:Joule_Apparatus.jpg"
+  ],
+  "stories/radio.html": [
+    "media/archive/7.webp",
+    "1879 年以前 · 麦克斯韦",
+    "麦克斯韦没能亲眼看到赫兹的火花。方程预言的波抵达实验室时，提出预言的人已经去世。",
+    "摄影者不详 · Smithsonian Libraries",
+    "馆藏标注无已知版权限制",
+    "https://commons.wikimedia.org/wiki/File:James_Clerk_Maxwell_profile.jpg"
+  ],
+  "stories/cepheids.html": [
+    "media/archive/3.webp",
+    "约 1898 · 亨丽埃塔·勒维特",
+    "想象一摞在不同夜晚拍下的底片。逐一认出同一颗变星，记下它变亮的周期，才有了比较不同恒星的依据。",
+    "摄影者不详 · Henrietta Swan Leavitt",
+    "公有领域",
+    "https://commons.wikimedia.org/wiki/File:Henrietta_Swan_Leavitt.jpg"
+  ],
+  "stories/brown.html": [
+    "media/archive/4.webp",
+    "1910 · 佩兰论文图 2",
+    "折线拐点才是依次记下的位置。两点间画出的直线省略了观测间隔内更多的随机运动。",
+    "Jean Perrin · F0x1 整理，网页版缩放转码",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Mouvement_brownien_et_molécules-f2.png"
+  ],
+  "stories/foil.html": [
+    "media/archive/13.webp",
+    "贝恩通讯社档案 · 卢瑟福",
+    "在盖革和马斯登记录的碰撞中，最能约束原子模型的是极少发生的大角度散射。卢瑟福要解释的恰好是那些罕见例外。",
+    "Bain News Service · 美国国会图书馆，拍摄日期未定",
+    "美国公有领域",
+    "https://commons.wikimedia.org/wiki/File:Prof._Ernest_Rutherford,_portrait_LCCN2014683386.jpg"
+  ],
+  "stories/cosmic-rays.html": [
+    "media/archive/5.webp",
+    "1912 年 8 月 · 气球归来",
+    "赫斯把电离室带上高空。升高时气压也在变，怎样分清空气变稀和辐射变强各贡献了多少？",
+    "摄影者不详 · 美国物理学会资料",
+    "公有领域",
+    "https://commons.wikimedia.org/wiki/File:Hessballon.jpg"
+  ],
+  "stories/mercury.html": [
+    "media/archive/6.webp",
+    "1919 · 索布拉尔日食观测",
+    "太阳被月球遮住，附近的恒星才有机会显现。要测光线偏折，还得与太阳不在这片天空时拍摄的星位比较。",
+    "Dyson、Eddington 与 Davidson · 1920 年报告图版",
+    "公有领域",
+    "https://commons.wikimedia.org/wiki/File:1919_eclipse_positive.jpg"
+  ]
+};
+  const glossary=[["椭圆", "Ellipse", "到两个焦点的距离之和固定的平面曲线。行星轨道近似椭圆，太阳在其中一个焦点。"], ["轨道", "Orbit", "天体相对选定参考系运动时画出的路径。"], ["木卫一", "Io", "木星的四颗伽利略卫星中最靠近木星的一颗。进出木星阴影的时刻可用于研究光的传播。"], ["卫星", "Satellite", "绕行星等天体运行的天然或人造物体。"], ["光速", "Speed of light", "真空中的光速 c 固定为每秒 299,792,458 米。介质中的光传播速度可以不同。"], ["扭秤", "Torsion balance", "把微弱的力矩转成悬丝的扭转角，借此测量很小的力。"], ["密度", "Density", "单位体积内的质量。若讨论粒子数密度，则数的是单位体积内的粒子数。"], ["近日点", "Perihelion", "天体绕太阳运行时，轨道上离太阳最近的点。"], ["进动", "Precession", "轨道或转轴的方向随时间逐渐转动的现象。"], ["压强", "Pressure", "单位面积上垂直于表面的力。帕斯卡等于牛顿每平方米。"], ["大气压", "Atmospheric pressure", "空气施加在物体表面上的压强，随海拔与天气变化。"], ["真空", "Vacuum", "物质极稀少的空间。实验中的真空仍可能残留少量气体。"], ["体积", "Volume", "物体或气体所占的三维空间大小。"], ["热机", "Heat engine", "在循环中吸收热量并把其中一部分转化成机械功的装置。"], ["热源", "Heat reservoir", "可向系统供热或从中吸热的环境。理想热库在交换热量时温度不变。"], ["机械功", "Mechanical work", "力沿位移传递的能量。恒力沿运动方向做的功等于力乘位移。"], ["温升", "Temperature rise", "物体温度的增加量。相同能量输入下，热容量大的物体温升更小。"], ["熵", "Entropy", "描述宏观状态的物理量。等概率时，玻尔兹曼熵随可实现该状态的微观状态数的对数增加。"], ["布朗运动", "Brownian motion", "悬浮微粒受到周围分子不均匀碰撞而出现的无规则运动。"], ["扩散", "Diffusion", "微观随机运动导致物质分布逐渐展宽的过程。"], ["棱镜", "Prism", "具有不平行折射面的透明光学元件，可使不同波长的光偏向不同方向。"], ["折射", "Refraction", "波在介质交界处因传播速度不同而改变方向的现象，垂直入射时方向可以不变。"], ["干涉", "Interference", "波或概率幅相加产生增强与减弱的现象，取决于相对相位。"], ["相位", "Phase", "标记周期性变化进行到哪一步的量。一整轮对应 360°。"], ["电流", "Electric current", "电荷通过某个截面的速率，单位是安培。"], ["磁场", "Magnetic field", "描述磁相互作用的场。它可以改变运动电荷的方向，也可以对磁矩施加力矩。"], ["电磁波", "Electromagnetic wave", "变化的电场与磁场共同传播形成的波。可见光和无线电波都是例子。"], ["驻波", "Standing wave", "空间中振幅分布固定的波动图样，常由两列反向传播的波叠加形成。"], ["以太", "Luminiferous ether", "历史上为解释光的传播而假设的介质。现代电磁理论无需这种介质。"], ["黑体", "Blackbody", "能吸收全部入射辐射的理想物体。热平衡时它发出的辐射谱只由温度决定。"], ["光子", "Photon", "电磁场的能量量子，单个光子的能量等于普朗克常量乘频率。"], ["频率", "Frequency", "每秒发生的周期数，单位是赫兹。"], ["衍射", "Diffraction", "波通过孔隙或遇到障碍后扩展、叠加产生的空间图样。"], ["波长", "Wavelength", "波在空间中完成一次周期变化所对应的距离。"], ["散射", "Scattering", "入射粒子或波与物质相互作用后改变传播方向或能量的过程。"], ["原子核", "Atomic nucleus", "原子中心的致密部分，带正电，集中了原子绝大部分质量。"], ["夸克", "Quark", "组成质子、中子等强子的基本粒子。日常条件下无法把单个夸克分离出来。"], ["超导", "Superconductivity", "材料在一定条件下出现零直流电阻、迈斯纳效应等特性的量子相态。"], ["磁通", "Magnetic flux", "磁场垂直分量在一个面上的积分。改变磁场方向或面积都能改变它。"], ["自旋", "Spin", "量子粒子的内禀角动量。不能把它简单当成小球绕轴自转。"], ["磁矩", "Magnetic moment", "描述物体在磁场中取向和相互作用强弱的矢量。"], ["贝尔不等式", "Bell inequality", "在局域因果性、设置独立等假设下，多组测量结果的统计关联必须遵守的限制。"], ["纠缠", "Entanglement", "复合量子系统的状态无法写成各部分独立状态的概率混合。"], ["隐变量", "Hidden variable", "某些理论为补充量子态描述而引入的额外变量。"], ["光谱", "Spectrum", "光的强度随波长或频率的分布，其中的谱线可以携带物质成分信息。"], ["电离", "Ionization", "原子或分子失去或获得电子，变成离子的过程。"], ["造父变星", "Cepheid variable", "亮度周期性变化的一类脉动恒星。经校准后可从周期推断光度。"], ["光度", "Luminosity", "天体每单位时间向外辐射的总能量，与观测者的距离无关。"], ["简并压", "Degeneracy pressure", "费米子受泡利不相容原理约束而产生的压力，在低温下仍可存在。"], ["白矮星", "White dwarf", "许多恒星演化后留下的致密星体，主要依靠电子简并压抵抗引力。"], ["脉冲星", "Pulsar", "自转使辐射束周期性扫过我们视线的中子星。"], ["中子星", "Neutron star", "主要由极致密核物质组成的恒星遗迹，典型半径约十多千米。"], ["引力波", "Gravitational wave", "以光速传播的时空扰动，能使自由物体间的相对距离出现微小变化。"], ["中微子", "Neutrino", "电中性、质量极小的基本粒子，极少与普通物质发生相互作用。"], ["宇宙射线", "Cosmic ray", "从太空到达地球的高能粒子，主要包括质子和其他原子核。"], ["红移", "Redshift", "观测波长比发射波长更长。红移量 z 是波长增加值与原发射波长之比。"], ["暗物质", "Dark matter", "由引力效应推断的一类物质，尚未确定其微观身份。"], ["微波背景", "Cosmic microwave background", "早期宇宙变得透明后留下的热辐射，随宇宙膨胀红移至今天的微波波段。"], ["超新星", "Supernova", "恒星演化中某些剧烈爆发事件。经过校准的 Ia 型超新星可用于测距。"], ["暗能量", "Dark energy", "在标准宇宙学框架下解释宇宙加速膨胀的成分，其物理本质仍待研究。"], ["黑洞", "Black hole", "具有事件视界的时空区域。从视界内出发的光无法逃到遥远外界。"], ["量子引力", "Quantum gravity", "研究引力与时空量子性质的理论方向，仍缺少经实验确立的完整理论。"], ["弦理论", "String theory", "以一维弦的量子态描述粒子的候选理论框架，作为自然界的统一描述尚未得到实验证实。"], ["守恒", "Conservation", "在指定系统和条件下，某个物理量的总值不随时间改变。"], ["对称性", "Symmetry", "对系统施加某种变换后，所讨论的规律或性质保持不变。"], ["傅里叶", "Joseph Fourier", "法国数学家和物理学家。他在热传导研究中系统运用三角级数来表示温度分布。"], ["热力学第二定律", "Second law of thermodynamics", "孤立系统的宏观熵不会自发降低。局部变得有序时，还要计入环境中的变化。"], ["比特", "Bit", "信息量的基本单位。两个等可能的结果中，知道实际发生了哪一个就获得一比特信息。"], ["阿伏伽德罗常数", "Avogadro constant", "一摩尔指定粒子所对应的粒子数除以一摩尔，数值为 6.02214076 × 10²³ mol⁻¹。"], ["角动量", "Angular momentum", "描述相对某个参考点的转动状态的量。若关于该点的合外力矩为零，角动量守恒。"], ["广义相对论", "General relativity", "爱因斯坦提出的引力理论。物质与能量影响时空几何，几何又影响物质与光的运动。"], ["量子力学", "Quantum mechanics", "用量子态和测量规则预测物理结果及其概率的理论，能够解释原子光谱与干涉等现象。"]];
+  const links=[...list.querySelectorAll('details a')];
+  const relative=a=>a.pathname.slice(url.pathname.length);
+  const page=current?relative(current):'';
+  const recordKey='interesting-physics:v1:';
+  const memory={};
+  let persistent=true;
+  function read(k){
+    try{return JSON.parse(localStorage.getItem(recordKey+k)) || memory[k] || {}}
+    catch{persistent=false;return memory[k]||{}}
+  }
+  function write(k,value){
+    memory[k]=value;
+    try{localStorage.setItem(recordKey+k,JSON.stringify(value))}
+    catch{persistent=false}
+  }
+  const node=(tag,cls,html='')=>{
+    const el=document.createElement(tag);
+    el.className=cls;el.innerHTML=html;return el;
+  };
+  const controls=node('div','ri-options','<button type="button">我的收藏</button><button type="button">史料图册</button><button type="button">术语表</button>');
+  const [stars,album,dictionary]=controls.children;
+  const resume=node('a','ri-resume');
+  list.before(controls,resume);
+  const preview=node('dialog','rp-dialog');
+  preview.setAttribute('aria-label','阅读资料');
+  document.body.append(preview);
+  function show(content){
+    preview.innerHTML='<button class="rp-close" aria-label="关闭">×</button>';
+    preview.append(content);
+    preview.querySelector('button').onclick=()=>preview.close();
+    if(!preview.open)preview.showModal();
+    preview.scrollTop=0;
+  }
+  preview.onclick=e=>{if(e.target===preview)preview.close()};
+  const pictures=Object.entries(archive);
+  function picture(path){
+    const [file,title,desc,author,license,source]=archive[path];
+    const credit=license.startsWith('CC')?`<a href="https://creativecommons.org/licenses/by-sa/${license.slice(-3)}/">${license}</a>`:license;
+    const name=links.find(a=>relative(a)===path).lastChild.textContent;
+    const sheet=node('div','rp-photo',`<h2>${title}</h2><a href="${url+file}" target="_blank" rel="noopener"><img src="${url+file}" alt="${title}"></a>
+      <p>${desc}</p><small>${author} · ${credit} · <a href="${source}" target="_blank" rel="noopener">来源与原图 ↗</a></small>
+      <div><button type="button">← 上一张</button><button type="button">下一张 →</button></div><a href="${url+path}">${name}</a>`);
+    sheet.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
+      const n=pictures.findIndex(([p])=>p===path);
+      picture(pictures[(n+(i?1:-1)+pictures.length)%pictures.length][0]);
+    });
+    show(sheet);
+  }
+  function gallery(){
+    const grid=node('div','rp-grid','<h2>物理发现史 · 史料图册</h2>');
+    for(const [p,[file,title]] of pictures){
+      const item=node('button','',`<img src="${url+file}" alt="">${title}`);
+      item.onclick=()=>picture(p);grid.append(item);
+    }
+    show(grid);
+  }
+  album.onclick=gallery;
+  if(onBook||onHome){
+    const link=node('button','rp-launch','浏览史料图册　·　10 份图像　↗');
+    link.onclick=gallery;document.querySelector('.paths').after(link);
+  }
+  if(archive[page]){
+    const [file,title,desc]=archive[page];
+    const fig=node('figure','rp-plate',`<button aria-label="放大并查看来源"><img src="${url+file}" alt="${title}"></button>
+      <figcaption><strong>${title}</strong>${desc}<button>放大与出处　↗</button></figcaption>`);
+    fig.querySelectorAll('button').forEach(b=>b.onclick=()=>picture(page));
+    document.querySelector('main .standfirst').after(fig);
+  }
+  function termCard([zh,en,def]){
+    return node('div','rp-entry',`<strong>${zh}</strong><small>${en}</small><p>${def}</p>`);
+  }
+  dictionary.onclick=()=>{
+    const box=node('div','rp-gloss','<h2>中英文术语</h2><input type="search" placeholder="输入中文或英文" aria-label="检索术语">');
+    const cards=glossary.map(t=>termCard(t));
+    const miss=node('p','','没有匹配的词条');miss.hidden=true;
+    box.append(...cards,miss);show(box);
+    const input=box.querySelector('input');
+    input.oninput=()=>{
+      cards.forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(input.value.trim().toLowerCase()));
+      miss.hidden=cards.some(c=>!c.hidden);
+    };
+  };
+  if(current){
+    const tip=node('div','rp-tip');document.body.append(tip);tip.hidden=true;
+    const used=new Set(), words=[...glossary].sort((a,b)=>b[0].length-a[0].length);
+    const pattern=new RegExp(words.map(w=>w[0]).join('|'),'g');
+    for(const p of document.querySelectorAll('main article p,main .standfirst')){
+      if(p.closest('.chapter-bench,.story-lab,.lab,details,figure')||p.matches('.kicker,[role=status]'))continue;
+      for(const n of [...p.childNodes]){
+        if(n.nodeType!==3)continue;
+        const frag=document.createDocumentFragment();let offset=0;
+        for(const m of n.data.matchAll(pattern)){
+          const zh=m[0];
+          if(used.has(zh))continue;
+          used.add(zh);
+          const t=words.find(w=>w[0]===zh);
+          const btn=node('button','rp-word',zh);btn.type='button';
+          btn.setAttribute('aria-label',zh+' · '+t[1]+'，查看释义');
+          function hover(){
+            tip.replaceChildren(termCard(t));tip.hidden=false;
+            const r=btn.getBoundingClientRect();
+            tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left))+'px';
+            tip.style.top=(r.top>tip.offsetHeight+12?r.top-tip.offsetHeight-6:r.bottom+6)+'px';
+          }
+          btn.onpointerenter=e=>{if(e.pointerType==='mouse')hover()};
+          btn.onfocus=hover;btn.onblur=btn.onpointerleave=()=>tip.hidden=true;
+          btn.onclick=()=>{tip.hidden=true;show(termCard(t))};
+          frag.append(n.data.slice(offset,m.index),btn);offset=m.index+zh.length;
+        }
+        if(offset){frag.append(n.data.slice(offset));n.replaceWith(frag)}
+      }
+    }
+    window.addEventListener('scroll',()=>tip.hidden=true,{passive:true});
+    window.addEventListener('keydown',e=>{if(e.key==='Escape')tip.hidden=true});
+  }
+  let onlySaved=false;
+  let toolbar;
+  if(current){
+    toolbar=node('div','rp-tools','<span></span><button type="button"></button><button type="button"></button>');
+    document.querySelector('main h1').after(toolbar);
+    const [star,done]=toolbar.querySelectorAll('button');
+    star.onclick=()=>{const v=read(page);v.star=!v.star;write(page,v);if(onlySaved)filter();else refresh()};
+    done.onclick=()=>{const v=read(page);v.done=!v.done;write(page,v);if(onlySaved)filter();else refresh()};
+  }
+  function refresh(){
+    let savedCount=0,doneCount=0;
+    for(const a of links){
+      const key=relative(a),v=read(key);
+      a.classList.toggle('ri-star',!!v.star);
+      a.classList.toggle('ri-done',!!v.done);
+      if(v.star)savedCount++;
+      if(v.done&&key.startsWith('stories/')&&!key.includes('inside-proton'))doneCount++;
+    }
+    stars.textContent='收藏 '+savedCount;
+    stars.setAttribute('aria-pressed',onlySaved);
+    list.querySelector('.ri-start span').textContent='已读 '+doneCount+' / 39 章';
+    const last=read('last'),a=links.find(l=>relative(l)===last.page);
+    resume.hidden=!a||last.page===page||!!search.value||onlySaved;
+    if(a){resume.href=url.href+last.page+'#resume';resume.textContent='续读 · '+a.childNodes[1].textContent}
+    if(toolbar){
+      const v=read(page),[star,done]=toolbar.querySelectorAll('button');
+      star.textContent=v.star?'★ 已收藏':'☆ 收藏';
+      done.textContent=v.done?'✓ 已读':'标为已读';
+      star.setAttribute('aria-pressed',!!v.star);done.setAttribute('aria-pressed',!!v.done);
+      toolbar.querySelector('span').textContent=persistent?'阅读 '+(v.percent||0)+'%':'仅本页暂存';
+    }
+  }
+  refresh();
+  window.addEventListener('pageshow',refresh);
+  window.addEventListener('storage',refresh);
+  if(current){
+    const ratio=()=>Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));
+    function savePosition(){
+      const v=read(page);
+      v.position=ratio();v.percent=Math.round(100*v.position);
+      write(page,v);write('last',{page});
+      toolbar.querySelector('span').textContent=persistent?'阅读 '+v.percent+'%':'仅本页暂存';
+    }
+    let delay;
+    window.addEventListener('scroll',()=>{clearTimeout(delay);delay=setTimeout(savePosition,150)},{passive:true});
+    window.addEventListener('pagehide',()=>{clearTimeout(delay);savePosition()});
+    const position=read(page).position;
+    if(position&&(!location.hash||location.hash==='#resume')&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+      window.addEventListener('load',()=>{if(scrollY<2)scrollTo(0,position*(document.documentElement.scrollHeight-innerHeight))},{once:true});
+    }
+  }
+  let loading=false;
+  search.placeholder='搜索全文、章名或编号';
+  search.setAttribute('aria-label',search.placeholder);
+  const original=new Map(links.map(a=>[a,a.lastChild.textContent]));
+  const hitInfo=node('p','ri-count');
+  hitInfo.setAttribute('role','status');list.prepend(hitInfo);
+  function loadText(){
+    if(window.physicsText||loading)return;
+    loading=true;
+    const script=document.createElement('script');
+    script.src=new URL('search-data.js',url);
+    script.onload=()=>{loading=false;filter()};
+    script.onerror=()=>{loading=false;hitInfo.textContent='全文索引暂不可用，仍可搜章名'};
+    document.head.append(script);
+  }
   let saved;
-  search.oninput=()=>{
-    const term=search.value.trim().toLowerCase();
-    if(term&&!saved)saved=sections.map(d=>d.open);
-    let found=false;
+  function filter(){
+    const raw=search.value.trim(),term=raw.toLowerCase(),filtering=!!term||onlySaved;
+    if(filtering&&!saved)saved=sections.map(d=>d.open);
+    let count=0;
     sections.forEach((d,i)=>{
       const all=d.querySelector('summary').textContent.includes(term);
-      for(const a of d.querySelectorAll('a'))a.hidden=!all&&!a.textContent.toLowerCase().includes(term);
+      for(const a of d.querySelectorAll('a')){
+        const file=relative(a),name=original.get(a);
+        const title=all||(a.firstChild.textContent+name).toLowerCase().includes(term);
+        const full=window.physicsText?.[file]||'';
+        const pos=title?-1:full.toLowerCase().indexOf(term);
+        a.querySelector('.ri-excerpt')?.remove();
+        a.hidden=(onlySaved&&!a.classList.contains('ri-star'))||(!title&&pos<0);
+        a.hash='';
+        if(!a.hidden){
+          count++;
+          if(pos>=0){
+            const snippet=node('small','ri-excerpt'),match=node('mark','');
+            match.textContent=full.slice(pos,pos+term.length);
+            snippet.append('…'+full.slice(Math.max(0,pos-12),pos),match,full.slice(pos+term.length,pos+term.length+18)+'…');
+            a.append(snippet);a.hash='find='+encodeURIComponent(raw);
+          }
+        }
+      }
       d.hidden=!d.querySelector('a:not([hidden])');
-      d.open=term?!d.hidden:saved?.[i]??d.open;
-      found ||= !d.hidden;
+      d.open=filtering?!d.hidden:saved?.[i]??d.open;
     });
-    if(!term)saved=null;
-    end.hidden=!end.textContent.includes(term);
-    list.querySelector('.ri-start').hidden=!!term;
-    empty.hidden=found||!end.hidden;
+    if(!filtering)saved=null;
+    end.hidden=onlySaved||!end.textContent.includes(term);
+    list.querySelector('.ri-start').hidden=filtering;
+    empty.textContent=onlySaved?'没有匹配的收藏':'没有匹配的章名或正文';
+    empty.hidden=count>0||!end.hidden||loading;
+    hitInfo.hidden=!filtering;
+    hitInfo.textContent=loading?'正在检索全文…':count+' 篇'+(onlySaved?'收藏':'匹配');
     list.scrollTop=0;
-    if(!term)reveal();
-  };
+    refresh();
+    if(!filtering)reveal();
+  }
+  stars.onclick=()=>{onlySaved=!onlySaved;filter()};
+  search.addEventListener('focus',loadText);
+  search.oninput=()=>{loadText();filter()};
+  function findPassage(){
+    if(!location.hash.startsWith('#find='))return;
+    let term;
+    try{term=decodeURIComponent(location.hash.slice(6)).toLowerCase()}catch{return}
+    if(!term)return;
+    document.querySelector('.rp-found')?.classList.remove('rp-found');
+    const block=[...document.querySelectorAll('main p,main h2,main h3,main li,main figcaption,main summary,main label,main h1')].find(p=>p.textContent.toLowerCase().includes(term));
+    if(!block)return;
+    const details=block.closest('details');if(details)details.open=true;
+    block.classList.add('rp-found');
+    block.scrollIntoView({block:'center'});
+  }
+  window.addEventListener('load',findPassage);
+  window.addEventListener('hashchange',findPassage);
   search.onkeydown=e=>{
-    if(e.key==='Enter'&&!e.isComposing&&search.value.trim())list.querySelector('details:not([hidden]) a:not([hidden]),.ri-end:not([hidden])')?.click();
+    if(e.key==='Enter'&&!e.isComposing&&search.value.trim())(links.find(a=>!a.hidden&&!a.hash)||list.querySelector('details:not([hidden]) a:not([hidden]),.ri-end:not([hidden])'))?.click();
   };
   let folded=false;
   function update(){
@@ -370,7 +672,7 @@
     panel.close();
     update();
   }
-  panel.querySelector('button').onclick=close;
+  panel.querySelector('.ri-head button').onclick=close;
   panel.addEventListener('close',update);
   panel.addEventListener('click',e=>{
     if(!desktop.matches&&(e.target.closest('a')||e.clientX>panel.getBoundingClientRect().right))close();
@@ -394,7 +696,7 @@
     let previous=-1;
     const track=()=>{
       const index=parts.findLastIndex(el=>el.getBoundingClientRect().top<140);
-      if(previous===index||search.value)return;
+      if(previous===index||search.value||onlySaved)return;
       previous=index;
       sections.forEach((d,i)=>d.classList.toggle('ri-here',i===index));
       if(index>=0&&desktop.matches&&panel.open&&!panel.matches(':hover')&&!panel.contains(document.activeElement)){
