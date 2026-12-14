@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光究竟是什么 · 物理发现史专题</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="paths.css"><script defer src="paths.js"></script></head>
+<body data-path="light"><header><a href="book.html">← 全书目录</a><span>物理发现史　/　专题 03</span></header>
+<main><div class="opening"><small>03　/　1672 — 今天</small><h1>光究竟是什么</h1><p>把灯调暗，直到仪器一次只响一下。若每一次点击都很局部，为什么挡住其中一条路，另一头的暗处反而亮了？</p></div>
+<nav aria-label="专题时间线"><a href="#lab">实验</a><a href="#prism">1672</a><a href="#interference">1801</a><a href="#photoelectric">1905</a><a href="#reality">今天</a></nav>
+<article><section id="lab"><div class="lab"><h2>拆掉最后一块分束镜</h2><p>一束光在第一块分束镜处分开，走过两条路。调节相位差，再移走让两路重合的第二块分束镜。哪种情况下，出口能告诉你光从哪条路来？</p>
+<svg viewBox="0 0 350 205" role="img" aria-label="拆掉最后一块分束镜"></svg>
+<div class="buttons"><button id="play">播放</button><button id="step">下一步</button><button id="reset">复位</button></div>
+<label>两路相位差<output for="range"></output><input id="range" type="range" min="0" max="360" step="5" value="0"></label>
+<label><input type="checkbox" id="mode"> 移走第二块分束镜</label>
+<p id="reading" role="status"></p><details><summary>怎样读这张图？</summary><p>保留两条路，把相位调到 180°，A 口变暗。此时移走第二块分束镜，A 口恢复到一半。两个出口各连一条路时，改变相位不会改变任何一口的计数。把两路重新叠在一起，概率幅之间的相对相位才会显出来。</p></details>
+<p class="note">理想马赫－曾德尔干涉仪。两块分束镜均为 50∶50，无损耗。保留第二块时 A 口概率为 cos²(φ/2)，B 口取余。图中路径表示概率幅的传播，条形表示多次单光子探测的预期比例。</p></div><footer><a href="https://painterlab.caltech.edu/wp-content/uploads/2019/06/iqd_photon_stats_at_beamsplitters.pdf">加州理工 · 分束镜与光子统计 ↗</a></footer></section>
+<section id="prism"><small>1672</small><h2>玻璃给白光染了色吗？</h2><p>牛顿让一条窄窄的阳光穿过棱镜，墙上出现细长色带。玻璃把光改造成了不同颜色，和白光原先就混着不同成分，都能讲通第一张图。若只停在彩虹面前，两种故事谁也没输。</p><p>把一小段光单独挑出来，再送进第二块棱镜。它仍会转弯，却不再像原来的白光那样铺成整条色带。颜色与偏折的关系经得起第二次检验。但这项结果还没有选出光的微观图像。牛顿偏爱微粒，惠更斯用波前描述传播，两套图景都能解释许多几何光学现象。</p><footer><a href="stories/prism.html#evidence">进入本章实验 →</a><a href="stories/prism.html">读完整故事与史料</a></footer></section>
+<section id="interference"><small>1801</small><h2>两份亮度怎么会加成零？</h2><p>从同一光源分出的两路光在屏上相遇。单独遮住任一路，某处都有光。两路全开，这里却暗了。杨所推动的干涉解释有一个冒险的地方，它允许再加一路光反而把亮度减掉。</p><p>把波峰对准波谷，局部的电场相消。换一个位置，波峰重叠，能量转到亮处。若两路的相对相位在曝光时间内不断乱变，明暗条纹也会被平均掉。这就解释了为什么客厅里再开一盏普通灯，墙上通常不会出现一排黑条。</p><footer><a href="stories/interference.html#evidence">进入本章实验 →</a><a href="stories/interference.html">读完整故事与史料</a></footer></section>
+<section id="photoelectric"><small>1905</small><h2>金属表面在等什么？</h2><p>若电子能从连续照来的微弱光波中慢慢攒钱，红光只要照得够久，似乎也该付清逸出的代价。光电效应中，单光子过程却有一道由材料决定的频率门槛。超过门槛以后，最快电子的动能随频率线性增加。</p><p>爱因斯坦把一次交换的能量写成 hν。加亮同色光主要增加交换的机会，改变颜色才会改变单次的能量。密立根认真检验了这条直线，尽管他对光量子的解释长期持保留态度。实验可以迫使人接受一个定量关系，却未必马上让人接受提出关系的那套世界图景。</p><footer><a href="stories/photoelectric.html#evidence">进入本章实验 →</a><a href="stories/photoelectric.html">读完整故事与史料</a></footer></section>
+<section id="reality"><small>今天</small><h2>究竟是哪条路？</h2><p>回到上面的两只计数器。探测器可以一次只响一只，完整的概率分布却依赖两条路。若让路径与一个能留下可区分记录的装置纠缠，即使没有人去读记录，两条路径的干涉也会减弱乃至消失。</p><p>这给“观察”划出一个可实验的含义。可是，量子态是在描述世界本身，还是在组织我们对观测的预期？只要两种说法给出相同的统计结果，这台仪器就不能裁决它们。贝尔的下一步，是追问哪些看似哲学的假设会迫使统计结果出现差别。</p><footer><a href="stories/reality.html#workbench">进入本章实验 →</a><a href="stories/reality.html">读完整故事与史料</a></footer></section>
+</article><div class="paths"><a href="clocks.html"><b>01</b>天上的钟</a><a href="invisible.html"><b>02</b>看不见的东西</a><a href="light.html"><b>03</b>光究竟是什么</a><a href="arrow.html"><b>04</b>时间为什么有方向</a><a href="patterns.html"><b>05</b>自然为什么听从数学</a><a href="forces.html"><b>06</b>世界可以被统一吗</a></div><a class="go" href="book.html">返回全书 39 章 →</a></main></body></html>

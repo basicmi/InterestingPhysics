@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>时间为什么有方向 · 物理发现史专题</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="paths.css"><script defer src="paths.js"></script></head>
+<body data-path="arrow"><header><a href="book.html">← 全书目录</a><span>物理发现史　/　专题 04</span></header>
+<main><div class="opening"><small>04　/　1824 — 今天</small><h1>时间为什么有方向</h1><p>一杯热茶慢慢凉下来。把录像倒放，你一眼就知道哪里不对。可把画面放大到两个分子的碰撞，那一眼的把握还在吗？</p></div>
+<nav aria-label="专题时间线"><a href="#lab">实验</a><a href="#carnot">1824</a><a href="#joule">1840s</a><a href="#demon">1867</a><a href="#afterglow">今天</a></nav>
+<article><section id="lab"><div class="lab"><h2>倒放一盒小球的历史</h2><p>起初所有球都在左边。每一步随机抽一个编号，把那颗球换到另一边。先播放到第 60 步，试试往回拖，再对比继续抽签与按记录倒带。</p>
+<svg viewBox="0 0 350 205" role="img" aria-label="倒放一盒小球的历史"></svg>
+<div class="buttons"><button id="play">播放</button><button id="step">下一步</button><button id="reset">复位</button></div>
+<label>操作步数<output for="range"></output><input id="range" type="range" min="0" max="120" step="1" value="0"></label>
+<label><input type="checkbox" id="mode"> 第 60 步后按原顺序倒带</label>
+<p id="reading" role="status"></p><details><summary>怎样读这张图？</summary><p>开启倒带后走到第 120 步，所有球必定回到左边。每一步只搬一颗球，规则没有变。改变的是下一次该搬谁。若每次仍独立抽签，在等概率微观状态中，全部偏到左边的状态只有 1 个，两边各半却有 2,704,156 个。</p></details>
+<p class="note">埃伦费斯特双箱模型，24 颗球。抽签序列固定以便复查。倒带把前 60 次选中的编号依次反过来用。每个格子代表一个固定编号，左右两箱对应同一组格子。模型只演示组合数，不模拟真实分子碰撞。</p></div><footer><a href="https://courses.grainger.illinois.edu/ece534/fa2026/Notes2026/ECE534L23%2C24.pdf#page=11">伊利诺伊大学 · 双箱模型与时间箭头 ↗</a></footer></section>
+<section id="carnot"><small>1824</small><h2>同样多的热，为什么有时一文不值？</h2><p>一壶沸水和一盆冷水之间可以安排热机。等它们温度相同，能量依旧在，刚才能做功的机会却消失了。卡诺研究蒸汽机时，把锅炉、冷凝器和工作物质之间的一连串操作想象成能够原路返回的循环。</p><p>他仍沿用当时流行的热质观念。可他抓住的限制活了下来。倘若两台可逆机器在相同冷热源之间效率不同，就能用较强的一台倒拖较弱的一台，拼出违反热力学限制的循环。一个已被抛弃的物质图景，竟留下了衡量所有热机的尺度。</p><footer><a href="stories/carnot.html#evidence">进入本章实验 →</a><a href="stories/carnot.html">读完整故事与史料</a></footer></section>
+<section id="joule"><small>1840s</small><h2>把落下去的重物请回来</h2><p>焦耳让重物下降，带动叶片把水搅热。实验最难的部分之一，是温度只升高一点点，轴承摩擦和水桶与房间之间的热交换都可能混进来。要反复改变下降距离和次数，才有把握比较机械功与温升。</p><p>现在把重物放在地上，等温水自发冷却并反向搅动叶片，把它拉回原位。能量账允许这件事，孤立的一桶水却不会如此整齐地安排分子。第一定律能告诉你总数守恒，却不能替你选出电影的播放方向。</p><footer><a href="stories/joule.html#evidence">进入本章实验 →</a><a href="stories/joule.html">读完整故事与史料</a></footer></section>
+<section id="demon"><small>1867</small><h2>门卫有一本必须清空的账</h2><p>麦克斯韦设想一个小门卫，能辨出快慢分子，只在合适时刻开门。若它能从混合中重新挑出温差，热机又能开工。争论于是从分子的运动转向一个新问题，门卫怎样取得、保存和重复使用自己的记录？</p><p>在标准的等温条件下，把一个未知、等概率的比特重置到固定值，理想极限也要向环境排出至少 kT ln 2 的热量。这个代价有明确的操作条件。把它笼统说成“看一眼就发热”，反而掩盖了测量、存储与擦除之间的区别。</p><footer><a href="stories/demon.html#evidence">进入本章实验 →</a><a href="stories/demon.html">读完整故事与史料</a></footer></section>
+<section id="afterglow"><small>今天</small><h2>谁把球全放在左边？</h2><p>双箱模型最值得追问的是第零步。如果一开始就在典型的混合状态附近，向前看和向后看，往往都只看到小幅波动。我们先挑了一个罕见的起点，才看到如此明确的混合方向。</p><p>宇宙早期的物质和辐射几乎均匀，局部又很接近热平衡。考虑引力时，均匀分布却给后来的聚集、恒星和黑洞形成留下巨大余地。怎样精确定义一般时空的引力熵？早期宇宙为何处在如此特殊的条件下？小球模型把问题送到了这里，却没有替宇宙选定起点。</p><footer><a href="stories/afterglow.html#evidence">进入本章实验 →</a><a href="stories/afterglow.html">读完整故事与史料</a></footer></section>
+</article><div class="paths"><a href="clocks.html"><b>01</b>天上的钟</a><a href="invisible.html"><b>02</b>看不见的东西</a><a href="light.html"><b>03</b>光究竟是什么</a><a href="arrow.html"><b>04</b>时间为什么有方向</a><a href="patterns.html"><b>05</b>自然为什么听从数学</a><a href="forces.html"><b>06</b>世界可以被统一吗</a></div><a class="go" href="book.html">返回全书 39 章 →</a></main></body></html>

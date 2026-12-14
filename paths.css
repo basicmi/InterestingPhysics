@@ -1,0 +1,12 @@
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,238px),1fr));gap:8px;margin:22px 0}
+.paths a{display:flex;align-items:center;gap:12px;background:#eef0e6;color:#174943;text-decoration:none;font:600 16px/1.45 system-ui;padding:15px;border:1px solid #c7d0c2;border-radius:5px}
+.paths a:hover,.paths a:focus-visible{color:#873d21;background:#fff7e3}
+.paths b{font:italic 18px Georgia;color:#9e4b2f}
+.opening{padding:38px 0 16px;max-width:780px}
+.opening h1{font-size:clamp(34px,6vw,62px)}
+[data-path] .lab h2{font-size:clamp(20px,4vw,27px);margin-top:0}
+[data-path] .note{font-size:14px;color:#49605a;margin:18px 0 0}
+[data-path] svg{max-height:320px;background:#faf8f1;border-radius:6px}
+[data-path] .lab label{display:flow-root}
+[data-path] #reading{min-height:3.8em}
+@media(max-width:480px){.paths{grid-template-columns:1fr 1fr}.paths a{padding:10px 7px;font-size:14px;gap:6px}.paths b{font-size:15px}.opening{padding-top:24px}}

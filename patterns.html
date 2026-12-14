@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自然为什么听从数学 · 物理发现史专题</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="paths.css"><script defer src="paths.js"></script></head>
+<body data-path="patterns"><header><a href="book.html">← 全书目录</a><span>物理发现史　/　专题 05</span></header>
+<main><div class="opening"><small>05　/　1609 — 今天</small><h1>自然为什么听从数学</h1><p>一条椭圆、一串正弦波、一次把实验推迟到明天的决定，怎样让人知道一颗星将去哪里，一块铁会怎样冷却，哪些量会保持不变？</p></div>
+<nav aria-label="专题时间线"><a href="#lab">实验</a><a href="#mars">1609</a><a href="#math-heat">1822</a><a href="#mercury">1918</a><a href="#reality">今天</a></nav>
+<article><section id="lab"><div class="lab"><h2>用同一只秒表量两段轨道</h2><p>从近日点出发，每次取一个周期的十二分之一。把行星移到远日点附近，比较同样时间内扫过的面积。再让它绕焦点匀角速转动试试。</p>
+<svg viewBox="0 0 350 205" role="img" aria-label="用同一只秒表量两段轨道"></svg>
+<div class="buttons"><button id="play">播放</button><button id="step">下一步</button><button id="reset">复位</button></div>
+<label>起始时刻（周期的百分比）<output for="range"></output><input id="range" type="range" min="0" max="100" step="1" value="0"></label>
+<label><input type="checkbox" id="mode"> 改用绕焦点匀角速的假想行星</label>
+<p id="reading" role="status"></p><details><summary>怎样读这张图？</summary><p>真实模型始终扫过约 8.33% 的面积。近日点的半径短，行星要转过更大的角度才能补足这份面积。对照模型的轨道形状一模一样，时刻表却错了。只有照片而没有日期，就很难给这两种模型分出胜负。</p></details>
+<p class="note">椭圆偏心率取 0.6，远大于火星，便于看清差别。金点为太阳，阴影表示随后 1/12 周期扫过的面积。真实模型用开普勒方程求位置，对照模型沿同一条椭圆按相同时间转过相同极角。</p></div><footer><a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter3-3/">NASA · 行星运动与面积定律 ↗</a></footer></section>
+<section id="mars"><small>1609</small><h2>一条曲线要过两道关</h2><p>第谷留下的火星记录给开普勒一个难题。能够把多处位置拟合得相当好的轨道方案，仍在关键位置留下约八角分的差异。若误差来自观测，改进仪器就好。可若记录比理论可靠，就得放弃一部分人们习惯的天上秩序。</p><p>椭圆回答行星能出现在哪里。等面积定律又多承诺了一件事，已知轨道、周期、今天的位置和运动方向，可以算出下个月的行星沿轨道走了多远。后来的牛顿力学揭开更广的联系，凡是力始终指向固定中心，关于该中心的力矩都为零，角动量守恒，于是等时扫过等面积。这一点甚至不要求力恰好按距离平方反比变化。</p><footer><a href="stories/mars.html#evidence">进入本章实验 →</a><a href="stories/mars.html">读完整故事与史料</a></footer></section>
+<section id="math-heat"><small>1822</small><h2>热铁圈里藏着多少个音符？</h2><p>在铁圈的一小段加热。你可以每秒拍一张温度图，也可以用一圈、两圈、三圈的正弦和余弦起伏来拼出起初的热斑。傅里叶的主张在当时引发了数学争议。光滑的波叠在一起，真能表示有尖角甚至跳跃的温度分布吗？</p><p>有限项近似在突变附近会留下波纹。可把问题换成稍后时刻的温度，热扩散恰好最先抹去那些很细的起伏。在线性均匀模型里，波数加倍，衰减率变成四倍。正向预测越来越容易，想从一张晚来的照片恢复起初那条细小热痕，却要把测量噪声一起放大。</p><footer><a href="stories/math-heat.html#workbench">进入本章实验 →</a><a href="stories/math-heat.html">读完整故事与史料</a></footer></section>
+<section id="mercury"><small>1918</small><h2>把实验挪到星期二</h2><p>把一只理想摆的完整实验从星期一挪到星期二，若外部条件相同，运动规律应当一样。这句话听起来平常。诺特在研究广义相对论引出的守恒问题时，给出了一条精确联系。在满足条件的作用量理论中，连续的时间平移对称对应能量守恒，连续的空间旋转对称对应角动量守恒。</p><p>现在让支点按外界规定的节奏上下移动。摆可以越荡越高，因为你没有把驱动支点的装置算进系统。只写摆自己的方程时，外界驱动显式依赖时间。问“哪个系统具有哪种对称性”，常比背诵一条守恒律更有用。</p><footer><a href="stories/mercury.html#evidence">进入本章实验 →</a><a href="stories/mercury.html">读完整故事与史料</a></footer></section>
+<section id="reality"><small>今天</small><h2>数学能帮我们挑选真实吗？</h2><p>回看椭圆实验。两种运动的几何轨迹完全相同，增加时间记录就能淘汰其中一种。可若两种量子解释连所有实验结果的概率都一样，再多测一百位小数也未必能选出一个。</p><p>数学有时还会替争论找出缺失的检验。贝尔把一组关于局域性和测量选择的假设变成相关量的上界。真正把不等式变成自然知识的，是研究者找到了一套能够违反它、又能在实验室里实现的测量。还有哪些看似永远相同的解释，只是我们尚未找到区分它们的量？</p><footer><a href="stories/reality.html#workbench">进入本章实验 →</a><a href="stories/reality.html">读完整故事与史料</a></footer></section>
+</article><div class="paths"><a href="clocks.html"><b>01</b>天上的钟</a><a href="invisible.html"><b>02</b>看不见的东西</a><a href="light.html"><b>03</b>光究竟是什么</a><a href="arrow.html"><b>04</b>时间为什么有方向</a><a href="patterns.html"><b>05</b>自然为什么听从数学</a><a href="forces.html"><b>06</b>世界可以被统一吗</a></div><a class="go" href="book.html">返回全书 39 章 →</a></main></body></html>
