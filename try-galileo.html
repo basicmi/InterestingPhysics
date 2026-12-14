@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>伽利略 · 斜面上，滚两秒能走多远？ · 重走发现之路</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="try.css"><script defer src="try.js"></script><script defer src="contents.js"></script></head>
+<body data-case="galileo"><header><a href="book.html">← 全书目录</a><span>重走发现之路　/　01　伽利略</span></header><main>
+<h1>斜面上，滚两秒能走多远？</h1><p>把一颗球从书的一端松开。它第一秒走过一小段。再给它一秒，从起点算起，它会走到哪里？</p>
+<section id="guess"><small>01　留下你的猜想</small><div><button>两倍远</button> <button>四倍远</button></div></section>
+<section id="trial" hidden><small>02　教学模拟 · 伽利略</small>
+<div class="panel"><div><svg viewBox="0 0 340 216" role="img" aria-label="先在一秒处取样，再测两秒和三秒。金点是球的位置，短线标出每秒的落点。"></svg><div id="reading" role="status"></div></div>
+<div><label>释放后经过的时间 <output></output><input type="range" min="1" max="4" step="1" value="1" data-unit="s"></label><p>先在一秒处取样，再测两秒和三秒。金点是球的位置，短线标出每秒的落点。</p><button id="take">测量</button> <button id="reset">重来</button></div></div>
+<ol id="notes" aria-label="最近五次记录"></ol><button id="open" hidden>对照猜想，读发现史 ↓</button></section>
+<article hidden tabindex="-1"><small>03　回看证据</small><div id="review"></div><h2>一壶水怎样替代秒表</h2><p>让球从高处落下，手刚松开，声音已经传来。伽利略把落体问题搬到一条长木槽上。把一端垫高一点，重力沿槽的分量就小了。这样一来，他有时间在球滚动时接住细管流出的水，再称出水的重量。只要流量稳定，水重之比就是时间之比。</p><p>想象把终点移到全程的四分之一。若球匀速滚动，杯里的水也该只剩四分之一。实际的规律却预言杯里还有一半。反过来看，第一秒走一份，第二秒新增三份，第三秒又新增五份。每秒增加的路程有规律地变大，累计起来恰好是平方数。</p>
+<h3>模型说明</h3><p>这里设球从静止开始，加速度恒为 0.20 m/s²，按 s = at²/2 生成理想读数。滚动需要分配能量给转动，所以不能把这个加速度直接当作自由落体的 g。</p><h3>留给你的问题</h3><p>如果每次开水阀都慢了同样长的时间，哪一段的相对误差最大？</p><footer><a href="https://iris.uniroma3.it/handle/11590/559576">罗马第三大学 · 斜面与水钟复原 ↗</a><a href="lab-pendulum.html">延伸阅读与实验 →</a></footer></article>
+<h3>其他发现</h3><div class="lab-shelf"><a href="try-galileo.html"><span>01</span>伽利略</a><a href="try-kepler.html"><span>02</span>开普勒</a><a href="try-rutherford.html"><span>03</span>卢瑟福</a><a href="try-einstein.html"><span>04</span>爱因斯坦</a><a href="try-bell.html"><span>05</span>贝尔</a></div></main></body></html>

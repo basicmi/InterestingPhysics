@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开普勒 · 火星轨道，肉眼能看出不圆吗？ · 重走发现之路</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="try.css"><script defer src="try.js"></script><script defer src="contents.js"></script></head>
+<body data-case="kepler"><header><a href="book.html">← 全书目录</a><span>重走发现之路　/　02　开普勒</span></header><main>
+<h1>火星轨道，肉眼能看出不圆吗？</h1><p>一根线拴着铅笔绕图钉转一圈，你就得到了圆。现在把图钉当成太阳。纸上的十二个位置，能用这一个圆穿起来吗？</p>
+<section id="guess"><small>01　留下你的猜想</small><div><button>圆就够了</button> <button>太阳要偏离中心</button></div></section>
+<section id="trial" hidden><small>02　教学模拟 · 开普勒</small>
+<div class="panel"><div><svg viewBox="0 0 340 216" role="img" aria-label="先记录圆的误差，再调小十二个金点与青色曲线之间的径向偏差。目标是均方根误差低于 0.002 天文单位。"></svg><div id="reading" role="status"></div></div>
+<div><label>轨道偏心率 <output></output><input type="range" min="0" max="0.2" step="0.001" value="0" data-unit=""></label><p>先记录圆的误差，再调小十二个金点与青色曲线之间的径向偏差。目标是均方根误差低于 0.002 天文单位。</p><button id="take">拟合</button> <button id="reset">重来</button></div></div>
+<ol id="notes" aria-label="最近五次记录"></ol><button id="open" hidden>对照猜想，读发现史 ↓</button></section>
+<article hidden tabindex="-1"><small>03　回看证据</small><div id="review"></div><h2>值得重算的八角分</h2><p>第谷留下的星表给出的是从地球看出去的方向。开普勒需要先弄清脚下的地球如何移动。他利用火星绕太阳一周后大致回到原处这一点，把火星当成远处的路标。路标几乎不动，两次望过去的方向却变了，变化里藏着地球的位置。</p><p>一个圆轨道方案在若干关键位置表现很好，却在别处差了约八角分。开普勒相信第谷的观测值得认真对待。试过多种曲线之后，他在 1609 年发表了椭圆轨道的结果。再看你的图，短轴几乎和长轴一样长，太阳偏离中心却很显眼。这两种偏差的大小很不一样。</p>
+<h3>模型说明</h3><p>按 a = 1.524 天文单位、e = 0.0934 合成等方位点，固定近日点方向。用 r = a(1−e²)/(1+e cos θ) 比较日心距离。此处的距离误差与史料里的角度误差是两种量。</p><h3>留给你的问题</h3><p>若也允许圆心偏离太阳，怎样用最少的观测点区分偏心圆和椭圆？</p><footer><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html">NASA · 火星轨道参数 ↗</a><a href="stories/mars.html">延伸阅读与实验 →</a></footer></article>
+<h3>其他发现</h3><div class="lab-shelf"><a href="try-galileo.html"><span>01</span>伽利略</a><a href="try-kepler.html"><span>02</span>开普勒</a><a href="try-rutherford.html"><span>03</span>卢瑟福</a><a href="try-einstein.html"><span>04</span>爱因斯坦</a><a href="try-bell.html"><span>05</span>贝尔</a></div></main></body></html>

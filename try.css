@@ -1,0 +1,15 @@
+main{max-width:850px}h1{font-size:clamp(29px,4vw,46px);margin-top:36px}
+#guess,#trial,article{margin:24px 0;border-top:1px solid #bccdc4;padding:20px 0}
+#guess button,#open,#take,#reset{background:#fcfbf4;border:1px solid #8fa99e;color:#194d45;border-radius:6px;padding:10px 14px;font:600 16px/1.5 system-ui;margin:8px 0;cursor:pointer;max-width:100%}
+#guess button[aria-pressed=true],#take,#open{background:#19544e;color:white}
+.panel{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;margin:14px 0}
+.panel svg{width:100%;display:block;background:#123332;border-radius:8px;font:13px system-ui}
+.panel p,ol,#reading{font-size:16px;line-height:1.75}
+.panel label{display:block;font-weight:600}
+.panel input{width:100%;accent-color:#20665c;height:32px;margin:6px 0}
+.panel output{float:right;color:#915024}
+#reading,#review{padding:12px;background:#e5eee6;border-left:3px solid #216858;margin-top:10px}
+article{max-width:680px;margin:auto;scroll-margin:30px;outline:none}
+#trial{scroll-margin:16px}
+@media(max-width:720px){.panel{grid-template-columns:1fr;gap:12px}.panel p{margin:0}}
+#review:empty{display:none}

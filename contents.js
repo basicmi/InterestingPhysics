@@ -339,7 +339,8 @@
         "宇宙演化 · 宇宙一直在膨胀，为什么还会减速？"
       ]
     ]
-  ]
+  ],
+  ["重走发现之路", [["01", "try-galileo.html", "伽利略 · 斜面上，滚两秒能走多远？"], ["02", "try-kepler.html", "开普勒 · 火星轨道，肉眼能看出不圆吗？"], ["03", "try-rutherford.html", "卢瑟福 · 一万次穿过，能抵消一次折返吗？"], ["04", "try-einstein.html", "爱因斯坦 · 坐上快车，能看见静止的光吗？"], ["05", "try-bell.html", "贝尔 · 两张预先写好的答题卡，能得几分？"]]]
 ];
   const url = new URL('.', document.currentScript.src);
   const onBook = location.pathname.endsWith('/book.html');
@@ -360,7 +361,7 @@
   const search=panel.querySelector('input');
   const sections=groups.map(([title,items],i)=>{
     const el=document.createElement('details');
-    const number=i===9?'八台':i===8?'四场':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
+    const number=i===10?'五次':i===9?'八台':i===8?'四场':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
     el.innerHTML=`<summary><span>${number}</span>${title}</summary>`;
     for(const [n,path,name] of items){
       const a=document.createElement('a');
@@ -710,6 +711,7 @@
     document.querySelector('.rp-found')?.classList.remove('rp-found');
     const block=[...document.querySelectorAll('main p,main h2,main h3,main li,main figcaption,main summary,main label,main h1')].find(p=>p.textContent.toLowerCase().includes(term));
     if(!block)return;
+    if(document.body.dataset.case && block.closest("article"))block.closest("article").hidden=false;
     const details=block.closest('details');if(details)details.open=true;
     block.classList.add('rp-found');
     block.scrollIntoView({block:'center'});

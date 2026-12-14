@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>贝尔 · 两张预先写好的答题卡，能得几分？ · 重走发现之路</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="try.css"><script defer src="try.js"></script><script defer src="contents.js"></script></head>
+<body data-case="bell"><header><a href="book.html">← 全书目录</a><span>重走发现之路　/　05　贝尔</span></header><main>
+<h1>两张预先写好的答题卡，能得几分？</h1><p>相隔很远的两个人各从两道题中随机抽一道，只能答 +1 或 −1。两人不能交换题号。除了双方都抽到第二题时要答得不同，其余三种情况都要答得一样。</p>
+<section id="guess"><small>01　留下你的猜想</small><div><button>预填答案能全对</button> <button>至少错一种</button></div></section>
+<section id="trial" hidden><small>02　教学模拟 · 贝尔</small>
+<div class="panel"><div><svg viewBox="0 0 340 216" role="img" aria-label="每次为四组角度各模拟 1000 对纠缠光子。比较 0° 和 22.5°。虚线是局域模型的期望上限，重复取样看波动。"></svg><div id="reading" role="status"></div></div>
+<div><label>偏振角间隔 <output></output><input type="range" min="0" max="45" step="0.5" value="22.5" data-unit="°"></label><p>每次为四组角度各模拟 1000 对纠缠光子。比较 0° 和 22.5°。虚线是局域模型的期望上限，重复取样看波动。</p><button id="take">抽样 4000 对</button> <button id="reset">重来</button></div></div>
+<ol id="notes" aria-label="最近五次记录"></ol><button id="open" hidden>对照猜想，读发现史 ↓</button></section>
+<article hidden tabindex="-1"><small>03　回看证据</small><div id="review"></div><h2>把哲学争论交给计数器</h2><p>在纸上写下 A₀、A₁、B₀、B₁ 四个答案。前三种配对若全都答得一样，就有 A₁ = B₀ = A₀ = B₁。最后一组偏偏要求 A₁ ≠ B₁。换一张答题卡也逃不掉这个矛盾。只要题号独立、均匀地选取，事先共享随机数也只能让平均胜率达到 75% 或更低。</p><p>1964 年贝尔给出了可检验的不等式。1969 年克劳泽等人提出 CHSH 形式。实验人员可以转动偏振分析器，把两侧输出逐对登记。2015 年多组实验同时处理了探测遗漏和相隔两地仍可能通信等漏洞。违反界限排除了满足相应假设的局域隐变量解释，单独一侧的随机结果依旧不能传递可控消息。</p>
+<h3>模型说明</h3><p>采用理想纠缠态，双方角度分别为 (0, 2θ) 和 (θ, −θ)，同答概率为 cos²(角度差)。胜率对应 S = 8P−4。分组等量抽样模拟理论分布，有限样本越线本身不能构成实验检验。</p><h3>留给你的问题</h3><p>如果探测器只保留容易得分的配对，你还相信最后的胜率吗？</p><footer><a href="https://www.nobelprize.org/prizes/physics/2022/press-release/">诺贝尔奖 · 纠缠光子实验 ↗</a><a href="stories/bell.html">延伸阅读与实验 →</a></footer></article>
+<h3>其他发现</h3><div class="lab-shelf"><a href="try-galileo.html"><span>01</span>伽利略</a><a href="try-kepler.html"><span>02</span>开普勒</a><a href="try-rutherford.html"><span>03</span>卢瑟福</a><a href="try-einstein.html"><span>04</span>爱因斯坦</a><a href="try-bell.html"><span>05</span>贝尔</a></div></main></body></html>
