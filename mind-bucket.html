@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>牛顿的水桶 · 改变物理学的思想实验</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="mind.css"><script defer src="mind.js"></script><script defer src="contents.js"></script></head>
+<body data-mind="bucket"><header><a href="book.html">← 全书目录</a><span>思想实验　/　02　牛顿的水桶</span></header><main>
+<small>1687 · 参照系</small><h1>桶壁和水彼此静止，水面一定是平的吗？</h1><p>一桶水静静悬着。让桶突然转起来，水来不及跟上。等上一阵，桶壁带着水一起旋转。从桶上往下看，水又几乎不动了。最初和最后，水相对于桶的转速同样为零。</p>
+<div id="predict"><strong>先凭直觉选一次</strong><div><button>两次水面都平</button><button>最后中央低，边缘高</button></div></div>
+<section id="model"><div><svg viewBox="0 0 340 210" role="img" aria-label="切换三个时刻，再改变水的转速。比较水相对桶壁的转速与水面高差。"></svg><div id="read" role="status"></div></div>
+<div class="adjust"><small>改变条件　/　教学模型</small><div id="modes"><button>静止</button><button>桶刚启动</button><button>同步旋转</button><button>桶刚刹停</button></div>
+<label>预设转速（转/分）<output></output><input type="range" min="0" max="90" step="5" value="60"></label><p>切换三个时刻，再改变水的转速。比较水相对桶壁的转速与水面高差。</p><button id="reset">恢复初值</button></div></section>
+<article><h2>牛顿为什么盯着水面看？</h2><p>牛顿在《自然哲学的数学原理》中让水桶经历一场奇怪的接力。刚启动时，水和桶的相对运动最明显，水面却近乎平坦。后来相对运动逐渐消失，水却沿着桶壁爬高。这两幕给出一个很不方便的事实，只盯着相邻桶壁，解释不了水面。</p><p>水沿圆周运动，需要向内的加速度。靠外的水压必须更高，才能给内侧的水提供向内的合力。同一深度基准上，外侧上方的水柱更高，正好形成这样的压力差。水面的曲度由水相对局部惯性系的旋转决定。</p>
+<div class="limit"><h3>推理的边界</h3><p>牛顿把这个现象用于论证绝对运动。后来的马赫追问，若宇宙中其余物质也变了，惯性系怎样确定？水桶排除了只看桶壁的解释，单凭它无法决定关于空间的所有哲学问题。图取半径 0.15 米，稳态高差 Δh = ω²R²/(2g)，启动瞬间忽略黏性传递。</p></div>
+<h3>再改一个条件</h3><p>若突然刹住桶壁，水还在转，你会先看到水面变平，还是先看到桶停下？</p>
+<div id="rethink"><strong>回看刚才的判断</strong><p id="prior"></p><button>保留初判</button><button>修正初判</button><p id="feedback" role="status"></p></div>
+<footer><a href="https://plato.stanford.edu/archives/sum2009/entries/spacetime-theories/">斯坦福哲学百科 · 水桶争论 ↗</a><a href="lab-orbit.html">比较轨道中的向心加速度 ↗</a><a href="mind-demon.html">下一篇 · 麦克斯韦妖 →</a></footer></article>
+<h3>七个思想实验</h3><div class="mind-links"><a href="mind-fall.html"><span>01</span>伽利略的落体</a><a href="mind-bucket.html"><span>02</span>牛顿的水桶</a><a href="mind-demon.html"><span>03</span>麦克斯韦妖</a><a href="mind-lift.html"><span>04</span>爱因斯坦的电梯</a><a href="mind-cat.html"><span>05</span>薛定谔的猫</a><a href="mind-friend.html"><span>06</span>维格纳的朋友</a><a href="mind-page.html"><span>07</span>黑洞信息悖论</a></div></main></body></html>

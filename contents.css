@@ -105,3 +105,10 @@ main.story-page figure.rp-plate{display:grid;grid-template-columns:1fr 1fr;gap:1
 .forum-entry.sky-forum{background:#e0ece7;border-color:#2d776b;color:#145448}
 .forum-entry.finds{background:#1a393b;border-color:#d3a567;color:#f2cf91}.forum-entry.finds b{color:#fff6dc}.forum-entry.finds em{color:#c9dfd9}.forum-entry.finds:hover{background:#245054}
 .forum-entry:hover{background:#ede2cb}
+.mind-index{padding:10px 0 20px}
+.mind-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(188px,100%),1fr));gap:7px;margin:12px 0 24px}
+.mind-links a{display:flex;align-items:center;gap:9px;background:#e6ede6;border:1px solid #c5d5cc;color:#18473e;padding:13px 10px;text-decoration:none;font:600 16px/1.5 system-ui;border-radius:6px}
+.mind-links span{font:italic 16px Georgia;color:#98532e}
+.mind-links a:hover,.mind-links a[aria-current]{background:#18473e;color:white}
+.mind-links a:hover span,.mind-links a[aria-current] span{color:#fbd498}
+@media(max-width:600px){.mind-links{grid-template-columns:repeat(2,minmax(0,1fr))}.mind-links a{padding:10px 5px;gap:4px;font-size:14px}}

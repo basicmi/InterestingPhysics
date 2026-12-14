@@ -1,0 +1,23 @@
+main{padding-top:32px;padding-bottom:95px}
+h1{font-size:clamp(28px,4vw,44px)}
+main>p{max-width:44em}
+#predict,#rethink{margin:20px 0}
+#predict strong,#rethink strong{display:block;font-size:15px;color:#765031}
+main :is(#predict,#rethink,.adjust) button{background:#fffdf6;color:#1a4c45;border:1px solid #9eb5aa;border-radius:5px;padding:8px 12px;margin:5px 6px 4px 0;font:600 15px/1.5 system-ui}
+main :is(#predict,#rethink,.adjust) button[aria-pressed=true]{background:#1c524b;color:white}
+main :is(#predict,#rethink,.adjust) button:hover{outline:2px solid #ab7449}
+#model{display:grid;grid-template-columns:1.22fr 1fr;gap:22px;border-radius:10px;background:#e8ede4;padding:20px;align-items:center;border:0;scroll-margin-top:12px}
+#model[hidden]{display:none}
+#model svg{background:#102f32;margin:0;border-radius:8px}
+#model svg text{font:13px system-ui}
+#read,.adjust p,#prior{font-size:16px;line-height:1.75;margin:10px 0 0}
+#read{color:#154c42;font-weight:550}
+#model input{accent-color:#195846;height:36px}
+#model output{float:none;margin-left:10px;color:#8e4426;font-weight:650}
+#model label{font-size:16px}
+article{margin:32px auto}
+.limit{border-left:3px solid #ad6e42;background:#f1ebde;padding:14px 20px}
+.limit h3,.limit p{margin:5px 0}
+#feedback{color:#164d46}
+@media(max-width:760px){#model{grid-template-columns:1fr;gap:12px;padding:12px}#predict button{display:block;width:100%}}
+@media(max-width:1079px){#model #reset{display:block;margin:12px 0 0 auto}}
