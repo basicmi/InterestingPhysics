@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>诺特与守恒律 · 数学如何预言物理世界</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="mind.css"><link rel="stylesheet" href="math.css"><script defer src="math.js"></script><script defer src="contents.js"></script></head>
+<body data-math="noether"><header><a href="book.html">← 全书目录</a><span>数学与物理　/　04　诺特与守恒律</span></header><main>
+<small>1918 · 对称性给出的约束</small><h1>滑冰者收回手臂，谁让她转得更快？</h1><p>花样滑冰运动员刚开始旋转时张开双臂。她把双手收向胸前，冰面没有再推她一把，转速却升高了。要是她还握着两只小重物，同时拍下收手前后的画面，你会盯住哪一个量？</p>
+<div id="predict" data-correct="0"><strong>先猜一猜</strong><div><button>转速改变，角动量仍可不变</button><button>转得更快，角动量应该更大</button></div><p id="reply" role="status"></p></div>
+<section id="model"><div><svg viewBox="0 0 340 220" role="img" aria-label="从 80 厘米向内收。先忽略外力矩，再给系统一次制动。比较角动量 L 和转动动能 K，看看哪一个需要肌肉做功来解释。"></svg><div id="read" role="status"></div></div>
+<div class="adjust"><small>模型推演</small><div class="formula">L = Iω　　K = L² / (2I)</div><div id="modes"><button>无外力矩</button><button>制动一次</button></div>
+<label>每只重物离轴距离（厘米）<output></output><input type="range" min="20" max="80" step="5" value="80"></label><p>从 80 厘米向内收。先忽略外力矩，再给系统一次制动。比较角动量 L 和转动动能 K，看看哪一个需要肌肉做功来解释。</p><button id="reset">恢复初值</button></div></section>
+<article><h2>守恒律藏在可以随意转动的方向里</h2><p>把整段滑冰动作连同起始方向一起转过一个角度，再让它从头发生一次。如果冰面和周围条件没有偏爱的水平方向，转过任意小的角度都不会改变这场运动的规则。这里要求对称的是支配运动的规律。运动员可以歪着头、只抬一只手，姿势不必对称。</p><p>诺特在哥廷根研究的是广义相对论中棘手的守恒问题。1918 年发表的工作把两类对称性区分开。她的第一定理告诉我们，在满足相应条件的作用量理论里，每一种连续的整体对称性都对应一个守恒量。平移位置联系动量，平移时间联系能量，转动方向联系角动量。</p><div class="formula">I = I₀ + 2mr²</div><p>在这台简化转椅上，躯干转动惯量为 2 kg·m²，两只重物各 1 kg，初始角速度 2 rad/s。绕竖轴的角度没有出现在无外力矩的模型里，角动量 Iω 因而保持不变。若有人按住转椅边缘，角动量就会传给外界。</p>
+<div class="limit"><h3>证据能支持到哪一步？</h3><p>制动按钮把一次外部角冲量设为初始角动量的 −25%。这是开放系统的对照。滑冰者单独的转动动能并不包含身体内部的化学能。广义相对论中的局域对称性也不能直接套用这个转椅例子。</p></div>
+<h3>再推一步</h3><p>若转椅只允许每转 90° 时才有相同的势能，连续对称性还在吗？仅凭四个方向相同，能保证每个时刻角动量都守恒吗？</p>
+<details><summary>展开推导，核对思路</summary><p>考虑势能 V(θ) = A cos(4θ)。转过 90°，余弦正好绕一整圈，势能恢复原值。但在中间位置，力矩 −dV/dθ = 4A sin(4θ) 通常不为零，角动量就会改变。离散对称性没有给出连续转动的守恒律。</p></details><footer><a href="https://arxiv.org/abs/physics/0503066">诺特 · 1918 年论文英译 ↗</a><a href="lab-orbit.html">在轨道上寻找守恒量 ↗</a><a href="math-higgs.html">下一篇 · 希格斯与质量峰 →</a></footer></article>
+<h3>数学如何预言物理世界</h3><div class="mind-links math-list"><a href="math-maxwell.html"><span>01</span>麦克斯韦与电磁波</a><a href="math-dirac.html"><span>02</span>狄拉克与反物质</a><a href="math-riemann.html"><span>03</span>黎曼与弯曲时空</a><a href="math-noether.html"><span>04</span>诺特与守恒律</a><a href="math-higgs.html"><span>05</span>希格斯与质量峰</a><a href="math-singularity.html"><span>06</span>奇点与无穷大</a></div></main></body></html>

@@ -10,7 +10,7 @@ pages.extend(root / link['href'] for link in book.select('.paths a, .hearings a,
 index = {}
 for page in pages:
     main = BeautifulSoup(page.read_text(), 'html.parser').main
-    for tag in main.select('svg,script,style,nav,.lab-shelf,section[hidden],textarea,button,.paths,.book-turn,.refs,footer'):
+    for tag in main.select('svg,script,style,nav,.lab-shelf,.mind-links,section[hidden],textarea,button,.paths,.book-turn,.refs,footer'):
         tag.decompose()
     index[page.relative_to(root).as_posix()] = ' '.join(main.stripped_strings)
 (root/'search-data.js').write_text('window.physicsText = '+json.dumps(index,ensure_ascii=False,indent=1)+';\n')

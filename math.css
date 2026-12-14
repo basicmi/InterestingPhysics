@@ -1,0 +1,5 @@
+.formula{font:600 clamp(18px,2.1vw,23px)/1.6 Georgia,serif;color:#15564d;margin:10px 0 14px}
+article .formula{padding:14px;text-align:center;background:#e6ede6;border-radius:6px}
+#reply:not(:empty){border-left:3px solid #ae6336;color:#214f49;padding-left:14px}
+#read{min-height:5.25em}
+#model svg{font-variant-numeric:tabular-nums}
