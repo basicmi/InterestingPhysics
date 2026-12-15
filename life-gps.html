@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>手机定位，为什么要用到相对论？ · 藏在身边的现代物理</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css"><script defer src="equations.js"></script><script defer src="contents.js"></script></head>
+<body><header><a href="./">◎　宇宙是怎样被读懂的</a><a href="book.html">全书目录</a></header>
+<main class="equations" data-equation="life-gps"><nav><a href="book.html#life">藏在身边的现代物理</a><span>01 / 06</span></nav>
+<article><small>地铁口 · 找到你的位置</small><h1>手机定位，为什么要用到相对论？</h1>
+<p>从地铁口出来，蓝点在马路对面晃了一下。你抬起头，找不到任何一颗卫星。手机也没有长到能拉上两万公里的尺子。它究竟量到了什么？</p><h2>一颗卫星发来一封带时间戳的短笺</h2><p>把收到信号的时刻减去发出时刻，再乘光速，就是一段距离。麻烦在于，手机的钟没有和卫星对好。只差一微秒，换成长度就接近三百米。于是接收机索性把自己的钟差也当作未知数。通常要同时听到至少四颗卫星，才能一起求出三个位置坐标和一个钟差。</p><p>地面给卫星装上精密的原子钟，麻烦仍然没有结束。按地球附近的参照时间比较，卫星飞得快，狭义相对论使它的钟走慢；它又处在更高的引力势上，广义相对论使它走快。两项不会自动抵消。对典型 GPS 轨道，快的那一项更大。</p>
+<section class="lab31" id="demo"><h3>给卫星换一条轨道</h3><p>拖动轨道高度。有没有一个位置，两项效应刚好抵消？再把高度调回 GPS 轨道，看看一天累积多少。</p><div class="plot31"></div><div class="inputs31"></div><div class="answer31" role="status"></div><button class="reset32">恢复初始条件</button><details class="note33"><summary>模型假设与适用范围</summary><p>把地球看作不旋转的球体，卫星作圆周运动。以地表静止钟为基准，用弱场近似计算引力项与运动项，忽略信号传播误差。</p></details></section>
+<h2>为什么地图没有每天漂走十公里？</h2><p>工程师会预先调整卫星钟频率，导航数据还提供钟差修正。地球自转、轨道偏心、大气传播和楼面反射也都得处理。蓝点突然跳到街对面，单凭这个现象不能认定是哪种误差。</p><p>尤其要小心图上的“等效距离”。若所有卫星的钟恰好一起偏了相同的量，接收机可能把它吸收到自己的钟差里。真正的位置误差还取决于各颗卫星之间的差别和它们在天空中的分布。</p><h2>再追问一步</h2><p>假如反过来用两台极准的钟比较走时，能否不用尺子就发现地面升高了几厘米？这正是用钟测量引力势差的出发点。</p>
+<footer><a href="lab-relativity.html">比较两只钟重逢时的读数</a><a href="https://www.nist.gov/publications/global-positioning-system-relativity-and-extraterrestrial-navigation">NIST · 卫星导航与相对论 ↗</a></footer></article>
+<nav><a href="book.html#life">← 系列目录</a><a href="life-magnet.html">两块磁铁 →</a></nav></main></body></html>

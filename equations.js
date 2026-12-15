@@ -56,6 +56,94 @@
   }
   let model;
   switch(root.dataset.equation){
+    case 'life-gps':
+      sliders(['离地高度',200,36000,1,20200,'km'],['累计时间',1,24,1,24,'小时']);
+      model=(h,t)=>{
+        const R=6371000,r=R+h*1000,A=3.986004418e14*t*3600e6/299792458**2;
+        const terms=[A*(1/R-1/r),-A/(2*r)];
+        const dt=terms[0]+terms[1];
+        let g=text(190,25,'相对地表的钟差 / 微秒')+line(161,40,161,186);
+        [...terms,dt].forEach((v,i)=>{
+          const y=65+49*i,x=161+2.44*v,c=v<0?gold:green;
+          g+=text(41,y+5,['引力','运动','合计'][i])+line(161,y,x,y,c,12)+dot(x,y,3,c)+text(335,y+5,(v>0?'+':'')+num(v,3),c);
+        });
+        return [g+text(161,201,'0')+text(190,225,'慢 ←　　　　　　→ 快'),'卫星钟'+(Math.abs(dt)<1e-7?'与地表钟同速':dt>0?'走得更快':'走得更慢')+'。若不修正，钟差对应光程 '+num(Math.abs(dt)*299.792458,1)+' 米。这个模型的抵消高度是地球半径的一半，约 3186 km。'];
+      };break;
+    case 'life-magnet':
+      sliders(['两磁铁中心距',1,3,.05,1,'倍'],['相对磁极',0,1,1,0,'',v=>v?'异极相吸':'同极相斥']);
+      model=(r,flip)=>{
+        const F=1/r**4;
+        let g=text(190,26,flip?'异极相对 · 吸引':'同极相对 · 排斥');
+        for(const s of [-1,1]){
+          const x=190+s*48*r,dir=s*(flip?-1:1);
+          for(const k of [-1,1]){
+            const north=s===-1?k===1:(flip?k===1:k===-1);
+            g+=line(x+14*k-14,86,x+14*k+14,86,north?'#aa4938':'#366b98',30)+text(x+14*k,91,north?'N':'S');
+          }
+          const tip=x+dir*(9+30*F);
+          g+=line(x,129,tip,129,gold,3)+line(tip-6*dir,123,tip,129,gold,2)+line(tip-6*dir,135,tip,129,gold,2);
+        }
+        g+=line(24,176,356,176,gray,8)+line(24,176,24+332*F,176,green,8);
+        return [g+text(190,212,'相对力的大小　'+num(100*F,2)+'%',green),'箭头标方向，横条按力的大小绘制。中心距为原来的 '+num(r)+' 倍，力的大小为原来的 1/'+num(r**4,2)+'。磁极固定，忽略转动。'];
+      };break;
+    case 'life-window':
+      sliders(['室内亮度 / 室外亮度',-2,2,.05,1,'',v=>num(10**v,3)+' 倍'],['窗面材质',0,1,1,0,'',v=>v?'抛光金属':'普通玻璃']);
+      model=(x,metal)=>{
+        const R=metal ? .90 : 2*.04/1.04,T=metal?0:1-R;
+        const inside=10**x*R,q=inside/(inside+T);
+        let g=text(190,25,'眼睛收到的光 · 按来源分配');
+        g+=line(190,42,190,152,metal?gray:green,7)+text(65,60,'室内',gold)+text(307,60,'室外',green);
+        g+=line(49,80,190,110,gold,2)+line(190,110,49,140,gold,2)+dot(49,80,6,gold)+ring(49,140,7,'white');
+        if(!metal)g+=line(331,80,49,140,green,2);
+        g+=dot(331,80,6,green)+line(25,180,355,180,green,16)+line(25,180,25+330*q,180,gold,16);
+        return [g+text(95,216,'倒影 '+num(q*100,1)+'%',gold)+text(287,216,'街景 '+num((1-q)*100,1)+'%',green),
+          '整块材料反射 '+num(R*100,2)+'%，透射 '+num(T*100,2)+'%。'+(metal?'剩余约 10% 被吸收。图中 100% 来自倒影，不代表金属反射了全部入射光。':'室内约为室外 12 倍亮时，倒影和街景对眼睛的贡献相等。试着挡住室内光。')];
+      };break;
+    case 'life-chip':
+      sliders(['等效氧化层厚度 EOT',.6,2,.1,1,'nm'],['候选材料 κ',3.9,25,.1,19.5,'']);
+      model=(e,k)=>{
+        const t=e*k/3.9;
+        let g=text(190,25,'相同面积 · 相同栅电容');
+        [e,t].forEach((v,i)=>{
+          const x=98+i*184,y=172-6.9*v;
+          g+=text(x,52,i?'候选介质':'SiO₂ 基准')+line(x-64,185,x+64,185,'#507574',26);
+          g+=line(x,y,x,172,i?gold:green,112)+line(x-56,y-10,x+56,y-10,'#a6bac3',20)+text(x,y-5,'栅极','#142e31')+text(x,190,'沟道');
+          g+=text(x,221,num(v,3)+' nm',i?gold:green);
+        });
+        return [g,'单位面积电容约 '+num(34.53/e,2)+' fF/μm²。候选层能做到基准厚度的 '+num(k/3.9,2)+' 倍。两边电容相同，不意味着漏电相同。'];
+      };break;
+    case 'life-sun':
+      sliders(['可聚变氢占总质量',1,20,1,10,'%'],['平均光度',.5,3,.1,1,'倍太阳光度']);
+      model=(f,L)=>{
+        const M=1.989e30,w=3.828e26*L*31557600;
+        const t=[6.6743e-11*M*M/6.957e8/w,.007*f/100*M*299792458**2/w];
+        let g=text(190,25,'按同一光度估算 · 对数时间轴');
+        for(let j=6;j<=11;j++){
+          const x=35+(j-6)*62;g+=line(x,42,x,184)+text(x,206,['百万','千万','亿','十亿','百亿','千亿'][j-6]);
+        }
+        t.forEach((v,i)=>{
+          const y=91+75*i,c=i?gold:green,x=35+(Math.log10(v)-6)*62;
+          g+=line(35,y,x,y,c,8)+dot(x,y,6,c)+text(190,y-20,(i?'氢聚变　':'引力收缩　')+num(v/1e8,2)+' 亿年',c);
+        });
+        return [g+text(190,229,'年'),'在这些假设下，氢聚变能维持的时间约为引力收缩的 '+num(t[1]/t[0],1)+' 倍。平均光度改变时，两段时长一起改变，比值不变。'];
+      };break;
+    case 'life-wall':
+      sliders(['电子数',1,8,1,3,'颗'],['盒宽',.5,2,.1,1,'nm']);
+      model=(N,L)=>{
+        const base=.37603/L**2;
+        let g=text(190,24,'每层两个自旋位置 · 能级按序排列');
+        let total=0;
+        for(let n=1;n<=4;n++){
+          const y=205-41*n+22,e=n*n*base;
+          g+=text(45,y+4,'n = '+n)+line(85,y,246,y)+text(309,y+4,num(e,3)+' eV');
+          for(let j=0;j<2;j++){
+            const x=135+60*j,filled=2*n-2+j<N;
+            g+=ring(x,y,15,filled?green:gray);
+            if(filled){total+=e;g+=dot(x,y,14,green)+text(x,y+5,j?'↓':'↑','#123538')}
+          }
+        }
+        return [g+text(190,226,'总动能 '+num(total,4)+' eV',gold),'最高占据能级 n = '+Math.ceil(N/2)+'。'+(N===8?'四层已满。':'再加入一颗电子，最低需要占据第 '+(Math.floor(N/2)+1)+' 层。')+' 图中能级间隔为排版示意，实际能量按 n²/L² 变化。'];
+      };break;
     case 'force':
       sliders(['推力',1,10,1,6,'N'],['质量',2,10,1,4,'kg'],['经过时间',0,5,.01,0,'秒']);animate();
       model=(F,m,t)=>{
