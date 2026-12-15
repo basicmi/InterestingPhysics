@@ -347,7 +347,8 @@
   ["物理学未解之谜", [["01", "open-dark.html", "暗物质 · 称出了多余的质量，为什么还找不到它？"], ["02", "open-time.html", "时间之箭 · 牛奶散开以后，谁把倒带键拿走了？"], ["03", "open-measure.html", "量子测量 · 干涉条纹消失了，哪条路真的发生了？"], ["04", "open-origin.html", "宇宙起源 · 从最古老的光里，能看到时间的开头吗？"], ["05", "open-unity.html", "万物统一 · 如果引力也有量子性质，该把尺子缩到多短？"]]],
   ["思想演化地图", [["图", "atlas.html", "三条路线 · 从牛顿、卡诺、法拉第到黑洞热力学"]]],
   ["思想实验", [["01", "mind-fall.html", "伽利略的落体 · 把两块石头绑在一起，会落得更快吗？"], ["02", "mind-bucket.html", "牛顿的水桶 · 桶壁和水彼此静止，水面一定是平的吗？"], ["03", "mind-demon.html", "麦克斯韦妖 · 只靠开关小门，能让冷热自己分开吗？"], ["04", "mind-lift.html", "爱因斯坦的电梯 · 一部没有窗的电梯，能藏住地球吗？"], ["05", "mind-cat.html", "薛定谔的猫 · 盒子里的两种可能，跟抛硬币有什么不同？"], ["06", "mind-friend.html", "维格纳的朋友 · 朋友说“我看到了”，门外的人还能测干涉吗？"], ["07", "mind-page.html", "黑洞信息悖论 · 两本不同的书落进黑洞，最后还能分清吗？"]]],
-  ["数学如何预言物理世界", [["01", "math-maxwell.html", "麦克斯韦与电磁波 · 只测电和磁，能算出光跑多快吗？"], ["02", "math-dirac.html", "狄拉克与反物质 · 多出来的负号，能在照片上留下痕迹吗？"], ["03", "math-riemann.html", "黎曼与弯曲时空 · 不离开地面，怎样知道脚下是弯的？"], ["04", "math-noether.html", "诺特与守恒律 · 滑冰者收回手臂，谁让她转得更快？"], ["05", "math-higgs.html", "希格斯与质量峰 · 粒子早已消失，怎样称出它的质量？"], ["06", "math-singularity.html", "奇点与无穷大 · 分母变成零，宇宙真的出了问题吗？"]]]
+  ["数学如何预言物理世界", [["01", "math-maxwell.html", "麦克斯韦与电磁波 · 只测电和磁，能算出光跑多快吗？"], ["02", "math-dirac.html", "狄拉克与反物质 · 多出来的负号，能在照片上留下痕迹吗？"], ["03", "math-riemann.html", "黎曼与弯曲时空 · 不离开地面，怎样知道脚下是弯的？"], ["04", "math-noether.html", "诺特与守恒律 · 滑冰者收回手臂，谁让她转得更快？"], ["05", "math-higgs.html", "希格斯与质量峰 · 粒子早已消失，怎样称出它的质量？"], ["06", "math-singularity.html", "奇点与无穷大 · 分母变成零，宇宙真的出了问题吗？"]]],
+  ["探索物理发现史", [["1", "people.html", "物理学家人物志"], ["2", "chronicle.html", "物理发现时间轴"], ["3", "papers.html", "经典论文精读"], ["4", "mysteries.html", "未解之谜地图"]]]
 ];
   const url = new URL('.', document.currentScript.src);
   const onBook = location.pathname.endsWith('/book.html');
@@ -368,7 +369,7 @@
   const search=panel.querySelector('input');
   const sections=groups.map(([title,items],i)=>{
     const el=document.createElement('details');
-    const number=i===14?'六篇':i===13?'七篇':i===12?'导览':i===11?'五问':i===10?'五次':i===9?'八台':i===8?'专题':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
+    const number=i===15?'四卷':i===14?'六篇':i===13?'七篇':i===12?'导览':i===11?'五问':i===10?'五次':i===9?'八台':i===8?'专题':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
     el.innerHTML=`<summary><span>${number}</span>${title}</summary>`;
     for(const [n,path,name] of items){
       const a=document.createElement('a');
@@ -1029,5 +1030,11 @@
     for(const step of steps)ol.append(node('li','',step));
     guide.append(node('p','',key),ol);el.after(guide);
   });
+  const profiles={"stories/brown.html": ["einstein", "爱因斯坦"], "stories/cepheids.html": ["leavitt", "亨丽爱塔·勒维特"], "math-noether.html": ["noether", "埃米·诺特"], "stories/bell.html": ["bell", "约翰·贝尔"], "stories/afterglow.html": ["penzias", "阿诺·彭齐亚斯"], "stories/rotations.html": ["rubin", "薇拉·鲁宾"]};
+  if(profiles[page]){
+    const [id,name]=profiles[page];
+    toolbar.after(node('div','history-back',`<a href="${url}people.html#${id}">人物志 · ${name}</a><a href="${url}papers.html#${id}">精读原论文 →</a>`));
+  }
+  if(/^open-/.test(page))toolbar.after(node('div','history-back',`<a href="${url}mysteries.html#${page.slice(5,-5)}">未解之谜地图 →</a>`));
   layout();
 })();

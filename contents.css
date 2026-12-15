@@ -201,3 +201,9 @@ body[data-math] .rd-steps summary{cursor:pointer;font:600 15px/1.7 system-ui;col
 body[data-math] .rd-steps :is(p,li){font:16px/1.85 system-ui;margin:.6em 0}
 .rd-steps ol{padding-left:1.6em}
 .rd-steps li::marker{color:#985226;font-weight:bold}
+.history-back{display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0;font:600 15px/1.6 system-ui}
+.history-back a{color:var(--accent,#17564f);text-decoration:underline;text-underline-offset:4px}
+body .paths.archive-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+.paths.archive-links a{background:#e3ede7;line-height:1.6}
+@media(min-width:910px){body .paths.archive-links{grid-template-columns:repeat(4,minmax(0,1fr))}.paths.archive-links a{padding:12px 9px;gap:6px;font-size:15px}}
+@media(max-width:440px){.paths.archive-links b{display:none}}
