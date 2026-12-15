@@ -348,7 +348,8 @@
   ["思想演化地图", [["图", "atlas.html", "三条路线 · 从牛顿、卡诺、法拉第到黑洞热力学"]]],
   ["思想实验", [["01", "mind-fall.html", "伽利略的落体 · 把两块石头绑在一起，会落得更快吗？"], ["02", "mind-bucket.html", "牛顿的水桶 · 桶壁和水彼此静止，水面一定是平的吗？"], ["03", "mind-demon.html", "麦克斯韦妖 · 只靠开关小门，能让冷热自己分开吗？"], ["04", "mind-lift.html", "爱因斯坦的电梯 · 一部没有窗的电梯，能藏住地球吗？"], ["05", "mind-cat.html", "薛定谔的猫 · 盒子里的两种可能，跟抛硬币有什么不同？"], ["06", "mind-friend.html", "维格纳的朋友 · 朋友说“我看到了”，门外的人还能测干涉吗？"], ["07", "mind-page.html", "黑洞信息悖论 · 两本不同的书落进黑洞，最后还能分清吗？"]]],
   ["数学如何预言物理世界", [["01", "math-maxwell.html", "麦克斯韦与电磁波 · 只测电和磁，能算出光跑多快吗？"], ["02", "math-dirac.html", "狄拉克与反物质 · 多出来的负号，能在照片上留下痕迹吗？"], ["03", "math-riemann.html", "黎曼与弯曲时空 · 不离开地面，怎样知道脚下是弯的？"], ["04", "math-noether.html", "诺特与守恒律 · 滑冰者收回手臂，谁让她转得更快？"], ["05", "math-higgs.html", "希格斯与质量峰 · 粒子早已消失，怎样称出它的质量？"], ["06", "math-singularity.html", "奇点与无穷大 · 分母变成零，宇宙真的出了问题吗？"]]],
-  ["探索物理发现史", [["1", "people.html", "物理学家人物志"], ["2", "chronicle.html", "物理发现时间轴"], ["3", "papers.html", "经典论文精读"], ["4", "mysteries.html", "未解之谜地图"], ["5", "rivals.html", "科学家群像与争论"], ["6", "models.html", "旧理论的兴衰"], ["7", "decisions.html", "回到发现现场"], ["8", "beauty.html", "美与真理"], ["9", "thought.html", "思想实验的方法"], ["10", "limits.html", "物理学的边界"]]]
+  ["探索物理发现史", [["1", "people.html", "物理学家人物志"], ["2", "chronicle.html", "物理发现时间轴"], ["3", "papers.html", "经典论文精读"], ["4", "mysteries.html", "未解之谜地图"], ["5", "rivals.html", "科学家群像与争论"], ["6", "models.html", "旧理论的兴衰"], ["7", "decisions.html", "回到发现现场"], ["8", "beauty.html", "美与真理"], ["9", "thought.html", "思想实验的方法"], ["10", "limits.html", "物理学的边界"]]],
+  ["改变世界的十个方程", [["01", "eq-force.html", "牛顿第二定律 · 松开手，车为什么还在走？"], ["02", "eq-gravity.html", "万有引力定律 · 为什么月亮一直在掉，却没掉下来？"], ["03", "eq-heat.html", "傅里叶热方程 · 热斑为什么先丢掉细节？"], ["04", "eq-maxwell.html", "麦克斯韦方程组 · 电容器的两块板之间，电流去了哪里？"], ["05", "eq-entropy.html", "玻尔兹曼熵公式 · 一枚硬币和一杯牛奶，怎样共用一行数学？"], ["06", "eq-energy.html", "质能关系 · 给一只盒子充电，秤会变重吗？"], ["07", "eq-gravity-field.html", "爱因斯坦场方程 · 一颗遥远的星，为什么会被看见两次？"], ["08", "eq-schrodinger.html", "薛定谔方程 · 同一种材料，磨小后为什么会换颜色？"], ["09", "eq-dirac.html", "狄拉克方程 · 为什么给电子写方程，会多出一个世界？"], ["10", "eq-standard.html", "标准模型拉格朗日量 · 找到希格斯粒子，为什么还得再找它一次？"]]]
 ];
   const url = new URL('.', document.currentScript.src);
   const onBook = location.pathname.endsWith('/book.html');
@@ -369,7 +370,7 @@
   const search=panel.querySelector('input');
   const sections=groups.map(([title,items],i)=>{
     const el=document.createElement('details');
-    const number=i===15?'十卷':i===14?'六篇':i===13?'七篇':i===12?'导览':i===11?'五问':i===10?'五次':i===9?'八台':i===8?'专题':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
+    const number=i===16?'十篇':i===15?'十卷':i===14?'六篇':i===13?'七篇':i===12?'导览':i===11?'五问':i===10?'五次':i===9?'八台':i===8?'专题':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
     el.innerHTML=`<summary><span>${number}</span>${title}</summary>`;
     for(const [n,path,name] of items){
       const a=document.createElement('a');
@@ -1045,6 +1046,11 @@
   if(toolbar&&essays[page]){
     const dest=essays[page];
     toolbar.after(node('div','history-back',`<a href="${url}${dest}">${dest.startsWith('beauty')?'美与真理':dest.startsWith('limits')?'物理学的边界':'思想实验的方法'} →</a>`));
+  }
+  const equationRoutes={"如果步入高速列车，桌上的杯子在列车启动时向后滑，谁推了它？换参考系会改变加速度的记账方式。再把问题推进一步，为什么不同材料的惯性与它们对引力的响应如此严格地对应？.html": ["eq-force.html", "牛顿第二定律"], "到了星系外缘，若绝大部分质量集中在发亮的中心，速度本该随半径增大而降低。许多星系却维持很高的转速。怎样把看不见的物质、发亮物质的分布误差和引力规律的修正区分开？.html": ["eq-gravity.html", "万有引力定律"], "从初态算未来时，细纹衰减。倒过来从今天推昨天，就要把那些小得快看不见的数放大，连同测量噪声一起。若只剩下一张模糊的热像，我们究竟还能恢复多少可靠的过去？.html": ["eq-heat.html", "傅里叶热方程"], "第二行写着磁场的散度为零。把一根磁铁分开，总得到更小的磁偶极子。自然界有没有孤立磁荷？若找到了，应当怎样改写这四行，才能同时容纳电荷和磁荷？.html": ["eq-maxwell.html", "麦克斯韦方程组"], "这张图比较不同状态有多少种实现方式，并没有规定粒子下一秒必须怎么走。要从计数走到时间之箭，还需要讨论动力学和初始条件。宇宙最初为什么处在那样特殊的状态？.html": ["eq-entropy.html", "玻尔兹曼熵公式"], "对于一个能清楚画出边界的静止系统，这笔账很有用。若把系统扩大到整个正在膨胀的宇宙，光子红移损失的能量去了哪里？要先问这片时空是否有定义全局守恒能量所需的对称性。.html": ["eq-energy.html", "质能关系"], "若只给你一张弧形照片，能唯一反推出前景的质量分布吗？不同质量模型可能生成近似的像。利用多个红移不同的背景源、像之间的到达时间差和星体速度，可以逐步缩小解释范围。.html": ["eq-gravity-field.html", "爱因斯坦场方程"], "一个定态的概率密度可以保持不变，单次探测却只在一个地方留下记录。方程告诉我们怎样演化波函数。对于一次具体的测量，怎样理解一个确定的结果，仍然有不同看法。.html": ["eq-schrodinger.html", "薛定谔方程"], "方程允许反粒子存在，却没有解释为什么我们身边的恒星、空气和身体几乎都由物质组成。宇宙早期究竟是什么过程留下了今天这点不平衡？.html": ["eq-dirac.html", "狄拉克方程"], "为什么三种带电轻子的 y 相差这么大？实验可以测定它们，标准模型却没有从更简单的原则推出这些数字。质子质量的大部分还来自强相互作用的动力学。要把引力也包括进来，又需要什么新结构？.html": ["eq-standard.html", "标准模型拉格朗日量"]};
+  if(toolbar&&equationRoutes[page]){
+    const [dest,title]=equationRoutes[page];
+    toolbar.after(node('div','history-back',`<a href="${url}${dest}">十个方程 · ${title} →</a>`));
   }
   layout();
 })();

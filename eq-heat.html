@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>傅里叶热方程 · 改变世界的十个方程</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css"><script defer src="equations.js"></script><script defer src="contents.js"></script></head>
+<body><header><a href="./">◎　宇宙是怎样被读懂的</a><a href="book.html">全书目录</a></header>
+<main class="equations" data-equation="heat"><nav><a href="book.html#equations">改变世界的十个方程</a><span>03 / 10</span></nav>
+<article><small>1822　 /　傅里叶热方程</small><h1>热斑为什么先丢掉细节？</h1>
+<p>一根长金属条上留下宽窄不同的热斑。你闭上眼睛几秒，再看热像图，原本锋利的边界已经发糊，大致哪一半更热却还看得出来。热传导似乎会挑选它先抹去的东西。</p><div class="math32">∂T/∂t = α ∂²T/∂x²</div>
+<p>傅里叶研究的问题之一，是怎样从一件物体眼下的温度分布推算它下一刻的温度。想象把金属条切成许多薄片。一片左边流进的热若恰好等于右边流出的热，它就不升温。即使温度随位置倾斜得很厉害，只要两侧斜率相同，也可以保持平衡。</p><h2>读懂符号</h2><p>左边是温度随时间变化的速度，右边的二阶导数描述温度曲线的弯曲程度。α 是热扩散率。对均匀、无内热源、两端保持同温的细棒，第 n 个正弦起伏的振幅按 exp(−n²π²αt/L²) 缩小。L 是棒长。</p>
+<section class="lab31" id="demo"><h3>看细波纹怎样消失</h3><p>金色虚线是初态，绿线是随后的温度。把细纹从 3 阶换成 7 阶，比较同一时刻还剩多少。</p><div class="plot31"></div><div class="inputs31"></div><div class="answer31" role="status"></div><button class="reset32">恢复初始条件</button></section>
+<h2>拿什么检验？</h2><p>把棒两端固定在同一温度，沿棒布置温度传感器。若把各阶振幅的对数对时间作图，模型预言直线斜率之比等于阶数平方之比。测量时还要防止热量从侧面跑掉，那会让所有模式都多一条散热通道。</p><h2>再问一步</h2><p>从初态算未来时，细纹衰减。倒过来从今天推昨天，就要把那些小得快看不见的数放大，连同测量噪声一起。若只剩下一张模糊的热像，我们究竟还能恢复多少可靠的过去？</p>
+<footer><a href="stories/math-heat.html">傅里叶怎样拆分一条曲线</a><a href="https://www.math.ucdavis.edu/~hunter/book/ch7.pdf">加州大学戴维斯分校 · 傅里叶分析 ↗</a></footer></article>
+<nav><a href="eq-gravity.html">← 万有引力定律</a><a href="eq-maxwell.html">麦克斯韦方程组 →</a></nav></main></body></html>

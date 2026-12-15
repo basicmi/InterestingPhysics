@@ -207,3 +207,10 @@ body .paths.archive-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 .paths.archive-links a{background:#e3ede7;line-height:1.6}
 @media(min-width:910px){body .paths.archive-links{grid-template-columns:repeat(4,minmax(0,1fr))}.paths.archive-links a{padding:12px 9px;gap:6px;font-size:15px}}
 @media(max-width:440px){.paths.archive-links b{display:none}}
+.eq-cover{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#194a45;color:#fff9e6;padding:19px 22px;margin:18px 0 34px;border-radius:7px;text-decoration:none}
+.eq-cover strong{font:600 20px/1.5 Georgia,serif;color:inherit}
+.eq-cover span{color:#d4e8de;font-size:14px}
+.eq-cover:hover{background:#285f55;color:white}
+#equations{scroll-margin:20px;margin:32px 0}
+#equations .eq-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:490px){#equations .eq-list{grid-template-columns:1fr}}

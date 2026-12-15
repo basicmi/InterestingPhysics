@@ -63,3 +63,17 @@ section{margin:28px 0}
 .inputs31 input{width:100%;margin:0;display:block;accent-color:#176051;height:34px}
 .answer31{margin-top:12px;padding-left:13px;border-left:3px solid #bc7b39}
 @media(max-width:520px){.lab31{margin-inline:-6px}.inputs31 button{padding:8px;font-size:14px}.lab31 svg{font-size:16px}}
+.equations article{padding-top:0;border:0}
+.equations h2{font-size:1.4rem;margin-top:32px}
+.equations .math32{color:#17493f;background:#e7eee5;border-block:1px solid #c4d3c8;margin:26px 0;text-align:center;font:500 clamp(20px,3.2vw,30px)/1.9 "Cambria Math",Georgia,serif;padding:18px 6px;overflow-wrap:anywhere}
+.math32 sub{font-size:.62em}
+.equations .lab31 p,.equations .answer31{font:16px/1.8 system-ui!important}
+.equations .reset32{margin-top:16px;font-size:14px}
+.equations input{cursor:pointer}
+.equations input:focus-visible{outline:2px solid #976126}
+.equations .inputs31 b{color:#914619}
+.equations .eq-menu{display:none}
+@media(max-width:1079px){
+  body.eq-visible #reader-open{display:none}
+  .equations .eq-menu{display:inline-block;margin-right:8px;font-size:14px}
+}
