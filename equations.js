@@ -56,6 +56,76 @@
   }
   let model;
   switch(root.dataset.equation){
+    case 'rethink-shadow':
+      sliders(['缝宽',50,250,10,200,'μm'],['波长',450,650,10,650,'nm']);
+      model=(a,w)=>{
+        const delta=w/a, X=x=>190+11*x;
+        let g=text(190,26,'归一化光强 · 屏上位置 / mm')+line(25,180,355,180);
+        for(const x of [-15,-10,-5,0,5,10,15])g+=text(X(x),212,x);
+        g+=graph(t=>{
+          const x=30*t-15,z=pi*x/delta;
+          return [X(x),180-130*(z?Math.sin(z)/z:1)**2];
+        },green);
+        for(const x of [-delta,delta])g+=line(X(x),115,X(x),180,gold)+dot(X(x),180,4,'white');
+        return [g,'第一暗纹在中心两侧各 '+num(delta)+' mm 处。中央亮带宽 '+num(2*delta)+' mm。'];
+      };break;
+    case 'rethink-water':
+      sliders(['流速',0,10,.5,7,'m/s'],['折射率',1,1.8,.01,1.33,'']);
+      model=(v,n)=>{
+        const a=v*(1-1/n**2),b=a/(1+v/(n*299792458));
+        let g=text(190,28,'相对静水的速度增量 / m·s⁻¹');
+        [v,a,b].forEach((d,i)=>{
+          const y=81+i*60,c=i?green:gold;
+          g+=text(86,y-14,['全量相加','菲涅耳一阶','相对论'][i],c)+text(300,y-14,d.toFixed(3),c)+line(30,y,350,y,gray,11)+line(30,y,30+32*d,y,c,11);
+        });
+        return [g,'后两项相差约 '+num((a-b)*1e9,2)+' 纳米/秒。'+(v&&n>1?'把读数保留到千分之一米每秒，两者在这里几乎无法分辨。':'此时两项都为零。')];
+      };break;
+    case 'rethink-pairs':
+      sliders(['答题卡',1,16,1,1,'号'],['偏振角 θ',0,45,.5,0,'°']);
+      model=(id,t)=>{
+        const [a,b,c,d]=seq(4,i=>(id-1)&(1<<i)?1:-1),x=t*pi/90;
+        const L=Math.abs(a*(c+d)+b*(c-d)),Q=Math.abs(3*Math.cos(x)-Math.cos(3*x));
+        let g=text(190,28,'卡片上的四个答案 · 第 '+id+' 号');
+        [a,b,c,d].forEach((v,i)=>g+=text(61+86*i,64,['A','A′','B','B′'][i]+(v>0?' +1':' −1'),gold));
+        [L,Q].forEach((v,i)=>{
+          const y=122+54*i;
+          g+=text(58,y+5,i?'量子 |S|':'卡片 |S|')+line(107,y,302,y,gray,13)+line(107,y,107+65*v,y,i?green:gold,13)+text(343,y+5,num(v,3));
+        });
+        return [g+line(237,94,237,199,'white')+text(237,222,'局域界限 2'),'卡片 |S| = '+L+'，量子 |S| ≈ '+num(Q,3)+'。'+(Q>2+1e-9?'量子期望超出局域界限。':'这个角度未显示越界。')];
+      };break;
+    case 'rethink-lambda':
+      sliders(['相对尺度 a',.7,1.3,.01,1,'']);
+      model=a=>{
+        const X=x=>45+480*(x-.7),Y=y=>200-78*y,D=a-1/a**2;
+        let g=text(190,24,'物质引力（金）与 Λ 项（绿）');
+        for(const n of [0,1,2])g+=text(21,Y(n)+5,n)+line(45,Y(n),333,Y(n),gray,.6);
+        for(const n of [.7,1,1.3])g+=text(X(n),221,n);
+        g+=line(45,200,333,200)+line(X(a),35,X(a),200);
+        for(const [f,c] of [[x=>1/x**2,gold],[x=>x,green]])g+=graph(t=>{const x=.7+.6*t;return [X(x),Y(f(x))]},c)+dot(X(a),Y(f(a)),5,c);
+        return [g,'向外 '+num(a,3)+'，向内 '+num(1/a**2,3)+'。'+(D===0?'两者抵消。试着向任一方向移动一格。':'净加速度为 '+num(D,3)+'（归一值），指向'+(D>0?'膨胀':'收缩')+'方向。')];
+      };break;
+    case 'rethink-pauli':
+      sliders(['等待窗口',0,100,1,2,'μs'],['背景率',10,200,10,20,'次/秒']);
+      model=(t,r)=>{
+        const X=v=>40+3*v,Y=n=>188-140*n/Math.max(10,.1*r),good=x=>-10*Math.expm1(-x/5),noise=x=>r*x/1000;
+        let g=text(190,26,'每千次提示 · 真配对（绿）与偶然配对（金）');
+        for(const n of [0,5,10,...(r>=150?[15]:[]),...(r===200?[20]:[])])g+=line(40,Y(n),340,Y(n))+text(20,Y(n)+5,n);
+        for(const n of [0,25,50,75,100])g+=text(X(n),218,n+' μs');
+        g+=line(X(t),42,X(t),188,'white');
+        for(const [f,c] of [[good,green],[noise,gold]])g+=graph(u=>[X(100*u),Y(f(100*u))],c)+dot(X(t),Y(f(t)),4,c);
+        return [g,'预计真配对 '+num(good(t))+' 次，偶然配对 '+num(noise(t))+' 次。'+(t>=25?'超过 99% 的真事件已在窗口内，继续等待主要增加背景。':'拉长窗口，观察两条线的斜率。')];
+      };break;
+    case 'rethink-hawking':
+      sliders(['关联强度',0,100,5,90,'%'],['查看方式',0,1,1,0,'',i=>i?'两位是否相同':'只看首位']);
+      model=(r,m)=>{
+        const p=(100+r*m)/2;
+        let g=text(190,26,m?'两位相同（绿）与不同（金）':'首位为 0（绿）或 1（金）');
+        [p,100-p].forEach((v,i)=>{
+          const y=90+i*70;
+          g+=text(50,y-22,i?'乙书':'甲书')+text(270,y-22,v+'% / '+(100-v)+'%')+line(30,y,350,y,gold,21)+line(30,y,30+3.2*v,y,green,21);
+        });
+        return [g+text(190,211,'单次最优猜中率 '+p+'%'),m?(r?'读到相同就猜甲，不同就猜乙。两本书各有一半机会被选中。':'关联消失，联合分布也相同。'):'两本书的首位都像公平硬币。换一种查看方式。'];
+      };break;
     case 'trace-xray':
       sliders(['B 的厚度',.5,5,.1,3,'mm'],['光子能量',0,1,1,0,'',i=>i?'高能':'低能']);
       model=(x,k)=>{
@@ -312,4 +382,44 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();draw()}});
   window.addEventListener('pagehide',pause);
   draw();
+})();
+
+(()=>{
+ const votes=[...document.querySelectorAll('.vote36')];
+ if(!votes.length)return;
+ const key='physics.rethink.v1.'+document.querySelector('[data-equation]').dataset.equation;
+ const evidence=document.querySelector('.evidence36'),review=document.querySelector('.review36');
+ const inputs=[...document.querySelectorAll('.inputs31 input')];
+ const pick=[-1,-1],buttons=votes.map(v=>[...v.querySelectorAll('button')]);
+ try{
+  const data=JSON.parse(localStorage.getItem(key));
+  if(data){
+   pick.forEach((_,i)=>{if([0,1,2].includes(data.pick[i]))pick[i]=data.pick[i]});
+   inputs.forEach((s,i)=>{if(Number.isFinite(data.values[i]))s.value=data.values[i]});
+   evidence.open=!!data.open;
+   inputs[0].dispatchEvent(new Event('input'));
+  }
+ }catch{}
+ function save(){
+  try{localStorage.setItem(key,JSON.stringify({pick,open:evidence.open,values:inputs.map(s=>+s.value)}))}catch{}
+ }
+ function paint(){
+  buttons.forEach((row,i)=>row.forEach((b,j)=>b.setAttribute('aria-pressed',pick[i]===j)));
+  votes[1].hidden=!evidence.open&&pick[1]<0;
+  review.hidden=pick[1]<0;
+  review.firstElementChild.textContent=pick[1]<0?'':(pick[0]<0?'未记初判':'初判「'+buttons[0][pick[0]].textContent+'」')+'　→　复判「'+buttons[1][pick[1]].textContent+'」';
+ }
+ buttons.forEach((row,i)=>row.forEach((b,j)=>b.onclick=()=>{
+  pick[i]=j;
+  if(!i)pick[1]=-1;
+  paint();save();
+ }));
+ evidence.ontoggle=()=>{paint();save()};
+ document.querySelector('.inputs31').addEventListener('input',save);
+ const reset=document.querySelector('.reset32');
+ reset.addEventListener('click',save);
+ document.querySelector('.again36').onclick=()=>{
+  pick.fill(-1);evidence.open=false;reset.click();paint();save();buttons[0][0].focus();
+ };
+ paint();
 })();
