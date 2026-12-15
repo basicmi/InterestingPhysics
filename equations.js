@@ -56,6 +56,72 @@
   }
   let model;
   switch(root.dataset.equation){
+    case 'trace-xray':
+      sliders(['B 的厚度',.5,5,.1,3,'mm'],['光子能量',0,1,1,0,'',i=>i?'高能':'低能']);
+      model=(x,k)=>{
+        const a=1000*Math.exp(-4*(k ? .12:.2)),b=1000*Math.exp(-x*(k ? .16:.4));
+        let g=text(190,28,'直射光子期望计数 / 入射 1000');
+        [a,b].forEach((v,i)=>{
+          const y=82+i*70,c=i?green:gold;
+          g+=text(38,y+5,i?'B':'A',c)+line(65,y,290,y,gray,20)+line(65,y,65+.225*v,y,c,20)+text(333,y+5,num(v,1),c);
+        });
+        return [g+text(190,212,'A 固定 4 mm　·　B '+num(x,1)+' mm'),Math.abs(a-b)<.01?'两束计数相同。保持厚度，切换能量再测一次。':(a>b?'B':'A')+' 的影子更深。两束相差约 '+num(Math.abs(a-b),1)+' 个光子。'+(k&&x===2?'低能下的巧合被打破了。':'')];
+      };break;
+    case 'trace-uranium':
+      sliders(['共同灰雾',0,60,5,5,'%'],['预测',0,2,1,0,'',i=>['只有灰雾','须照光才发射','避光也发射'][i]]);
+      model=(fog,m)=>{
+        let g=text(151,30,'空白板')+text(288,30,'放铀盐');
+        for(let i=0;i<2;i++){
+          const y=48+95*i;
+          g+=text(45,y+39,i?'避光':'日照');
+          for(let j=0;j<2;j++){
+            const x=96+j*137;
+            g+='<rect x="'+x+'" y="'+y+'" width="110" height="70" fill="#fff4dc" rx="5"/><rect x="'+x+'" y="'+y+'" width="110" height="70" fill="#131b24" opacity="'+fog/100+'"/>';
+            if(j&&m>i)g+=dot(x+55,y+35,24,'#18222c');
+          }
+        }
+        return [g,['四块一起变灰，无法解释只在晶体下方出现的轮廓。','只有日照组留下轮廓。抽屉里显出的黑影与此预测冲突。','两组都有轮廓。仍需比较避光时间，才能追查先前储存的光能。'][m]];
+      };break;
+    case 'trace-dipole':
+      sliders(['补偿速度',0,740,5,0,'km/s']);
+      model=v=>{
+        const A=2725/299792.458,dy=370-v;
+        let g=text(190,26,'观测与残差 / 毫开尔文')+line(48,120,350,120);
+        for(const [s,c] of [[370,gold],[dy,green]])g+=graph(t=>[48+302*t,120-22*A*s*Math.cos(pi*t)],c);
+        return [g+text(48,225,'迎面')+text(190,225,'侧向')+text(338,225,'背后')+text(35,51,'+3')+text(35,188,'−3'), '迎面减背后，残差为 '+num(2*dy*A,3)+' mK。'+(dy===0?'运动偶极恰好消去。':dy<0?'冷热方向已反转，补偿过量。':v?'迎面仍偏热。':'绿线与金线重合，尚未扣除运动。')];
+      };break;
+    case 'trace-mercury':
+      sliders(['温度',4,4.4,.005,4.4,'K'],['检测限',0,2,1,0,'',i=>['1%','0.1%','0.01%'][i]]);
+      model=(t,i)=>{
+        const limit=10**(-i-2),r=x=>Math.min(1,Math.max(0,(x-4.19)/.02)),X=x=>55+700*(x-4),Y=v=>55-34*Math.log10(Math.max(v,.00001));
+        const read=v=>v<limit?'低于检测限':num(v*100,3)+'%';
+        let g=text(190,23,'相对电阻 · 对数刻度');
+        [1,.01,.0001].forEach(v=>g+=text(32,Y(v)+5,v*100+'%')+line(65,Y(v),350,Y(v),gray,0.5));
+        g+='<path d="M65 '+Y(limit)+'H350" stroke="white" stroke-dasharray="5 5"/>'+line(X(t),42,X(t),225);
+        for(const [f,c] of [[x=>.005,gold],[r,green]])g+=graph(u=>[X(4+u*.4),Y(f(4+u*.4))],c)+dot(X(t),Y(f(t)),5,c);
+        return [g,'汞（绿）'+read(r(t))+'，对照（金）'+read(.005)+'。'+(r(t)<limit&&i===0?'两者都读不出，试着降低检测限。':'低于图示范围的值压在图底。')+' 横轴从 4 到 4.4 K。'];
+      };break;
+    case 'trace-pulse':
+      sliders(['补偿 DM',0,60,1,0,'pc/cm³'],['视线',0,1,1,0,'',i=>i?'电子较多':'电子较少']);
+      model=(d,i)=>{
+        const delta=(i?48:24)-d,delay=f=>4.149*delta*(1/f**2-1/1.5**2);
+        let g=text(190,26,'相对到达时刻 / 毫秒')+line(223,40,223,205);
+        [1.5,1.2,1].forEach((f,j)=>{
+          const y=82+58*j;
+          g+=text(43,y,f+' GHz')+graph(u=>[85+276*u,y-35*Math.exp(-1*(((u-.5)*240-delay(f))/9)**2)],j?green:gold);
+        });
+        return [g+text(99,228,'−120')+text(223,228,'0')+text(345,228,'120'),'最低频相对最高频偏移 '+num(delay(1),1)+' ms。'+(delta===0?'三峰重合，此时补偿量就是模拟视线的 DM。':delta>0?'低频还在右边，需要再提前。':'低频已经跑到前面，减小补偿。')];
+      };break;
+    case 'trace-hall':
+      sliders(['填充因子 ν',1,4,.05,2,''],['电流',1,10,1,2,'μA']);
+      model=(v,I)=>{
+        const K=25.81280746,R=x=>{const n=Math.floor(x),t=Math.max(0,Math.min(1,(x-n-.3)/.4));return K*((1-t)/n+t/(n+1))};
+        const X=x=>55+95*(x-1),Y=r=>196-5.8*r;
+        let g=text(190,26,'霍尔电阻 / kΩ　·　横轴 ν')+line(X(v),39,X(v),195);
+        for(let j=1;j<=4;j++)g+=text(X(j),220,j)+line(58,Y(K/j),345,Y(K/j))+text(28,Y(K/j)+5+(j===4?8:j===3?-2:0),num(K/j,1));
+        for(const [f,c] of [[x=>K/x,gold],[R,green]])g+=graph(u=>[X(1+u*3),Y(f(1+u*3))],c)+dot(X(v),Y(f(v)),5,c);
+        return [g,'经典（金）'+num(K/v,3)+' kΩ，量子示意（绿）'+num(R(v),3)+' kΩ。相应横向电压分别为 '+num(I*K/v,2)+' 和 '+num(I*R(v),2)+' mV。'];
+      };break;
     case 'life-gps':
       sliders(['离地高度',200,36000,1,20200,'km'],['累计时间',1,24,1,24,'小时']);
       model=(h,t)=>{

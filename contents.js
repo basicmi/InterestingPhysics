@@ -350,7 +350,8 @@
   ["数学如何预言物理世界", [["01", "math-maxwell.html", "麦克斯韦与电磁波 · 只测电和磁，能算出光跑多快吗？"], ["02", "math-dirac.html", "狄拉克与反物质 · 多出来的负号，能在照片上留下痕迹吗？"], ["03", "math-riemann.html", "黎曼与弯曲时空 · 不离开地面，怎样知道脚下是弯的？"], ["04", "math-noether.html", "诺特与守恒律 · 滑冰者收回手臂，谁让她转得更快？"], ["05", "math-higgs.html", "希格斯与质量峰 · 粒子早已消失，怎样称出它的质量？"], ["06", "math-singularity.html", "奇点与无穷大 · 分母变成零，宇宙真的出了问题吗？"]]],
   ["探索物理发现史", [["1", "people.html", "物理学家人物志"], ["2", "chronicle.html", "物理发现时间轴"], ["3", "papers.html", "经典论文精读"], ["4", "mysteries.html", "未解之谜地图"], ["5", "rivals.html", "科学家群像与争论"], ["6", "models.html", "旧理论的兴衰"], ["7", "decisions.html", "回到发现现场"], ["8", "beauty.html", "美与真理"], ["9", "thought.html", "思想实验的方法"], ["10", "limits.html", "物理学的边界"]]],
   ["改变世界的十个方程", [["01", "eq-force.html", "牛顿第二定律 · 松开手，车为什么还在走？"], ["02", "eq-gravity.html", "万有引力定律 · 为什么月亮一直在掉，却没掉下来？"], ["03", "eq-heat.html", "傅里叶热方程 · 热斑为什么先丢掉细节？"], ["04", "eq-maxwell.html", "麦克斯韦方程组 · 电容器的两块板之间，电流去了哪里？"], ["05", "eq-entropy.html", "玻尔兹曼熵公式 · 一枚硬币和一杯牛奶，怎样共用一行数学？"], ["06", "eq-energy.html", "质能关系 · 给一只盒子充电，秤会变重吗？"], ["07", "eq-gravity-field.html", "爱因斯坦场方程 · 一颗遥远的星，为什么会被看见两次？"], ["08", "eq-schrodinger.html", "薛定谔方程 · 同一种材料，磨小后为什么会换颜色？"], ["09", "eq-dirac.html", "狄拉克方程 · 为什么给电子写方程，会多出一个世界？"], ["10", "eq-standard.html", "标准模型拉格朗日量 · 找到希格斯粒子，为什么还得再找它一次？"]]],
-  ["藏在身边的现代物理", [["01", "life-gps.html", "手机导航 · 手机定位，为什么要用到相对论？"], ["02", "life-magnet.html", "两块磁铁 · 还隔着一段空气，手怎么就感到了推力？"], ["03", "life-window.html", "玻璃与金属 · 为什么白天能看穿窗户，晚上却看见自己？"], ["04", "life-chip.html", "芯片里的绝缘层 · 晶体管越小，关掉的电为什么还会漏？"], ["05", "life-sun.html", "太阳的寿命 · 太阳一直在发光，怎么还没有烧完？"], ["06", "life-wall.html", "手掌与墙 · 原子里面那么空，为什么手穿不过墙？"]]]
+  ["藏在身边的现代物理", [["01", "life-gps.html", "手机导航 · 手机定位，为什么要用到相对论？"], ["02", "life-magnet.html", "两块磁铁 · 还隔着一段空气，手怎么就感到了推力？"], ["03", "life-window.html", "玻璃与金属 · 为什么白天能看穿窗户，晚上却看见自己？"], ["04", "life-chip.html", "芯片里的绝缘层 · 晶体管越小，关掉的电为什么还会漏？"], ["05", "life-sun.html", "太阳的寿命 · 太阳一直在发光，怎么还没有烧完？"], ["06", "life-wall.html", "手掌与墙 · 原子里面那么空，为什么手穿不过墙？"]]],
+  ["改变世界的意外发现", [["01", "trace-xray.html", "X 射线 · 一张影子，能告诉你里面藏了什么吗？"], ["02", "trace-uranium.html", "放射性 · 抽屉里的底片，究竟排除了什么？"], ["03", "trace-dipole.html", "宇宙微波背景 · 天空几乎一样亮，怎么量出我们正在飞？"], ["04", "trace-mercury.html", "超导 · 仪表指着零，电阻就真的消失了吗？"], ["05", "trace-pulse.html", "脉冲星 · 同一声宇宙节拍，为什么迟到了三次？"], ["06", "trace-hall.html", "量子霍尔效应 · 一块有杂质的硅，怎么成了电阻的尺子？"]]]
 ];
   const url = new URL('.', document.currentScript.src);
   const onBook = location.pathname.endsWith('/book.html');
@@ -371,7 +372,7 @@
   const search=panel.querySelector('input');
   const sections=groups.map(([title,items],i)=>{
     const el=document.createElement('details');
-    const number=i===17?'六篇':i===16?'十篇':i===15?'十卷':i===14?'六篇':i===13?'七篇':i===12?'导览':i===11?'五问':i===10?'五次':i===9?'八台':i===8?'专题':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
+    const number=i>=17?'六篇':i===16?'十篇':i===15?'十卷':i===14?'六篇':i===13?'七篇':i===12?'导览':i===11?'五问':i===10?'五次':i===9?'八台':i===8?'专题':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
     el.innerHTML=`<summary><span>${number}</span>${title}</summary>`;
     for(const [n,path,name] of items){
       const a=document.createElement('a');
@@ -1057,6 +1058,11 @@
   if(toolbar&&lifeRoutes[page]){
     const [dest,title]=lifeRoutes[page];
     toolbar.after(node('div','history-back',`<a href="${url}${dest}">藏在身边的现代物理 · ${title} →</a>`));
+  }
+  const traceRoutes={"finds.html": ["trace-xray.html", "X 射线"], "eq-energy.html": ["trace-uranium.html", "放射性"], "stories/afterglow.html": ["trace-dipole.html", "宇宙微波背景"], "stories/superconductor.html": ["trace-mercury.html", "超导"], "stories/pulsar-discovery.html": ["trace-pulse.html", "脉冲星"], "life-chip.html": ["trace-hall.html", "量子霍尔效应"]};
+  if(toolbar&&traceRoutes[page]){
+    const [dest,title]=traceRoutes[page];
+    toolbar.after(node('div','history-back',`<a href="${url}${dest}">改变世界的意外发现 · ${title} →</a>`));
   }
   layout();
 })();

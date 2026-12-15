@@ -214,10 +214,10 @@ body .paths.archive-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 #equations{scroll-margin:20px;margin:32px 0}
 #equations .eq-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:490px){#equations .eq-list{grid-template-columns:1fr}}
-#life{scroll-margin:22px;margin:20px 0 32px}
-#life .life-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
-#life .life-list a{background:#e3ede7;color:#1d5048}
-#life .life-list a:hover{background:#f0e7d6}
-@media(max-width:680px){#life .life-list{grid-template-columns:repeat(2,minmax(0,1fr))}#life .life-list a{padding:12px 6px;gap:5px}}
-@media(max-width:420px){#life .life-list b{display:none}}
+:is(#life,#trace){scroll-margin:22px;margin:20px 0 32px}
+:is(#life,#trace) .life-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+:is(#life,#trace) .life-list a{background:#e3ede7;color:#1d5048}
+:is(#life,#trace) .life-list a:hover{background:#f0e7d6}
+@media(max-width:680px){:is(#life,#trace) .life-list{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#life,#trace) .life-list a{padding:12px 6px;gap:5px}}
+@media(max-width:420px){:is(#life,#trace) .life-list b{display:none}}
 .equations .note33{margin-top:16px;padding:10px;background:#faf8ee}
