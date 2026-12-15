@@ -1,0 +1,28 @@
+#atlas{scroll-margin-top:16px;padding:clamp(12px,3vw,23px);background:#edf0e7;border:1px solid #c8d7cc;border-radius:12px}
+#atlas .cap,.rail,.axis,.pick{display:flex;align-items:center;justify-content:space-between;gap:9px}
+#atlas .cap{flex-wrap:wrap}
+#atlas button,#atlas select,#chapters{font:15px system-ui;min-height:42px;padding:7px 10px;border:1px solid #adbfaf;border-radius:7px}
+#atlas button:not(:hover),#atlas select,#chapters{background:#fffdf6;color:#194c44}
+#atlas strong{font:650 18px Georgia,serif}
+#sky svg{display:block;width:100%;background:#102f35;border-radius:8px;margin:12px 0}
+#sky{font:14px system-ui}
+#zoom{min-width:0;flex:1;height:38px;accent-color:#176658}
+#atlas .rail button{font-weight:600;width:54px;padding:5px}
+.axis{font-size:13px;color:#4b665c;margin:3px 0 10px}
+.pick label{font-size:14px;flex:1;min-width:0}
+.pick select{margin-top:4px;width:100%;display:block}
+#ratio{margin:14px 0;color:#104b43;font:600 16px/1.7 system-ui;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#related{font-size:15px}
+#atlas details{padding:8px 0 0;margin-top:10px;background:none;font-size:15px}
+[data-scale] summary{cursor:pointer}
+[data-scale] .lab31 svg{max-height:320px}
+[data-scale] .inputs31 input{height:36px}
+@media(max-width:520px){#atlas{margin-inline:-7px}#atlas .pick select{font-size:14px;padding-inline:4px}#atlas .cap{gap:6px}#atlas strong{font-size:16px}#sky{font-size:16px}}
+@media(max-width:365px){#atlas .pick{display:block}#atlas .pick label{display:block;margin-top:7px}}
+
+#atlas .tour{display:grid;grid-template-columns:1fr 1.32fr 1fr;gap:6px;margin:8px 0 12px}
+#atlas .tour button{padding:5px 1px}
+#atlas #play38{background:#19574c;color:white}
+#atlas button:disabled{opacity:.5;cursor:default}
+#atlas .eq-menu{margin-top:9px}
+[data-scale] .inputs31 button{margin:6px 4px 0 0}

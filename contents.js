@@ -353,7 +353,8 @@
   ["藏在身边的现代物理", [["01", "life-gps.html", "手机导航 · 手机定位，为什么要用到相对论？"], ["02", "life-magnet.html", "两块磁铁 · 还隔着一段空气，手怎么就感到了推力？"], ["03", "life-window.html", "玻璃与金属 · 为什么白天能看穿窗户，晚上却看见自己？"], ["04", "life-chip.html", "芯片里的绝缘层 · 晶体管越小，关掉的电为什么还会漏？"], ["05", "life-sun.html", "太阳的寿命 · 太阳一直在发光，怎么还没有烧完？"], ["06", "life-wall.html", "手掌与墙 · 原子里面那么空，为什么手穿不过墙？"]]],
   ["改变世界的意外发现", [["01", "trace-xray.html", "X 射线 · 一张影子，能告诉你里面藏了什么吗？"], ["02", "trace-uranium.html", "放射性 · 抽屉里的底片，究竟排除了什么？"], ["03", "trace-dipole.html", "宇宙微波背景 · 天空几乎一样亮，怎么量出我们正在飞？"], ["04", "trace-mercury.html", "超导 · 仪表指着零，电阻就真的消失了吗？"], ["05", "trace-pulse.html", "脉冲星 · 同一声宇宙节拍，为什么迟到了三次？"], ["06", "trace-hall.html", "量子霍尔效应 · 一块有杂质的硅，怎么成了电阻的尺子？"]]],
   ["物理学家的错误与失败", [["01", "rethink-shadow.html", "牛顿与光 · 隔着墙听得见琴声，为什么看不见琴？"], ["02", "rethink-water.html", "流动的以太 · 一条算得很准的公式，能证明以太存在吗？"], ["03", "rethink-pairs.html", "爱因斯坦与概率 · 一副预先配好的手套，能解释量子关联吗？"], ["04", "rethink-lambda.html", "宇宙常数 · 把宇宙调到静止，它能一直静止吗？"], ["05", "rethink-pauli.html", "泡利与中微子 · 看不见的粒子，怎样留下两次闪光？"], ["06", "rethink-hawking.html", "霍金的赌约 · 一本棒球百科全书，能偿还黑洞里的信息吗？"]]],
-  ["看不见的世界是怎样被发现的", [["01", "observe-grain.html", "原子 · 一滴水里，藏着多高的一座山？"], ["02", "observe-beam.html", "电子 · 玻璃管里的一点绿光，怎么拆开了原子？"], ["03", "observe-foil.html", "原子核 · 一粒反弹是意外，一排数字呢？"], ["04", "observe-sirius.html", "隐形伴星 · 天狼星的脚步为什么时快时慢？"], ["05", "observe-s2.html", "黑洞 · 一颗星拐了个弯，银河系中心藏得住什么？"], ["06", "observe-halo.html", "暗物质 · 星系的边缘为什么没有慢下来？"]]]
+  ["看不见的世界是怎样被发现的", [["01", "observe-grain.html", "原子 · 一滴水里，藏着多高的一座山？"], ["02", "observe-beam.html", "电子 · 玻璃管里的一点绿光，怎么拆开了原子？"], ["03", "observe-foil.html", "原子核 · 一粒反弹是意外，一排数字呢？"], ["04", "observe-sirius.html", "隐形伴星 · 天狼星的脚步为什么时快时慢？"], ["05", "observe-s2.html", "黑洞 · 一颗星拐了个弯，银河系中心藏得住什么？"], ["06", "observe-halo.html", "暗物质 · 星系的边缘为什么没有慢下来？"]]],
+  ["十个数量级故事", [["01", "scale-planck.html", "普朗克长度 · 空间也有最小的格子吗？"], ["02", "scale-atom.html", "原子与苹果 · 把苹果放大到地球那么大，原子会有多大？"], ["03", "scale-fall.html", "昆虫落地 · 为什么一只小虫掉下桌沿，常能接着走？"], ["04", "scale-heat.html", "小动物散热 · 同一条毯子，为什么小个子更容易冷？"], ["05", "scale-peak.html", "山的高度 · 为什么地球上没有一百千米高的山？"], ["06", "scale-dense.html", "中子星 · 把太阳塞进一座城市，物质会怎样？"], ["07", "scale-round.html", "行星的形状 · 为什么小行星像土豆，地球却接近球形？"], ["08", "scale-signal.html", "光速与月球 · 和月球上的朋友说话，要等几秒？"], ["09", "scale-sun.html", "恒星点火 · 木星再重一点，就能变成第二个太阳吗？"], ["10", "scale-horizon.html", "可观测宇宙 · 宇宙才约 138 亿岁，为什么能看到更远的地方？"]]]
 ];
   const url = new URL('.', document.currentScript.src);
   const onBook = location.pathname.endsWith('/book.html');
@@ -369,12 +370,13 @@
     <label class="ri-find"><input type="search" aria-label="搜索章节和专题" placeholder="搜索章名、专题或编号"></label>
     <div class="ri-list" role="navigation" aria-label="按编浏览">
       <a class="ri-start" href="${url}book.html">全书概览 <span>七编 · 39 章</span></a>
+      <a class="ri-scale" href="${url}scale-atom.html#atlas">◎　宇宙尺度浏览器 →</a>
     </div>`;
   const list=panel.querySelector('.ri-list');
   const search=panel.querySelector('input');
   const sections=groups.map(([title,items],i)=>{
     const el=document.createElement('details');
-    const number=i>=17?'六篇':i===16?'十篇':i===15?'十卷':i===14?'六篇':i===13?'七篇':i===12?'导览':i===11?'五问':i===10?'五次':i===9?'八台':i===8?'专题':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
+    const number=items.length===10&&i>=17?'十篇':i>=17?'六篇':i===16?'十篇':i===15?'十卷':i===14?'六篇':i===13?'七篇':i===12?'导览':i===11?'五问':i===10?'五次':i===9?'八台':i===8?'专题':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
     el.innerHTML=`<summary><span>${number}</span>${title}</summary>`;
     for(const [n,path,name] of items){
       const a=document.createElement('a');
@@ -553,7 +555,7 @@
   album.onclick=gallery;
   if(onBook||onHome){
     const link=node('button','rp-launch','浏览史料图册　·　'+pictures.length+' 份图像　↗');
-    link.onclick=gallery;document.querySelector('.paths').after(link);
+    link.onclick=gallery;(document.querySelector('#scales')||document.querySelector('.paths')).after(link);
   }
   if(archive[page]){
     const [file,title,desc]=archive[page];
@@ -754,9 +756,10 @@
     if(!filtering)saved=null;
     end.hidden=onlySaved||!end.textContent.includes(term);
     list.querySelector('.ri-start').hidden=filtering;
+    list.querySelector('.ri-scale').hidden=filtering&&!('宇宙尺度浏览器'.includes(term)&&!onlySaved);
     empty.textContent=onlySaved?'没有匹配的收藏':'没有匹配的章名或正文';
-    empty.hidden=count>0||!end.hidden||loading;
-    hitInfo.hidden=!filtering;
+    empty.hidden=count>0||!end.hidden||!list.querySelector('.ri-scale').hidden||loading;
+    hitInfo.hidden=!filtering||(!count&&!list.querySelector('.ri-scale').hidden);
     hitInfo.textContent=loading?'正在检索全文…':count+' 篇'+(onlySaved?'收藏':'匹配');
     list.scrollTop=0;
     refresh();
@@ -1075,6 +1078,11 @@
   if(toolbar&&observeRoutes[page]){
     const [dest,title]=observeRoutes[page];
     toolbar.after(node('div','history-back',`<a href="${url}${dest}">观测手记 · ${title} →</a>`));
+  }
+  const scaleRoutes={"stories/unification.html": ["scale-planck.html", "普朗克长度"], "observe-grain.html": ["scale-atom.html", "原子与苹果"], "mind-fall.html": ["scale-fall.html", "昆虫落地"], "lab-heat.html": ["scale-heat.html", "小动物散热"], "stories/earth-mass.html": ["scale-peak.html", "山的高度"], "stories/pulsar-discovery.html": ["scale-dense.html", "中子星"], "lab-orbit.html": ["scale-round.html", "行星的形状"], "stories/jovian.html": ["scale-signal.html", "光速与月球"], "life-sun.html": ["scale-sun.html", "恒星点火"], "lab-cosmos.html": ["scale-horizon.html", "可观测宇宙"]};
+  if(toolbar&&scaleRoutes[page]){
+    const [dest,title]=scaleRoutes[page];
+    toolbar.after(node('div','history-back',`<a href="${url}${dest}">尺度手记 · ${title} →</a>`));
   }
   layout();
 })();
