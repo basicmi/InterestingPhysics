@@ -129,5 +129,164 @@
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
     draw();
   }
-  ({air,prism,compass})[root.dataset.scene]();
+  const pi=Math.PI;
+  const trace=(points,c,dash='')=>'<polyline points="'+points.join(' ')+'" stroke="'+c+'" stroke-width="2" stroke-dasharray="'+dash+'" fill="none"/>';
+  const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+  function balance(){
+    svg.setAttribute('aria-label','扭秤俯视图及固定计时窗口内的自由振动曲线');
+    let wire=1,side=1,cal=false;
+    const wires=buttons(['软丝','标准丝','硬丝'],i=>{wire=i;draw()});
+    const [swap,key]=buttons(['大球换边','用周期校准'],i=>{if(i)cal=!cal;else side*=-1;draw()});
+    function draw(){
+      select(wires,wire);key.setAttribute('aria-pressed',cal);
+      const T=[600,400,200][wire],G=6.6743e-11,r=.15,L=.5,M=50;
+      const angle=G*M*T*T/(4*pi*pi*L*r*r),a=angle*115*side;
+      const estimate=4*pi*pi*L*r*r*angle/(M*(cal?T:400)**2);
+      const rho=3*9.81/(4*pi*6371000*estimate)/1000;
+      let g=label(94,26,'平衡位置 · 俯视')+label(296,26,'自由振动 · 600 秒');
+      g+=line(16,116,175,116)+line(189,52,189,182);
+      for(let s of [-1,1]){
+        const x=94+61*s*Math.cos(a),y=116+61*s*Math.sin(a);
+        g+=line(94,116,x,y,mint,5)+dot(x,y,8,mint)+dot(x,116+side*s*49,19,amber);
+      }
+      g+=dot(94,116,6,'#eee8c9')+dot(94,116,3,'#16393a');
+      for(let i=0;i<=3;i++)g+=line(203+i*65,56,203+i*65,176);
+      g+=line(203,116,398,116)+trace(seq(151,i=>[203+i*1.3,116-50*Math.cos(2*pi*i*4/T)]),mint);
+      g+=label(97,209,'单侧偏转')+label(300,209,'往返一次')+label(97,240,(side*angle*1000).toFixed(3)+' mrad',true)+label(300,240,T+' s',true);
+      svg.innerHTML=g;
+      report.textContent=(cal?'用实测周期校准':'假定始终是 400 秒')+'，推算地球平均密度为 '+rho.toFixed(2)+' g/cm³。'+(cal?'换丝再试。G 与偏角绝对值成正比，与周期的平方成反比。软丝让偏角变大，也让周期变长，两者恰好抵消。':'试试另两根丝。地球没变，为什么数字变了？');
+    }
+    draw();
+  }
+  function ether(){
+    svg.setAttribute('aria-label','转动的干涉仪及一整圈的条纹位移记录，橙色虚线为旧模型预测');
+    let drift=30,clean=false,signal=0,angle=0;
+    const modes=buttons(['微弱信号','旧模型信号'],i=>{signal=i;draw()});
+    const [key]=buttons(['扣除线性漂移'],()=>{clean=!clean;draw()});
+    range('转动石台 · 0° 到 360°',16,v=>{angle=v;draw()});
+    const slider=range('一圈内的仪器漂移 · 0 至 0.40 条纹',40,v=>{drift=v;draw()});slider.value=drift;
+    const noise=[0,.002,-.001,.001,-.002,.001,0,-.001,.002,-.001,0,.002,-.001,.001,0,-.002,0];
+    function draw(){
+      select(modes,signal);key.setAttribute('aria-pressed',clean);key.textContent=clean?'恢复原始记录':'扣除线性漂移';
+      const t=angle*pi/8,ideal=i=>.2*(1-Math.cos(i*pi/4));
+      const data=seq(17,i=>ideal(i)*(signal?1:.03)+noise[i]+(clean?0:drift*i/1600));
+      const X=i=>170+i*14,Y=v=>182-v*170;
+      let g=label(79,30,'分光与反射')+label(283,27,'一圈的条纹位移');
+      g+=dot(78,118,68,'#23474a')+'<g transform="rotate('+angle*22.5+' 78 118)">'+line(28,118,129,118,amber,3)+line(78,68,78,169,mint,3)+line(67,129,89,107,'white',4)+line(64,68,92,68,'white',4)+line(129,104,129,132,'white',4)+dot(28,118,6,amber)+line(68,169,88,169,mint,6)+'</g>';
+      for(let i=0;i<3;i++)g+=line(170,Y(i*.4),394,Y(i*.4))+label(155,Y(i*.4)+4,String(.4*i));
+      g+=trace(seq(81,i=>[X(i/5),Y(ideal(i/5))]),amber,'4 4')+trace(data.map((d,i)=>[X(i),Y(d)]),mint);
+      g+=line(X(angle),44,X(angle),192)+dot(X(angle),Y(data[angle]),5,'white')+label(177,210,'0°')+label(282,210,'180°')+label(388,210,'360°');
+      g+=label(79,219,(t*180/pi).toFixed(1)+'°',true)+label(278,244,data[angle].toFixed(3)+' fringe',true);
+      svg.innerHTML=g;
+      const span=Math.max(...data)-Math.min(...data);
+      report.textContent='首尾差 '+(data[16]-data[0]).toFixed(3)+' 条纹，峰谷差 '+span.toFixed(3)+' 条纹。'+(clean?
+        (signal?'两次起伏都回来了。若旧模型预言的信号真的存在，减去斜线仍能把它留下。':'微弱起伏贴近零线。切到旧模型信号，检验这套校正会不会顺手抹去预期效应。')+' 这里只校正了线性漂移，周期性干扰还要另查。':
+        '把指针移到 360°。首尾朝向相同，用这两点连成的直线估计漂移，再从每个读数里扣掉它。');
+    }
+    draw();
+  }
+  function foil(){
+    svg.setAttribute('aria-label','单个正点电荷附近的排斥散射轨迹及入射瞄准距离');
+    let b=1,compare=false;
+    const presets=buttons(['远掠','直角转弯','折返'],i=>{b=[4,1,.32][i];slider.value=Math.round(b*100);draw()});
+    const slider=range('瞄准距离 b · 以直角散射的距离 a 为单位',500,v=>{b=v/100;draw()});slider.value=100;
+    const [key]=buttons(['叠加三条轨迹'],()=>{compare=!compare;draw()});
+    const [launch]=buttons(['沿轨迹回放'],()=>{
+      const path=svg.querySelector('polyline:last-child');
+      const particle=document.createElementNS(svg.namespaceURI,'circle');
+      particle.setAttribute('fill',amber);particle.setAttribute('r',5);
+      svg.querySelector('g').append(particle);
+      const length=path.getTotalLength();
+      let start=0,end=length;
+      const inside=d=>{const p=path.getPointAtLength(d);return p.x>=12&&p.x<=404&&p.y>=42&&p.y<=195};
+      while(start<length&&!inside(start))start++;
+      end=start;while(end<length&&inside(end))end++;
+      launch.disabled=true;
+      const begin=performance.now();
+      function step(t){
+        if(!particle.isConnected)return;
+        const f=Math.min(1,Math.max(0,(t-begin)/2200)),p=path.getPointAtLength(start+f*(end-start));
+        particle.setAttribute('cx',p.x);particle.setAttribute('cy',p.y);
+        if(f<1)requestAnimationFrame(step);else{particle.remove();launch.disabled=false}
+      }
+      requestAnimationFrame(step);
+    });
+    function draw(){
+      launch.disabled=false;
+      key.setAttribute('aria-pressed',compare);select(presets,[4,1,.32].indexOf(b));
+      const X=223,Y=157,S=20;
+      // Repulsive Kepler orbit in units of a. Parameter q = (r+x)/b², y=b(1+q).
+      function track(k,c){
+        const pts=seq(402,i=>{
+          const q=Math.exp(-4+i*.021);
+          return [X+S*((k*k-1)*q/2-1-1/(2*q)),Y-S*k*(1+q)];
+        });
+        return trace(pts,c);
+      }
+      let g='<defs><clipPath id="orbit26"><rect x="12" y="42" width="392" height="153"/></clipPath></defs>';
+      g+=label(87,26,'入射方向 →')+label(309,26,'金核附近 · 放大');
+      g+=line(12,Y,404,Y)+line(X,42,X,195)+dot(X,Y,16,'#674d31')+dot(X,Y,9,amber)+line(X-5,Y,X+5,Y,'#573922',2)+line(X,Y-5,X,Y+5,'#573922',2);
+      g+='<g clip-path="url(#orbit26)">'+trace([[12,Y-S*b],[X,Y-S*b]],muted,'4 3');
+      if(compare)for(const v of [.32,1,4])g+=track(v,'#668a90');
+      g+=track(b,mint)+'</g>';
+      const theta=2*Math.atan2(1,b)*180/pi;
+      g+=label(103,218,'瞄准距离')+label(309,218,'散射角')+label(103,246,b.toFixed(2)+' a',true)+label(309,246,theta.toFixed(1)+'°',true);
+      svg.innerHTML=g;
+      report.textContent=(b===0?'正面入射时，粒子在中心前方停下并沿原路返回。':b<1?'粒子折回入射侧。':b===1?'恰好偏转 90°。':'粒子仍朝前方飞去。')+' 对同一种粒子和入射能量，tan(θ/2) = a/b（b > 0）。能折返的入射点只占半径 a 以内的小圆。若入射束均匀，半径缩小一半，命中面积就只剩四分之一。';
+    }
+    draw();
+  }
+  function interference(){
+    svg.setAttribute('aria-label','电子源、狭缝和探测屏，附每个位置的累计落点直方图');
+    const canvas=document.createElement('canvas');canvas.width=768;canvas.height=176;
+    canvas.setAttribute('aria-label','电子落点记录，横向位置与下方计数图对应');
+    const ctx=canvas.getContext('2d');
+    let n=0,mode=0,timer=0,show=false,counts=new Uint32Array(96);
+    const modes=buttons(['双缝','只开左缝','只开右缝','交替开缝','标记路径'],i=>{if(mode!==i){mode=i;clear()}});
+    const [one,hundred,many,play,reset]=buttons(['发射 1 颗','加 100 颗','加 3000 颗','连续发射','清屏'],i=>{
+      if(i<3)add([1,100,3000][i]);
+      else if(i===4)clear();
+      else if(timer)stop();
+      else{timer=setInterval(()=>add(12),80);play.textContent='暂停'}
+    });
+    const [key]=buttons(['显示理论分布'],()=>{show=!show;draw()});
+    function stop(){clearInterval(timer);timer=0;play.textContent='连续发射'}
+    function clear(){stop();n=0;counts.fill(0);ctx.clearRect(0,0,768,176);draw()}
+    function density(u){
+      const a=pi*u/5;
+      return (a===0?1:Math.sin(a)/a)**2*(mode===0?Math.cos(pi*u)**2:1);
+    }
+    function add(k){
+      ctx.fillStyle='#ffdf94';
+      for(let j=0;j<k;j++){
+        let x;
+        do{x=Math.random()}while(Math.random()>density(10*x-5));
+        counts[Math.floor(x*96)]++;n++;
+        ctx.fillRect(Math.floor(766*x),Math.floor(174*Math.random()),2,2);
+      }
+      draw();
+    }
+    function draw(){
+      select(modes,mode);key.setAttribute('aria-pressed',show);
+      let g=label(63,30,'电子源')+dot(63,55,6,amber)+line(73,55,116,55,amber,2)+label(147,30,'狭缝')+label(313,28,'累计落点')+label(313,62,n.toLocaleString('en-US'),true);
+      g+=line(147,36,147,43,mint,5)+line(147,50,147,60,mint,5)+line(147,67,147,74,mint,5);
+      if(mode===1||mode===2||mode===3)g+=dot(147,mode===1||(mode===3&&n%2===0)?64:46,5,amber);
+      if(mode===4)g+=dot(161,46,4,amber)+dot(161,64,4,mint);
+      g+=line(210,35,210,75,'white',4);
+      const theory=seq(96,i=>density((i+.5)*10/96-5));
+      const norm=n/theory.reduce((s,v)=>s+v,0),scale=67/Math.max(1,...counts,norm);
+      for(let i=0;i<96;i++)g+=line(18+i*4,251,18+i*4,251-counts[i]*scale,mint,3);
+      if(show)g+=trace(theory.map((v,i)=>[18+i*4,251-v*norm*scale]),amber);
+      svg.innerHTML=g;
+      const message=['两缝同时开放，且无法区分路径。','只保留左缝的衍射包络。','对称的远场近似下，右缝单独开放也有相同包络。','每颗电子只遇到一条开放的缝。两组概率相加，暗纹被填平。','两条缝都开着，但路径留下完全可区分的标记。即使没人查看标记，合计分布也没有干涉项。'][mode]+
+        (n<100?' 先积累一些落点，观察下方的分箱计数。':' 试着比较相同计数下的双缝与交替开缝。')+
+        ' 切换条件会清屏。'+(show?' 橙线按当前总数归一化。':'');
+      if(report.textContent!==message)report.textContent=message;
+    }
+    const wrap=document.createElement('div');wrap.className='screen26';svg.before(wrap);wrap.append(svg,canvas);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+    window.addEventListener('pagehide',stop);
+    draw();
+  }
+  ({air,prism,compass,'earth-mass':balance,ether,foil,interference})[root.dataset.scene]();
 })();

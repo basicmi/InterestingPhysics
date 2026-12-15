@@ -17,3 +17,10 @@
 #scene .notes25,#scene nav{border-top:1px solid var(--line);padding-top:12px}
 #scene :focus-visible{outline:3px solid #c58246}
 @media(max-width:500px){#scene{margin-inline:-8px}#scene button,#scene nav a{padding:8px}#scene svg text{font-size:17px}}
+#scene .screen26{position:relative;margin:15px 0}
+#scene .screen26 svg{margin:0}
+#scene .screen26 canvas{position:absolute;inset:32% auto auto 3.846%;width:92.308%;height:33.08%;background:#06171b;pointer-events:none}
+#scene details.derive26{background:transparent;color:var(--ink);padding:6px 12px;font:15px/1.8 system-ui;overflow-wrap:anywhere}
+#scene .derive26 summary{cursor:pointer;color:var(--accent)}
+#scene .derive26 div{margin-top:12px}
+#scene button:disabled{opacity:.6}
