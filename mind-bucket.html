@@ -1,14 +1,22 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>牛顿的水桶 · 改变物理学的思想实验</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="mind.css"><script defer src="mind.js"></script><script defer src="contents.js"></script></head>
+<title>牛顿的水桶 · 改变物理学的思想实验</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="mind.css?v=35"><script defer src="mind.js?v=35"></script><script defer src="contents.js"></script></head>
 <body data-mind="bucket"><header><a href="book.html">← 全书目录</a><span>思想实验　/　02　牛顿的水桶</span></header><main>
 <small>1687 · 参照系</small><h1>桶壁和水彼此静止，水面一定是平的吗？</h1><p>一桶水静静悬着。让桶突然转起来，水来不及跟上。等上一阵，桶壁带着水一起旋转。从桶上往下看，水又几乎不动了。最初和最后，水相对于桶的转速同样为零。</p>
-<div id="predict"><strong>先凭直觉选一次</strong><div><button>两次水面都平</button><button>最后中央低，边缘高</button></div></div>
+<a class="jump35" href="#compare">第二实验　·　让参照刻度转起来 ↓</a><div id="predict"><strong>先凭直觉选一次</strong><div><button>两次水面都平</button><button>最后中央低，边缘高</button></div></div>
 <section id="model"><div><svg viewBox="0 0 340 210" role="img" aria-label="切换三个时刻，再改变水的转速。比较水相对桶壁的转速与水面高差。"></svg><div id="read" role="status"></div></div>
 <div class="adjust"><small>改变条件　/　教学模型</small><div id="modes"><button>静止</button><button>桶刚启动</button><button>同步旋转</button><button>桶刚刹停</button></div>
 <label>预设转速（转/分）<output></output><input type="range" min="0" max="90" step="5" value="60"></label><p>切换三个时刻，再改变水的转速。比较水相对桶壁的转速与水面高差。</p><button id="reset">恢复初值</button></div></section>
 <article><h2>牛顿为什么盯着水面看？</h2><p>牛顿在《自然哲学的数学原理》中让水桶经历一场奇怪的接力。刚启动时，水和桶的相对运动最明显，水面却近乎平坦。后来相对运动逐渐消失，水却沿着桶壁爬高。这两幕给出一个很不方便的事实，只盯着相邻桶壁，解释不了水面。</p><p>水沿圆周运动，需要向内的加速度。靠外的水压必须更高，才能给内侧的水提供向内的合力。同一深度基准上，外侧上方的水柱更高，正好形成这样的压力差。水面的曲度由水相对局部惯性系的旋转决定。</p>
 <div class="limit"><h3>推理的边界</h3><p>牛顿把这个现象用于论证绝对运动。后来的马赫追问，若宇宙中其余物质也变了，惯性系怎样确定？水桶排除了只看桶壁的解释，单凭它无法决定关于空间的所有哲学问题。图取半径 0.15 米，稳态高差 Δh = ω²R²/(2g)，启动瞬间忽略黏性传递。</p></div>
 <h3>再改一个条件</h3><p>若突然刹住桶壁，水还在转，你会先看到水面变平，还是先看到桶停下？</p>
+<h2>如果连窗外的星空也一起转呢？</h2><p>把实验室的窗户封上，留一只水桶，再带一架装在低摩擦支架上的陀螺。若桶壁和水始终彼此静止，你仍然能拿桶沿的刻线去比陀螺轴的方向。过了一会儿，刻线从轴旁边掠过去了。房间里多了第三个角色，原先说不清的“相对谁转”突然可以读数。</p><p>牛顿在 1687 年用水桶为绝对运动辩护。近两百年后，马赫提出更大胆的质疑。我们只试过转动一只桶，没试过让桶静止、把宇宙其余物质全转起来。凭什么断定那样做毫无作用？这句话的锋芒在于指出，真实的桶和假想中的宇宙从来没有被公平地交换过。</p>
+<section id="compare"><small>第二实验　/　对照观察</small><h3>让参照刻度转起来</h3><p>固定水相对房间的转速，改变房间相对惯性系的转速。先让它们同向，再反向抵消。水面在哪个读数下变平？</p>
+<svg viewBox="0 0 340 192" role="img" aria-label="让参照刻度转起来"></svg>
+<div id="controls35"></div><p id="result35" role="status"></p>
+<div class="actions35"><button id="pin35">保存对照</button><button id="reset35">恢复初值</button></div>
+<div id="saved35" hidden><strong>上次保存</strong><p></p><button id="swap35">交换两组</button> <button id="clear35">清除对照</button></div>
+<details><summary>模型假设与适用范围</summary><p>低速、同轴、稳态，取桶半径 10 cm。带符号的转速相加后换算为角速度，水面高度差为 ω²R²/(2g)。图中纵向放大，忽略启动过程。调节的是房间的机械旋转，未模拟引力拖曳。</p></details></section>
+<h2>一个能在轨道上问的问题</h2><p>广义相对论给出了一个小得多、却有机会实测的版本。旋转的地球会轻微拖曳附近的惯性系。引力探测器 B 用轨道陀螺相对于遥远导星的方向漂移来检验这种效应。它把“周围的物质会不会影响惯性方向”变成了天文学问题。至于让整个宇宙旋转会发生什么，还得先说明采用哪一种宇宙模型。</p><p><a href="https://www.einstein-online.info/en/explandict/frame-dragging/">爱因斯坦在线 · 惯性系拖曳 ↗</a></p>
 <div id="rethink"><strong>回看刚才的判断</strong><p id="prior"></p><button>保留初判</button><button>修正初判</button><p id="feedback" role="status"></p></div>
 <footer><a href="https://plato.stanford.edu/archives/sum2009/entries/spacetime-theories/">斯坦福哲学百科 · 水桶争论 ↗</a><a href="lab-orbit.html">比较轨道中的向心加速度 ↗</a><a href="mind-demon.html">下一篇 · 麦克斯韦妖 →</a></footer></article>
 <h3>七个思想实验</h3><div class="mind-links"><a href="mind-fall.html"><span>01</span>伽利略的落体</a><a href="mind-bucket.html"><span>02</span>牛顿的水桶</a><a href="mind-demon.html"><span>03</span>麦克斯韦妖</a><a href="mind-lift.html"><span>04</span>爱因斯坦的电梯</a><a href="mind-cat.html"><span>05</span>薛定谔的猫</a><a href="mind-friend.html"><span>06</span>维格纳的朋友</a><a href="mind-page.html"><span>07</span>黑洞信息悖论</a></div></main></body></html>

@@ -85,7 +85,7 @@
    read='辐射熵（比特）随辐射量变化。独立热比特模型给出 '+v+'，整体纯态的上界为 '+m+'。'+(v<=10?'此处两线重合。':'剩余系统只有 '+(20-v)+' 个比特。');
   }
   if(k==='bucket'&&v===0)read='预设转速为零，水和桶都静止。把转速调高再比较各阶段。';
-  $('svg').innerHTML=g;$('#read').textContent=read;$('output').textContent=value;
+  $('#model svg').innerHTML=g;$('#read').textContent=read;$('#model output').textContent=value;
   modes.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
  }
  const reasons={
@@ -115,3 +115,145 @@
  window.addEventListener('hashchange',render);
  render();
 })();
+
+// Independent comparison notebook. Each saved run keeps only its two parameter values.
+(()=>{
+ const root=document.querySelector('#compare');
+ if(!root)return;
+ const k=document.body.dataset.mind,$=s=>root.querySelector(s);
+ const groups=[1,2,5,10,20,50,100,200,500,1000];
+ const config={
+  fall:[['第二张面积',5,200,5,200,' cm²'],['空气密度',0,1.2,.1,1.2,' kg/m³']],
+  bucket:[['水相对房间',-60,60,5,40,' 转/分'],['房间相对惯性系',-60,60,5,0,' 转/分']],
+  demon:[['每组格数',0,9,1,0,i=>groups[i]+' 格'],['热浴温度',10,600,10,300,' K']],
+  lift:[['第二只钟高度差',-99,99,1,33,' cm'],['比较时间',1,100,1,1,' 天']],
+  cat:[['环境记录',0,50,1,0,' 份'],['单份重叠度',0,100,1,90,'%']],
+  friend:[['外部副本',0,1,1,1,i=>['没有','留存一份'][i]],['逆转范围',0,2,1,0,i=>['不逆转','仅室内','内外全部'][i]]],
+  page:[['封面',0,1,1,0,i=>['红 · 偶数','蓝 · 奇数'][i]],['已收纸片',1,3,1,2,' 片']]
+ }[k];
+ const key='physics.compare.v1.'+k;
+ const controls=config.map(([name,min,max,step,value])=>{
+  const l=document.createElement('label'),s=document.createElement('input');
+  l.append(name,document.createElement('output'),s);
+  Object.assign(s,{type:'range',min,max,step,defaultValue:value,value});
+  s.setAttribute('aria-label',name);s.oninput=render;
+  $('#controls35').append(l);return s;
+ });
+ const current=()=>controls.map(s=>+s.value);
+ const set=values=>controls.forEach((s,i)=>s.value=values[i]);
+ const fmt=(i,v)=>typeof config[i][5]==='function'?config[i][5](v):v+config[i][5];
+ const valid=a=>Array.isArray(a)&&a.length===2&&a.every((v,i)=>Number.isFinite(v)&&v>=config[i][1]&&v<=config[i][2]&&Math.abs((v-config[i][1])/config[i][3]-Math.round((v-config[i][1])/config[i][3]))<1e-6);
+ let saved=null;
+ try{
+  const data=JSON.parse(localStorage.getItem(key));
+  if(valid(data?.saved))saved=data.saved;
+  if(valid(data?.now))set(data.now);
+ }catch{}
+ const green='#92e5c7',gold='#ffd08b',white='#fff8eb',dim='#517675';
+ function simulate([a,b]){
+  let svg='',msg='';
+  const txt=(x,y,t,c=white)=>svg+='<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'">'+t+'</text>';
+  const line=(x,y,u,v,c=dim,w=1)=>svg+='<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+  const plot=(fn,c)=>{const pts=Array.from({length:201},(_,i)=>fn(i/200).join(',')).join(' ');svg+='<polyline points="'+pts+'" stroke="'+c+'" stroke-width="2.5" fill="none"/>'};
+  const bars=(title,labels,values,max,format)=>{
+   txt(170,26,title);
+   values.forEach((v,i)=>{
+    const y=71+i*66,c=i?green:gold;
+    txt(55,y-13,labels[i],c);txt(256,y-13,format(v),c);
+    line(25,y,315,y,dim,13);line(25,y,25+290*v/max,y,c,13);
+   });
+  };
+  if(k==='fall'){
+   // Invert z=ln(cosh(t sqrt(g d)))/d, d=rho A/(2m).
+   const time=A=>{const d=b*A*.0001/.01;return d?Math.acosh(Math.exp(2*d))/Math.sqrt(9.81*d):Math.sqrt(4/9.81)};
+   const t=time(200),u=time(a);
+   bars('从 2 米高处落地所需时间',['第一张','第二张'],[t,u],1.2,v=>v.toFixed(3)+' 秒');
+   msg='落地时间分别为 '+t.toFixed(3)+' 和 '+u.toFixed(3)+' 秒。'+(t===u?(b?'两张纸的迎风面积相同，用时相同。':'真空中，两张纸都只受重力，形状不影响用时。'):'第二张早到 '+Math.round((t-u)*1000)+' 毫秒。重量相同，差别来自空气阻力。');
+  }
+  if(k==='bucket'){
+   const r=a+b,h=(r*Math.PI/30)**2*.01/19.62*1000;
+   txt(170,24,'水相对惯性系　'+r+' 转/分',green);
+   for(const x of [45,295])line(x,44,x,150,white,3);
+   line(45,150,295,150,white,3);
+   plot(t=>[45+250*t,96+.8*h*(1/3-(2*t-1)**2)],green);
+   txt(170,177,'边缘高出中心 '+h.toFixed(2)+' mm',gold);
+   msg='高度差 '+h.toFixed(2)+' mm。'+(r?'转速相加为 '+r+' 转/分。把两个转速同时反号，高度差保持不变。':'水相对惯性系静止，水面变平。'+(a?'房间仍在旋转。':''));
+  }
+  if(k==='demon'){
+   const n=1000/groups[a],q=1.380649e-23*b*Math.LN2*1e21;
+   bars('平均放热下界 / 10⁻²¹ J',['逐格盲擦','可逆去重后'],[1000*q,n*q],1000*q,v=>v.toFixed(2));
+   msg='复位下界 '+(n*q).toFixed(2)+' × 10⁻²¹ J。独立信息量 '+n+' 比特。去重后的理想下界为逐格复位的 '+(n/10)+'%。两条横线按当前温度下的逐格代价归一。';
+  }
+  if(k==='lift'){
+   const f=9.81*a*.01/299792458**2,d=f*b*86400*1e12;
+   txt(170,24,'第二只钟相对基准钟 / 皮秒');
+   line(46,97,307,97);line(46,44,46,150);
+   const max=Math.max(1,Math.ceil(Math.abs(d)));
+   txt(24,50,max);txt(24,151,-max);txt(48,176,'0 天');txt(292,176,b+' 天');
+   line(46,97,307,97-52*d/max,green,3);
+   txt(246,d>=0?125:76,d.toFixed(3)+' ps',gold);
+   msg='相对频率差 '+(f*1e18).toFixed(2)+' × 10⁻¹⁸。'+(a?'第二只钟累计'+(a>0?'快':'慢')+'了 '+Math.abs(d).toFixed(3)+' 皮秒。':'同一高度没有引力钟差。')+' 纵轴自动缩放。';
+  }
+  if(k==='cat'){
+   const V=(b/100)**a;
+   txt(170,23,'正端口概率　·　相位扫描');
+   [0,.5,1].forEach(p=>{line(59,146-100*p,310,146-100*p);txt(29,151-100*p,p*100+'%')});
+   [0,180,360].forEach(p=>txt(59+p/360*251,174,p+'°'));
+   plot(t=>[59+t*251,96-50*V*Math.cos(2*Math.PI*t)],green);
+   msg='条纹可见度 '+(V*100).toFixed(2)+'%。'+(!a?'没有环境记录，干涉完整。':b===100?'每份记录都相同，无法辨别路径。':b===0?'一份记录已能完全区分路径。':'每多一份独立记录，可见度再乘 '+b/100+'。');
+  }
+  if(k==='friend'){
+   const marks=[1,+(b===0),+(a===1&&b<2)],visible=marks[1]+marks[2]===0;
+   ['粒子','室内记忆','门外副本'].forEach((t,j)=>{
+    const x=90+j*95;txt(x,32,t);
+    for(let i=0;i<2;i++)txt(x,78+39*i,j===2&&!a?'—':i*marks[j],marks[j]?gold:green);
+   });
+   txt(25,78,'甲');txt(25,117,'乙');line(18,48,322,48);
+   txt(170,163,'粒子正端口　'+(visible?'100%':'50%'),green);
+   msg='正端口概率 '+(visible?'100%':'50%')+'。'+(visible?'两条分支的记录完全相同，粒子恢复全部干涉。':marks[1]?'朋友的记录仍能区分分支，单测粒子看不见干涉。':'室内记忆已复原，门外仍留有答案。');
+  }
+  if(k==='page'){
+   txt(170,23,'抛掷结果　　　　收到的纸片');
+   for(let i=0;i<4;i++){
+    const x=i>>1,y=i%2,Y=54+i*30;
+    txt(88,Y,'第 '+(i+1)+' 种',white);
+    [x,y,a^x^y].forEach((v,j)=>txt(192+j*39,Y,j<b?v:'?',j<b?green:gold));
+   }
+   txt(170,179,'最佳猜中率　'+(b===3?'100%':'50%'),gold);
+   msg=b===3?'猜中率 100%。每行中 1 的数量都是'+(a?'奇数，对应蓝书。':'偶数，对应红书。'):'两种封面给出的可见纸条分布完全相同，猜中率只有一半。';
+  }
+  return {svg,msg};
+ }
+ function render(){
+  const now=current(),r=simulate(now);
+  controls.forEach((s,i)=>{const value=fmt(i,now[i]);s.previousElementSibling.textContent=value;s.setAttribute('aria-valuetext',value)});
+  $('svg').innerHTML=r.svg;
+  $('#result35').textContent=r.msg;
+  $('#saved35').hidden=!saved;
+  if(saved)$('#saved35 p').textContent=saved.map((v,i)=>config[i][0]+' '+fmt(i,v)).join(' · ')+'。'+simulate(saved).msg;
+  try{localStorage.setItem(key,JSON.stringify({now,saved}))}catch{}
+ }
+ $('#pin35').onclick=()=>{saved=current();render()};
+ $('#reset35').onclick=()=>{set(config.map(c=>c[4]));render()};
+ $('#clear35').onclick=()=>{saved=null;render();$('#pin35').focus()};
+ $('#swap35').onclick=()=>{const now=current();set(saved);saved=now;render()};
+ render();
+})();
+
+document.addEventListener('DOMContentLoaded',()=>{
+ const tab=document.getElementById('reader-open');
+ if(!tab||!window.IntersectionObserver)return;
+ const visible=new Set();
+ const observer=new IntersectionObserver(entries=>{
+  for(const e of entries)e.isIntersecting?visible.add(e.target):visible.delete(e.target);
+  document.body.classList.toggle('in-mind-lab',visible.size>0);
+ });
+ for(const panel of document.querySelectorAll('#model,#compare')){
+  const menu=document.createElement('button');
+  menu.textContent='☰ 目录';menu.className='mind-menu';
+  menu.setAttribute('aria-controls','reader-index');
+  menu.onclick=()=>tab.click();
+  panel.querySelector('#reset,.actions35 button:last-child').after(menu);
+  observer.observe(panel);
+ }
+});

@@ -1,14 +1,22 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>伽利略的落体 · 改变物理学的思想实验</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="mind.css"><script defer src="mind.js"></script><script defer src="contents.js"></script></head>
+<title>伽利略的落体 · 改变物理学的思想实验</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="mind.css?v=35"><script defer src="mind.js?v=35"></script><script defer src="contents.js"></script></head>
 <body data-mind="fall"><header><a href="book.html">← 全书目录</a><span>思想实验　/　01　伽利略的落体</span></header><main>
 <small>1638 · 反证法</small><h1>把两块石头绑在一起，会落得更快吗？</h1><p>一块重石，一块轻石。假定重石单独落下时速度为 8，轻石只有 4。现在用一根质量可以忽略的绳子把它们连起来。先别调用课本里的自由落体公式，顺着“重的落得快”想下去。</p>
-<div id="predict"><strong>先凭直觉选一次</strong><div><button>轻石会拖慢重石</button><button>合起来更重，应该更快</button></div></div>
+<a class="jump35" href="#compare">第二实验　·　让两张同重的纸比赛 ↓</a><div id="predict"><strong>先凭直觉选一次</strong><div><button>轻石会拖慢重石</button><button>合起来更重，应该更快</button></div></div>
 <section id="model"><div><svg viewBox="0 0 340 210" role="img" aria-label="重石固定为 8 份。改变轻石重量，观察两种推理给出的速度范围能否相交。"></svg><div id="read" role="status"></div></div>
 <div class="adjust"><small>改变条件　/　教学模型</small><div id="modes"></div>
 <label>轻石的重量（份）<output></output><input type="range" min="1" max="7" step="1" value="4"></label><p>重石固定为 8 份。改变轻石重量，观察两种推理给出的速度范围能否相交。</p><button id="reset">恢复初值</button></div></section>
 <article><h2>同一根绳子，两份相反的预言</h2><p>伽利略在《关于两门新科学的对话》中让读者暂时接受对手的前提。若两个本来快慢不同的物体连在一起，慢的应该拖住快的，组合的速度就得落在两者之间。可把这对石头当成一个整体，又比重石本身还重。照原来的规则，它得比重石更快。</p><p>最有意思的地方是，你刚才无论点了哪一项，都能说出理由。换一根极短的绳子，或者把两块石头黏在一起，什么时候才算从两件物体变成一件？如果定律要靠我们怎样给石头起名字才知道该算哪个速度，它就缺少一个关键条件。</p>
 <div class="limit"><h3>推理的边界</h3><p>图中把旧假说简化成速度与重量成正比，用任意单位标度。拖慢一说只给出区间，不假定具体平均值。这组前提不能同时成立。仅靠这个矛盾，还推不出落体距离与时间的平方关系。</p></div>
 <h3>再改一个条件</h3><p>把一张纸揉成团，重量没变，落下的快慢却变了。要单独检验质量的作用，你会怎样控制空气的影响？</p>
+<h2>把纸揉起来，究竟改了什么？</h2><p>把一张纸平放在书上，连书一起松手，纸常能安安稳稳地跟着书落下来。换成左手拿纸、右手拿书，分开释放，纸却慢得多。纸的重量一分没变。书在它下方挡住了迎面而来的气流，这一小片受保护的空间，已经足够改变结局。</p><p>伽利略的绳子揭开了旧规则里的矛盾。要把“所有物体在真空里怎样下落”变成可检验的问题，还得设法把空气从故事里拿走。1971 年，阿波罗 15 号宇航员戴维·斯科特在月面松开地质锤和一根猎鹰羽毛。两者几乎同时触地。月球的引力比地球弱，关键是那里几乎没有大气。</p>
+<section id="compare"><small>第二实验　/　对照观察</small><h3>让两张同重的纸比赛</h3><p>先保存迎风面积相同的一次，再缩小第二张纸的面积。最后把空气密度调到零。哪一次能让两张形状不同的纸同时到达？</p>
+<svg viewBox="0 0 340 192" role="img" aria-label="让两张同重的纸比赛"></svg>
+<div id="controls35"></div><p id="result35" role="status"></p>
+<div class="actions35"><button id="pin35">保存对照</button><button id="reset35">恢复初值</button></div>
+<div id="saved35" hidden><strong>上次保存</strong><p></p><button id="swap35">交换两组</button> <button id="clear35">清除对照</button></div>
+<details><summary>模型假设与适用范围</summary><p>两张纸各 5 克，从地面上方 2 米落下。第一张迎风面积固定为 200 cm²。取 g = 9.81 m/s²、阻力系数为 1，阻力为 ρAv²/2。假定姿态固定，不模拟翻滚和两张纸互相挡风。</p></details></section>
+<h2>为什么刚松手时看不出差别？</h2><p>两张纸从静止开始，起初都没有迎面气流。速度增加后，阻力才逐渐显出差别。若一直往下落，阻力可能大到与重量相等，纸就以近乎固定的速度下降。若只盯着这段匀速运动，很容易把空气参与决定的速度，当成物体生来就有的属性。</p><p><a href="https://science.nasa.gov/resource/the-apollo-15-hammer-feather-drop/">NASA · 月面落体影像 ↗</a></p>
 <div id="rethink"><strong>回看刚才的判断</strong><p id="prior"></p><button>保留初判</button><button>修正初判</button><p id="feedback" role="status"></p></div>
 <footer><a href="https://plato.stanford.edu/entries/galileo/">斯坦福哲学百科 · 伽利略 ↗</a><a href="try-galileo.html">用斜面测出平方律 ↗</a><a href="mind-bucket.html">下一篇 · 牛顿的水桶 →</a></footer></article>
 <h3>七个思想实验</h3><div class="mind-links"><a href="mind-fall.html"><span>01</span>伽利略的落体</a><a href="mind-bucket.html"><span>02</span>牛顿的水桶</a><a href="mind-demon.html"><span>03</span>麦克斯韦妖</a><a href="mind-lift.html"><span>04</span>爱因斯坦的电梯</a><a href="mind-cat.html"><span>05</span>薛定谔的猫</a><a href="mind-friend.html"><span>06</span>维格纳的朋友</a><a href="mind-page.html"><span>07</span>黑洞信息悖论</a></div></main></body></html>

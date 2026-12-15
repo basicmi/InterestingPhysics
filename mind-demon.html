@@ -1,14 +1,22 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>麦克斯韦妖 · 改变物理学的思想实验</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="mind.css"><script defer src="mind.js"></script><script defer src="contents.js"></script></head>
+<title>麦克斯韦妖 · 改变物理学的思想实验</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="mind.css?v=35"><script defer src="mind.js?v=35"></script><script defer src="contents.js"></script></head>
 <body data-mind="demon"><header><a href="book.html">← 全书目录</a><span>思想实验　/　03　麦克斯韦妖</span></header><main>
 <small>1867 起 · 系统边界</small><h1>只靠开关小门，能让冷热自己分开吗？</h1><p>两间小室原本同温。守门的小妖只让快分子向右、慢分子向左。门轻得几乎不需要做功。右室渐热，左室渐冷。小妖得意地摊开一本只写着 0 和 1 的记录簿。现在把门和小妖都留在屋里，问问它下一天怎么开工。</p>
-<div id="predict"><strong>先凭直觉选一次</strong><div><button>门不费力就能一直工作</button><button>还得处理用过的记录</button></div></div>
+<a class="jump35" href="#compare">第二实验　·　一千个格子里有多少新消息？ ↓</a><div id="predict"><strong>先凭直觉选一次</strong><div><button>门不费力就能一直工作</button><button>还得处理用过的记录</button></div></div>
 <section id="model"><div><svg viewBox="0 0 340 210" role="img" aria-label="想象连续记录 1000 个独立的二元结果。观察记录从全相同变到最难猜时，理想复位成本怎样变化。"></svg><div id="read" role="status"></div></div>
 <div class="adjust"><small>改变条件　/　教学模型</small><div id="modes"></div>
 <label>记录中 1 的概率（%）<output></output><input type="range" min="0" max="100" step="5" value="50"></label><p>想象连续记录 1000 个独立的二元结果。观察记录从全相同变到最难猜时，理想复位成本怎样变化。</p><button id="reset">恢复初值</button></div></section>
 <article><h2>小妖的夜班是清空记忆</h2><p>麦克斯韦让一个能辨认分子速度的小生灵挑战热力学第二定律。后来西拉德把问题缩到一盒单分子气体。插入隔板后，若知道分子在哪边，就能有针对性地安排膨胀，从热浴中取热做功。知道一件事，似乎有了可以兑换成功的价值。</p><p>让机器循环运行，得把控制器也还原。兰道尔追问，把原先可能是 0 也可能是 1 的存储单元都送回 0，丢失的区别去了哪里？在标准模型中，环境要接收相应的熵。只算小门和气体，漏掉了记忆与热浴之间的交换。</p>
 <div class="limit"><h3>推理的边界</h3><p>图取 300 K，等能存储、已知概率、无可用旁信息。独立记录的平均理想放热下界为 1000 kT ln 2 × H₂(p)，H₂ 为二元信息熵。它没有把读写、压缩、开门都算成固定的擦除费用。真实设备通常耗散更多。</p></div>
 <h3>再改一个条件</h3><p>如果每个比特都和前一个完全相同，即便单独看每位都是五五开，整本记录还有 1000 比特的不确定性吗？</p>
+<h2>一个开关，为什么值得用显微镜看？</h2><p>把一颗微小的珠子放在水里，它会被周围的分子撞得四处乱跑。用光在左右两处造出能困住它的势阱，珠子在左边就记 0，在右边就记 1。现在请你把珠子送回左边。最省力的办法，似乎是先看它在哪儿，只在它位于右边时才动手。</p><p>可是你刚刚又造出了一条记录。2012 年，贝吕等人用受控的双势阱做了另一种尝试。他们按预先安排的步骤降低势垒、偏置两边，再把势垒升回去。无论珠子从哪里出发，最后都偏向指定的一边。操作越慢，测得的平均耗散越接近兰道尔给出的界限。</p>
+<section id="compare"><small>第二实验　/　对照观察</small><h3>一千个格子里有多少新消息？</h3><p>先存下 1000 次独立抛硬币的结果，再让同一个结果连续抄写 1000 遍。两种记录的格子一样多，理想复位代价也一样吗？</p>
+<svg viewBox="0 0 340 192" role="img" aria-label="一千个格子里有多少新消息？"></svg>
+<div id="controls35"></div><p id="result35" role="status"></p>
+<div class="actions35"><button id="pin35">保存对照</button><button id="reset35">恢复初值</button></div>
+<div id="saved35" hidden><strong>上次保存</strong><p></p><button id="swap35">交换两组</button> <button id="clear35">清除对照</button></div>
+<details><summary>模型假设与适用范围</summary><p>每组的首位独立且等概率，组内为完全相同的副本。两态等能，无额外旁信息，允许理想可逆去重。平均放热下界为独立组数乘以 kT ln 2。若硬件逐格盲擦，实际耗散可能远高于下界。</p></details></section>
+<h2>一排相同的格子怎样复位</h2><p>假如前两个格子只能是 00 或 11，让第二格与第一格做异或，把结果写回第二格。00 变成 00，11 变成 10。再做一次就能原样恢复。这样逐个处理副本，最后只剩第一格未知，才需要把两个可能的输入压到同一个输出。知道格子之间的关系，让我们有机会少丢掉信息。</p><p><a href="https://www.nature.com/articles/nature10872">微珠复位实验 · Nature ↗</a></p>
 <div id="rethink"><strong>回看刚才的判断</strong><p id="prior"></p><button>保留初判</button><button>修正初判</button><p id="feedback" role="status"></p></div>
 <footer><a href="https://research.ibm.com/publications/notes-on-landauers-principle-reversible-computation-and-maxwells-demon">IBM · 信息擦除与小妖 ↗</a><a href="open-time.html">追问时间之箭 ↗</a><a href="mind-lift.html">下一篇 · 爱因斯坦的电梯 →</a></footer></article>
 <h3>七个思想实验</h3><div class="mind-links"><a href="mind-fall.html"><span>01</span>伽利略的落体</a><a href="mind-bucket.html"><span>02</span>牛顿的水桶</a><a href="mind-demon.html"><span>03</span>麦克斯韦妖</a><a href="mind-lift.html"><span>04</span>爱因斯坦的电梯</a><a href="mind-cat.html"><span>05</span>薛定谔的猫</a><a href="mind-friend.html"><span>06</span>维格纳的朋友</a><a href="mind-page.html"><span>07</span>黑洞信息悖论</a></div></main></body></html>

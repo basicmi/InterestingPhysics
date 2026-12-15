@@ -1,14 +1,22 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>维格纳的朋友 · 改变物理学的思想实验</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="mind.css"><script defer src="mind.js"></script><script defer src="contents.js"></script></head>
+<title>维格纳的朋友 · 改变物理学的思想实验</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="mind.css?v=35"><script defer src="mind.js?v=35"></script><script defer src="contents.js"></script></head>
 <body data-mind="friend"><header><a href="book.html">← 全书目录</a><span>思想实验　/　06　维格纳的朋友</span></header><main>
 <small>1961 · 观察者</small><h1>朋友说“我看到了”，门外的人还能测干涉吗？</h1><p>朋友在封闭实验室测量一个量子比特，把答案写入存储器。门外的维格纳准备检验整个实验室的相干性。再添一根通往门外的电缆。如果电缆只传“完成了”，与把具体答案也传出去，差别在哪里？</p>
-<div id="predict"><strong>先凭直觉选一次</strong><div><button>发出消息总会消除干涉</button><button>要看消息能否区分结果</button></div></div>
+<a class="jump35" href="#compare">第二实验　·　逆转实验室里的记录 ↓</a><div id="predict"><strong>先凭直觉选一次</strong><div><button>发出消息总会消除干涉</button><button>要看消息能否区分结果</button></div></div>
 <section id="model"><div><svg viewBox="0 0 340 210" role="img" aria-label="把同一条报平安的消息，逐渐变成两条能完全分辨结果的消息。观察门外只控制实验室时能测到的干涉。"></svg><div id="read" role="status"></div></div>
 <div class="adjust"><small>改变条件　/　教学模型</small><div id="modes"></div>
 <label>外部记录的重叠度（%）<output></output><input type="range" min="0" max="100" step="5" value="100"></label><p>把同一条报平安的消息，逐渐变成两条能完全分辨结果的消息。观察门外只控制实验室时能测到的干涉。</p><button id="reset">恢复初值</button></div></section>
 <article><h2>一个完成信号与一份答案</h2><p>维格纳把观察者也放进量子描述里。朋友在实验室内已经得到一条记录，门外的人却可能仍用两个分支的叠加描述整个实验室。争论的关键是，我们有没有把朋友的记录、外部的消息和最后要做的测量都算进去。</p><p>设想两种结果都会让门口亮起同一盏绿灯。灯只告诉你测量结束。若改成红灯代表 0、绿灯代表 1，门外就多了一份答案的副本。即使维格纳能把实验室内的测量完全逆转，外部副本依然能让两个分支彼此区分。</p>
 <div class="limit"><h3>推理的边界</h3><p>用理想量子存储器代表朋友。两分支等权、相位对齐，外界两种纯记录态的内积取实数 γ。忽略外界后，整体正端口概率为 (1+γ)/2。检验相干性可能改写朋友的原始记录，不能假设两份互不相容的读数可以同时保留。这个模型不裁决意识是否特殊。</p></div>
 <h3>再改一个条件</h3><p>若维格纳连电缆和灯也能控制，你会把“实验室”的边界画在哪里？</p>
+<h2>让朋友把笔记倒着写一遍</h2><p>维格纳在 1961 年把问题从盒子里搬到实验室门口。朋友能清楚地报告看见了什么；门外的人若坚持把实验室也当作一个量子系统，就要问，能不能找到一种操作，显出朋友和粒子之间仍然相干？用人的记忆做这样的实验遥不可及。换成一个量子比特，我们至少能逐步列出需要控制的东西。</p><p>让粒子从 0 和 1 的等权同相叠加出发。朋友的空白存储器初始为 0。约定粒子为 1 时翻转存储器，为 0 时保持原样。两条分支于是分别写成 00 和 11。再执行一次相同的受控翻转，11 回到 10，00 仍是 00。朋友忘掉了答案，粒子有没有恢复？</p>
+<section id="compare"><small>第二实验　/　对照观察</small><h3>逆转实验室里的记录</h3><p>让门外先留一份答案，再只逆转朋友的存储器。随后连门外的副本也一起逆转。比较两次操作后，只测粒子的正端口概率。</p>
+<svg viewBox="0 0 340 192" role="img" aria-label="逆转实验室里的记录"></svg>
+<div id="controls35"></div><p id="result35" role="status"></p>
+<div class="actions35"><button id="pin35">保存对照</button><button id="reset35">恢复初值</button></div>
+<div id="saved35" hidden><strong>上次保存</strong><p></p><button id="swap35">交换两组</button> <button id="clear35">清除对照</button></div>
+<details><summary>模型假设与适用范围</summary><p>模型始终采用幺正演化，记录为正交量子态，逆转须相干地撤销复制操作。正端口测量只针对粒子，区别于上面的全实验室测量。若另加真实坍缩假设，逆转未必恢复干涉。</p></details></section>
+<h2>朋友还能为干涉作证吗？</h2><p>想同时拿到两件证据很诱人。朋友签字确认这一次记录了 1，维格纳又证明这一轮两个分支完美相干。可签字本身就多出一个标记。要把粒子单独恢复到出发时的纯态，连签字也得撤销。若实验只用光子或存储器扮演朋友，测到的关联能检验具体假设，却不能据此宣称人的意识创造了现实。</p><p><a href="https://arxiv.org/abs/2008.05100">维格纳朋友实验的理论分析 ↗</a></p>
 <div id="rethink"><strong>回看刚才的判断</strong><p id="prior"></p><button>保留初判</button><button>修正初判</button><p id="feedback" role="status"></p></div>
 <footer><a href="https://plato.stanford.edu/entries/qt-issues/">斯坦福哲学百科 · 量子理论中的哲学问题 ↗</a><a href="forum.html#epr">重访量子理论的完备性 ↗</a><a href="mind-page.html">下一篇 · 黑洞信息悖论 →</a></footer></article>
 <h3>七个思想实验</h3><div class="mind-links"><a href="mind-fall.html"><span>01</span>伽利略的落体</a><a href="mind-bucket.html"><span>02</span>牛顿的水桶</a><a href="mind-demon.html"><span>03</span>麦克斯韦妖</a><a href="mind-lift.html"><span>04</span>爱因斯坦的电梯</a><a href="mind-cat.html"><span>05</span>薛定谔的猫</a><a href="mind-friend.html"><span>06</span>维格纳的朋友</a><a href="mind-page.html"><span>07</span>黑洞信息悖论</a></div></main></body></html>
