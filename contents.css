@@ -214,12 +214,12 @@ body .paths.archive-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 #equations{scroll-margin:20px;margin:32px 0}
 #equations .eq-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:490px){#equations .eq-list{grid-template-columns:1fr}}
-:is(#life,#trace,section#rethink){scroll-margin:22px;margin:20px 0 32px}
-:is(#life,#trace,section#rethink) .life-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
-:is(#life,#trace,section#rethink) .life-list a{background:#e3ede7;color:#1d5048}
-:is(#life,#trace,section#rethink) .life-list a:hover{background:#f0e7d6}
-@media(max-width:680px){:is(#life,#trace,section#rethink) .life-list{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#life,#trace,section#rethink) .life-list a{padding:12px 6px;gap:5px}}
-@media(max-width:420px){:is(#life,#trace,section#rethink) .life-list b{display:none}}
+:is(#life,#trace,section#rethink,#observe){scroll-margin:22px;margin:20px 0 32px}
+:is(#life,#trace,section#rethink,#observe) .life-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+:is(#life,#trace,section#rethink,#observe) .life-list a{background:#e3ede7;color:#1d5048}
+:is(#life,#trace,section#rethink,#observe) .life-list a:hover{background:#f0e7d6}
+@media(max-width:680px){:is(#life,#trace,section#rethink,#observe) .life-list{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#life,#trace,section#rethink,#observe) .life-list a{padding:12px 6px;gap:5px}}
+@media(max-width:420px){:is(#life,#trace,section#rethink,#observe) .life-list b{display:none}}
 .equations .note33{margin-top:16px;padding:10px;background:#faf8ee}
 .equations .vote36,.equations .review36{margin:22px 0;padding:16px;border-left:3px solid #b87a3e;background:#f4eddf}
 .vote36 h3{margin:6px 0 12px}
@@ -231,3 +231,15 @@ body .paths.archive-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 .evidence36[open] summary{background:transparent}
 .equations .again36{margin-top:16px}
 @media(max-width:520px){.vote36 button{width:100%;margin-right:0}}
+
+[data-obs] .lab31 h3{margin-top:5px;font-size:21px}
+.tools37{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.tools37 button,.equations .tools37 .reset32{margin:0;min-height:44px;font-size:15px;padding:7px 12px}
+#show37{background:#1b5448;color:white}
+.check37{background:#fffaf0;padding:14px;border-left:3px solid #ab6b37;margin-top:14px;white-space:pre-line}
+[data-obs] table{width:100%;font:15px/1.6 system-ui;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right}
+[data-obs] th,[data-obs] td{padding:5px 3px;border-bottom:1px solid #c5d1c5}
+[data-obs] th:first-child{text-align:left}
+[data-obs] tr:last-child{color:#90431b}
+[data-obs] .plot31 svg{max-height:340px}
+@media(max-width:480px){[data-obs] table{font-size:14px}.tools37 button{padding:6px 9px}}

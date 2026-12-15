@@ -352,7 +352,8 @@
   ["改变世界的十个方程", [["01", "eq-force.html", "牛顿第二定律 · 松开手，车为什么还在走？"], ["02", "eq-gravity.html", "万有引力定律 · 为什么月亮一直在掉，却没掉下来？"], ["03", "eq-heat.html", "傅里叶热方程 · 热斑为什么先丢掉细节？"], ["04", "eq-maxwell.html", "麦克斯韦方程组 · 电容器的两块板之间，电流去了哪里？"], ["05", "eq-entropy.html", "玻尔兹曼熵公式 · 一枚硬币和一杯牛奶，怎样共用一行数学？"], ["06", "eq-energy.html", "质能关系 · 给一只盒子充电，秤会变重吗？"], ["07", "eq-gravity-field.html", "爱因斯坦场方程 · 一颗遥远的星，为什么会被看见两次？"], ["08", "eq-schrodinger.html", "薛定谔方程 · 同一种材料，磨小后为什么会换颜色？"], ["09", "eq-dirac.html", "狄拉克方程 · 为什么给电子写方程，会多出一个世界？"], ["10", "eq-standard.html", "标准模型拉格朗日量 · 找到希格斯粒子，为什么还得再找它一次？"]]],
   ["藏在身边的现代物理", [["01", "life-gps.html", "手机导航 · 手机定位，为什么要用到相对论？"], ["02", "life-magnet.html", "两块磁铁 · 还隔着一段空气，手怎么就感到了推力？"], ["03", "life-window.html", "玻璃与金属 · 为什么白天能看穿窗户，晚上却看见自己？"], ["04", "life-chip.html", "芯片里的绝缘层 · 晶体管越小，关掉的电为什么还会漏？"], ["05", "life-sun.html", "太阳的寿命 · 太阳一直在发光，怎么还没有烧完？"], ["06", "life-wall.html", "手掌与墙 · 原子里面那么空，为什么手穿不过墙？"]]],
   ["改变世界的意外发现", [["01", "trace-xray.html", "X 射线 · 一张影子，能告诉你里面藏了什么吗？"], ["02", "trace-uranium.html", "放射性 · 抽屉里的底片，究竟排除了什么？"], ["03", "trace-dipole.html", "宇宙微波背景 · 天空几乎一样亮，怎么量出我们正在飞？"], ["04", "trace-mercury.html", "超导 · 仪表指着零，电阻就真的消失了吗？"], ["05", "trace-pulse.html", "脉冲星 · 同一声宇宙节拍，为什么迟到了三次？"], ["06", "trace-hall.html", "量子霍尔效应 · 一块有杂质的硅，怎么成了电阻的尺子？"]]],
-  ["物理学家的错误与失败", [["01", "rethink-shadow.html", "牛顿与光 · 隔着墙听得见琴声，为什么看不见琴？"], ["02", "rethink-water.html", "流动的以太 · 一条算得很准的公式，能证明以太存在吗？"], ["03", "rethink-pairs.html", "爱因斯坦与概率 · 一副预先配好的手套，能解释量子关联吗？"], ["04", "rethink-lambda.html", "宇宙常数 · 把宇宙调到静止，它能一直静止吗？"], ["05", "rethink-pauli.html", "泡利与中微子 · 看不见的粒子，怎样留下两次闪光？"], ["06", "rethink-hawking.html", "霍金的赌约 · 一本棒球百科全书，能偿还黑洞里的信息吗？"]]]
+  ["物理学家的错误与失败", [["01", "rethink-shadow.html", "牛顿与光 · 隔着墙听得见琴声，为什么看不见琴？"], ["02", "rethink-water.html", "流动的以太 · 一条算得很准的公式，能证明以太存在吗？"], ["03", "rethink-pairs.html", "爱因斯坦与概率 · 一副预先配好的手套，能解释量子关联吗？"], ["04", "rethink-lambda.html", "宇宙常数 · 把宇宙调到静止，它能一直静止吗？"], ["05", "rethink-pauli.html", "泡利与中微子 · 看不见的粒子，怎样留下两次闪光？"], ["06", "rethink-hawking.html", "霍金的赌约 · 一本棒球百科全书，能偿还黑洞里的信息吗？"]]],
+  ["看不见的世界是怎样被发现的", [["01", "observe-grain.html", "原子 · 一滴水里，藏着多高的一座山？"], ["02", "observe-beam.html", "电子 · 玻璃管里的一点绿光，怎么拆开了原子？"], ["03", "observe-foil.html", "原子核 · 一粒反弹是意外，一排数字呢？"], ["04", "observe-sirius.html", "隐形伴星 · 天狼星的脚步为什么时快时慢？"], ["05", "observe-s2.html", "黑洞 · 一颗星拐了个弯，银河系中心藏得住什么？"], ["06", "observe-halo.html", "暗物质 · 星系的边缘为什么没有慢下来？"]]]
 ];
   const url = new URL('.', document.currentScript.src);
   const onBook = location.pathname.endsWith('/book.html');
@@ -1069,6 +1070,11 @@
   if(toolbar&&rethinkRoutes[page]){
     const [dest,title]=rethinkRoutes[page];
     toolbar.after(node('div','history-back',`<a href="${url}${dest}">物理学家的错误与失败 · ${title} →</a>`));
+  }
+  const observeRoutes={"stories/brown.html": ["observe-grain.html", "原子"], "stories/matter-wave.html": ["observe-beam.html", "电子"], "stories/foil.html": ["observe-foil.html", "原子核"], "stories/white-dwarf.html": ["observe-sirius.html", "隐形伴星"], "stories/binary-clock.html": ["observe-s2.html", "黑洞"], "stories/rotations.html": ["observe-halo.html", "暗物质"]};
+  if(toolbar&&observeRoutes[page]){
+    const [dest,title]=observeRoutes[page];
+    toolbar.after(node('div','history-back',`<a href="${url}${dest}">观测手记 · ${title} →</a>`));
   }
   layout();
 })();
