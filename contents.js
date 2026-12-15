@@ -486,6 +486,7 @@
     "https://commons.wikimedia.org/wiki/File:1919_eclipse_positive.jpg"
   ]
 };
+  Object.assign(archive,{"stories/ether.html": ["media/archive/Michelson_morley_experiment_1887.webp", "1887 · 迈克耳孙与莫雷的干涉仪", "找出互相垂直的两条光路。旋转整台仪器，原来顺着假想以太风的光路就会转到侧面。", "凯斯西储大学 · 网页版已缩放转码", "美国公有领域", "https://commons.wikimedia.org/wiki/File:Michelson_morley_experiment_1887.jpg"], "stories/afterglow.html": ["media/archive/Holmdel_Horn_Antenna.webp", "2012 年摄 · 霍姆德尔喇叭天线", "开口接收天空信号，另一端连接接收机。要认出宇宙余辉，还得扣掉天线自身和大气的贡献。", "Erik Dunham · 网页版已缩放转码", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Holmdel_Horn_Antenna.jpg"], "stories/chirp.html": ["media/archive/LIGO_Hanford_aerial_05.webp", "2008 · 汉福德引力波观测站", "从建筑群向外追踪两条垂直的长臂。干涉仪比较两条光路的相对长度变化。", "LIGO Laboratory · 网页版已缩放转码", "美国公有领域", "https://commons.wikimedia.org/wiki/File:LIGO_Hanford_aerial_05.jpg"], "math-dirac.html": ["media/archive/PositronDiscovery.webp", "1932 · 正电子的云室径迹", "水平暗带是铅板。比较粒子穿过它前后的弯曲程度，再判断哪一侧是出射方向。", "Carl D. Anderson · 网页版已缩放转码", "美国公有领域", "https://commons.wikimedia.org/wiki/File:PositronDiscovery.jpg"], "math-noether.html": ["media/archive/Noether.webp", "埃米·诺特", "她从引力理论里的守恒问题出发，找到了连续对称性和守恒律之间的联系。", "摄影者不详 · 美国数学协会档案 · 网页版已缩放转码", "公有领域", "https://commons.wikimedia.org/wiki/File:Noether.jpg"], "stories/unification.html": ["media/archive/Apjlab0ec7f3_EHT-image-of-M87-black-hole.webp", "2019 年公布 · M87 星系中心的黑洞", "上图整合观测，下排比较不同日期的重建。亮环来自黑洞周围的辐射，不能把它读成视界本身在发光。", "事件视界望远镜合作组 · 网页版已缩放转码", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Apjlab0ec7f3_EHT-image-of-M87-black-hole.jpg"]});
   const glossary=[["椭圆", "Ellipse", "到两个焦点的距离之和固定的平面曲线。行星轨道近似椭圆，太阳在其中一个焦点。"], ["轨道", "Orbit", "天体相对选定参考系运动时画出的路径。"], ["木卫一", "Io", "木星的四颗伽利略卫星中最靠近木星的一颗。进出木星阴影的时刻可用于研究光的传播。"], ["卫星", "Satellite", "绕行星等天体运行的天然或人造物体。"], ["光速", "Speed of light", "真空中的光速 c 固定为每秒 299,792,458 米。介质中的光传播速度可以不同。"], ["扭秤", "Torsion balance", "把微弱的力矩转成悬丝的扭转角，借此测量很小的力。"], ["密度", "Density", "单位体积内的质量。若讨论粒子数密度，则数的是单位体积内的粒子数。"], ["近日点", "Perihelion", "天体绕太阳运行时，轨道上离太阳最近的点。"], ["进动", "Precession", "轨道或转轴的方向随时间逐渐转动的现象。"], ["压强", "Pressure", "单位面积上垂直于表面的力。帕斯卡等于牛顿每平方米。"], ["大气压", "Atmospheric pressure", "空气施加在物体表面上的压强，随海拔与天气变化。"], ["真空", "Vacuum", "物质极稀少的空间。实验中的真空仍可能残留少量气体。"], ["体积", "Volume", "物体或气体所占的三维空间大小。"], ["热机", "Heat engine", "在循环中吸收热量并把其中一部分转化成机械功的装置。"], ["热源", "Heat reservoir", "可向系统供热或从中吸热的环境。理想热库在交换热量时温度不变。"], ["机械功", "Mechanical work", "力沿位移传递的能量。恒力沿运动方向做的功等于力乘位移。"], ["温升", "Temperature rise", "物体温度的增加量。相同能量输入下，热容量大的物体温升更小。"], ["熵", "Entropy", "描述宏观状态的物理量。等概率时，玻尔兹曼熵随可实现该状态的微观状态数的对数增加。"], ["布朗运动", "Brownian motion", "悬浮微粒受到周围分子不均匀碰撞而出现的无规则运动。"], ["扩散", "Diffusion", "微观随机运动导致物质分布逐渐展宽的过程。"], ["棱镜", "Prism", "具有不平行折射面的透明光学元件，可使不同波长的光偏向不同方向。"], ["折射", "Refraction", "波在介质交界处因传播速度不同而改变方向的现象，垂直入射时方向可以不变。"], ["干涉", "Interference", "波或概率幅相加产生增强与减弱的现象，取决于相对相位。"], ["相位", "Phase", "标记周期性变化进行到哪一步的量。一整轮对应 360°。"], ["电流", "Electric current", "电荷通过某个截面的速率，单位是安培。"], ["磁场", "Magnetic field", "描述磁相互作用的场。它可以改变运动电荷的方向，也可以对磁矩施加力矩。"], ["电磁波", "Electromagnetic wave", "变化的电场与磁场共同传播形成的波。可见光和无线电波都是例子。"], ["驻波", "Standing wave", "空间中振幅分布固定的波动图样，常由两列反向传播的波叠加形成。"], ["以太", "Luminiferous ether", "历史上为解释光的传播而假设的介质。现代电磁理论无需这种介质。"], ["黑体", "Blackbody", "能吸收全部入射辐射的理想物体。热平衡时它发出的辐射谱只由温度决定。"], ["光子", "Photon", "电磁场的能量量子，单个光子的能量等于普朗克常量乘频率。"], ["频率", "Frequency", "每秒发生的周期数，单位是赫兹。"], ["衍射", "Diffraction", "波通过孔隙或遇到障碍后扩展、叠加产生的空间图样。"], ["波长", "Wavelength", "波在空间中完成一次周期变化所对应的距离。"], ["散射", "Scattering", "入射粒子或波与物质相互作用后改变传播方向或能量的过程。"], ["原子核", "Atomic nucleus", "原子中心的致密部分，带正电，集中了原子绝大部分质量。"], ["夸克", "Quark", "组成质子、中子等强子的基本粒子。日常条件下无法把单个夸克分离出来。"], ["超导", "Superconductivity", "材料在一定条件下出现零直流电阻、迈斯纳效应等特性的量子相态。"], ["磁通", "Magnetic flux", "磁场垂直分量在一个面上的积分。改变磁场方向或面积都能改变它。"], ["自旋", "Spin", "量子粒子的内禀角动量。不能把它简单当成小球绕轴自转。"], ["磁矩", "Magnetic moment", "描述物体在磁场中取向和相互作用强弱的矢量。"], ["贝尔不等式", "Bell inequality", "在局域因果性、设置独立等假设下，多组测量结果的统计关联必须遵守的限制。"], ["纠缠", "Entanglement", "复合量子系统的状态无法写成各部分独立状态的概率混合。"], ["隐变量", "Hidden variable", "某些理论为补充量子态描述而引入的额外变量。"], ["光谱", "Spectrum", "光的强度随波长或频率的分布，其中的谱线可以携带物质成分信息。"], ["电离", "Ionization", "原子或分子失去或获得电子，变成离子的过程。"], ["造父变星", "Cepheid variable", "亮度周期性变化的一类脉动恒星。经校准后可从周期推断光度。"], ["光度", "Luminosity", "天体每单位时间向外辐射的总能量，与观测者的距离无关。"], ["简并压", "Degeneracy pressure", "费米子受泡利不相容原理约束而产生的压力，在低温下仍可存在。"], ["白矮星", "White dwarf", "许多恒星演化后留下的致密星体，主要依靠电子简并压抵抗引力。"], ["脉冲星", "Pulsar", "自转使辐射束周期性扫过我们视线的中子星。"], ["中子星", "Neutron star", "主要由极致密核物质组成的恒星遗迹，典型半径约十多千米。"], ["引力波", "Gravitational wave", "以光速传播的时空扰动，能使自由物体间的相对距离出现微小变化。"], ["中微子", "Neutrino", "电中性、质量极小的基本粒子，极少与普通物质发生相互作用。"], ["宇宙射线", "Cosmic ray", "从太空到达地球的高能粒子，主要包括质子和其他原子核。"], ["红移", "Redshift", "观测波长比发射波长更长。红移量 z 是波长增加值与原发射波长之比。"], ["暗物质", "Dark matter", "由引力效应推断的一类物质，尚未确定其微观身份。"], ["微波背景", "Cosmic microwave background", "早期宇宙变得透明后留下的热辐射，随宇宙膨胀红移至今天的微波波段。"], ["超新星", "Supernova", "恒星演化中某些剧烈爆发事件。经过校准的 Ia 型超新星可用于测距。"], ["暗能量", "Dark energy", "在标准宇宙学框架下解释宇宙加速膨胀的成分，其物理本质仍待研究。"], ["黑洞", "Black hole", "具有事件视界的时空区域。从视界内出发的光无法逃到遥远外界。"], ["量子引力", "Quantum gravity", "研究引力与时空量子性质的理论方向，仍缺少经实验确立的完整理论。"], ["弦理论", "String theory", "以一维弦的量子态描述粒子的候选理论框架，作为自然界的统一描述尚未得到实验证实。"], ["守恒", "Conservation", "在指定系统和条件下，某个物理量的总值不随时间改变。"], ["对称性", "Symmetry", "对系统施加某种变换后，所讨论的规律或性质保持不变。"], ["傅里叶", "Joseph Fourier", "法国数学家和物理学家。他在热传导研究中系统运用三角级数来表示温度分布。"], ["热力学第二定律", "Second law of thermodynamics", "孤立系统的宏观熵不会自发降低。局部变得有序时，还要计入环境中的变化。"], ["比特", "Bit", "信息量的基本单位。两个等可能的结果中，知道实际发生了哪一个就获得一比特信息。"], ["阿伏伽德罗常数", "Avogadro constant", "一摩尔指定粒子所对应的粒子数除以一摩尔，数值为 6.02214076 × 10²³ mol⁻¹。"], ["角动量", "Angular momentum", "描述相对某个参考点的转动状态的量。若关于该点的合外力矩为零，角动量守恒。"], ["广义相对论", "General relativity", "爱因斯坦提出的引力理论。物质与能量影响时空几何，几何又影响物质与光的运动。"], ["量子力学", "Quantum mechanics", "用量子态和测量规则预测物理结果及其概率的理论，能够解释原子光谱与干涉等现象。"]];
   const links=[...list.querySelectorAll('details a')];
   const relative=a=>a.pathname.slice(url.pathname.length);
@@ -524,7 +525,7 @@
   const pictures=Object.entries(archive);
   function picture(path){
     const [file,title,desc,author,license,source]=archive[path];
-    const credit=license.startsWith('CC')?`<a href="https://creativecommons.org/licenses/by-sa/${license.slice(-3)}/">${license}</a>`:license;
+    const credit=license.startsWith('CC')?`<a href="https://creativecommons.org/licenses/by${license.includes("SA")?"-sa":""}/${license.slice(-3)}/">${license}</a>`:license;
     const name=links.find(a=>relative(a)===path).childNodes[1].textContent;
     const sheet=node('div','rp-photo',`<h2>${title}</h2><a href="${url+file}" target="_blank" rel="noopener"><img src="${url+file}" alt="${title}"></a>
       <p>${desc}</p><small>${author} · ${credit} · <a href="${source}" target="_blank" rel="noopener">来源与原图 ↗</a></small>
@@ -545,7 +546,7 @@
   }
   album.onclick=gallery;
   if(onBook||onHome){
-    const link=node('button','rp-launch','浏览史料图册　·　13 份图像　↗');
+    const link=node('button','rp-launch','浏览史料图册　·　'+pictures.length+' 份图像　↗');
     link.onclick=gallery;document.querySelector('.paths').after(link);
   }
   if(archive[page]){
@@ -553,10 +554,56 @@
     const fig=node('figure','rp-plate',`<button aria-label="放大并查看来源"><img src="${url+file}" alt="${title}"></button>
       <figcaption><strong>${title}</strong>${desc}<button>放大与出处　↗</button></figcaption>`);
     fig.querySelectorAll('button').forEach(b=>b.onclick=()=>picture(page));
-    document.querySelector('main .standfirst').after(fig);
+    const anchor=document.querySelector('main .standfirst')||document.querySelector('main article h2');
+    if(anchor)anchor.after(fig);
   }
+  // Each row links a person, a physical relationship, and the pages that explore it.
+  const routes=[
+    ['开普勒、牛顿','椭圆 · 轨道 · 角动量','mars jovian try-kepler lab-orbit math-noether'],
+    ['伽利略、罗默','光速 · 木卫一 · 卫星','jovian light-clock ether lab-relativity try-einstein'],
+    ['卡文迪许、爱因斯坦','密度 · 扭秤 · 广义相对论 · 进动 · 近日点','earth-mass mercury binary-clock math-riemann mind-lift debate-orbit'],
+    ['托里拆利、玻意耳','真空 · 大气压 · 压强 · 体积','air gas lab-heat try-galileo'],
+    ['卡诺、焦耳、诺特','热机 · 热源 · 温升 · 机械功 · 守恒','carnot joule math-heat lab-heat math-noether'],
+    ['玻尔兹曼、麦克斯韦、兰道尔','熵 · 比特 · 热力学第二定律','demon brown mind-demon open-time mind-page'],
+    ['爱因斯坦、佩兰','布朗运动 · 扩散 · 阿伏伽德罗常数','brown gas debate-atoms forum'],
+    ['牛顿、惠更斯','棱镜 · 折射 · 波长 · 干涉 · 相位 · 衍射','prism interference matter-wave lab-lens lab-slits debate-rays'],
+    ['奥斯特、法拉第、麦克斯韦','磁场 · 电流 · 电磁波 · 驻波 · 以太','compass radio ether lab-magnet math-maxwell'],
+    ['普朗克、爱因斯坦','黑体 · 光子 · 频率','blackbody photoelectric interference open-measure mind-cat'],
+    ['卢瑟福、狄拉克、安德森','散射 · 原子核 · 夸克 · 宇宙射线 · 正电子','foil cosmic-rays inside-proton try-rutherford math-dirac math-higgs'],
+    ['昂内斯、库珀','超导 · 磁通','superconductor compass lab-magnet'],
+    ['施特恩、盖拉赫、贝尔','自旋 · 磁矩 · 纠缠 · 隐变量 · 贝尔不等式 · 量子力学','silver bell reality try-bell mind-friend debate-epr'],
+    ['夫琅禾费、佩恩','光谱 · 电离 · 光度','solar-lines starlight prism blackbody'],
+    ['钱德拉塞卡、贝尔·伯内尔','简并压 · 白矮星 · 中子星 · 脉冲星','white-dwarf pulsar-discovery binary-clock chirp finds'],
+    ['戴维斯、小柴昌俊','中微子 · 超新星','solar-neutrinos supernovae cosmic-rays'],
+    ['勒维特、哈勃','造父变星 · 红移 · 暗能量','cepheids redshift supernovae cosmic-forum lab-cosmos'],
+    ['鲁宾、福特','暗物质 · 轨道','rotations mars lab-orbit open-dark'],
+    ['彭齐亚斯、威尔逊','微波背景 · 黑体','afterglow blackbody open-origin cosmic-forum'],
+    ['爱因斯坦、霍金','黑洞 · 引力波 · 量子引力 · 弦理论','chirp unification math-singularity open-unity mind-page'],
+    ['伽利略、惠更斯','单摆 · 周期 · 自由落体','lab-pendulum try-galileo mind-fall clocks'],
+    ['傅里叶、诺特','傅里叶 · 对称性 · 守恒','math-heat joule math-noether atlas']
+  ];
+  function pathsFor(row){
+    return row[2].split(' ').map(s=>links.some(a=>relative(a)===s+'.html')?s+'.html':'stories/'+s+'.html');
+  }
+  function routeLinks(row){
+    const el=node('div','rd-related');
+    el.append(node('b','',row[0]),node('p','',row[1]));
+    for(const path of pathsFor(row)){
+      const a=links.find(a=>relative(a)===path);
+      if(!a)continue;
+      const dest=node(path===page?'span':'a','');
+      dest.textContent=(path===page?'本页 · ':'')+a.childNodes[1].textContent;
+      if(path!==page)dest.href=url+path;
+      el.append(dest);
+    }
+    return el;
+  }
+
   function termCard([zh,en,def]){
-    return node('div','rp-entry',`<strong>${zh}</strong><small>${en}</small><p>${def}</p>`);
+    const card=node('div','rp-entry',`<strong>${zh}</strong><small>${en}</small><p>${def}</p>`);
+    const row=routes.find(r=>r[1].includes(zh));
+    if(row)card.append(routeLinks(row));
+    return card;
   }
   dictionary.onclick=()=>{
     const box=node('div','rp-gloss','<h2>中英文术语</h2><input type="search" placeholder="输入中文或英文" aria-label="检索术语">');
@@ -626,6 +673,7 @@
     const last=read('last'),a=links.find(l=>relative(l)===last.page);
     resume.hidden=!a||last.page===page||!!search.value||onlySaved;
     if(a){resume.href=url.href+last.page+'#'+(read(last.page).station||'resume');resume.textContent='续读 · '+a.childNodes[1].textContent}
+    if(onHome)paintCover(a,doneCount);
     if(toolbar){
       const v=read(page),[star,done]=toolbar.querySelectorAll('button');
       star.textContent=v.star?'★ 已收藏':'☆ 收藏';
@@ -761,7 +809,7 @@
   topLink?.addEventListener('click',e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     if(!desktop.matches){e.preventDefault();open()}
-    else if(onBook){folded=false;open()}
+    else {e.preventDefault();folded=false;open();search.focus({preventScroll:true})}
   });
   function layout(){
     if(panel.open)panel.close();
@@ -789,5 +837,197 @@
     window.addEventListener('scroll',track,{passive:true});
   }
   if(onHome)document.body.classList.add('ri-home');
+  function paintCover(a,count){
+    const start=document.getElementById('rd-start');
+    if(!start)return;
+    start.href=a?resume.href:url+'stories/mars.html';
+    start.textContent=a?'继续阅读　→':'从第一章读起　→';
+    document.getElementById('rd-last').textContent=a?'上次读到 · '+a.childNodes[1].textContent+'　已读 '+count+' / 39 章':'也可以从下面的三个问题开始';
+  }
+  if(onHome){
+    const svg=document.getElementById('rd-orbit');
+    if(svg){
+      let ink='',path='';
+      for(let j=0;j<72;j++){
+        const t=j*Math.PI/36,c=Math.cos(t),s=Math.sin(t),r=j%6?147:141;
+        ink+='<path stroke="#939e92" d="M'+(180+c*r)+' '+(160+s*r)+'L'+(180+c*151)+' '+(160+s*151)+'"/>';
+      }
+      for(let j=0;j<=1600;j++){
+        const t=j/1600*16*Math.PI;
+        const x=180+79*(Math.cos(t)-.723*Math.cos(t*13/8)),y=160+79*(Math.sin(t)-.723*Math.sin(t*13/8));
+        path+=(j?'L':'M')+x.toFixed(2)+' '+y.toFixed(2);
+        if(j%100===0)ink+='<circle cx="'+x+'" cy="'+y+'" r="3" fill="#b26937"/>';
+      }
+      svg.innerHTML='<circle cx="180" cy="160" r="137" fill="none" stroke="#c5cab7"/><circle cx="180" cy="160" r="7" fill="#ab5a2f"/><path fill="none" stroke="#22695f" stroke-width="1.5" d="'+path+'"/>'+ink;
+    }
+  }
+  const paperSite=!!document.querySelector('link[href$="style.css"]');
+  document.body.classList.toggle('rd-paper',paperSite);
+  const prefs=read('preferences');
+  function applyPrefs(){
+    document.documentElement.classList.toggle('rd-dark',prefs.night===true);
+    document.documentElement.classList.toggle('rd-serif',prefs.serif===true);
+    document.documentElement.style.setProperty('--rd-size',([17,19,21,23].includes(prefs.size)?prefs.size:18)+'px');
+  }
+  applyPrefs();
+  const homeButton=node('button','rd-desk','书房');
+  homeButton.type='button';controls.append(homeButton);
+  const notesFor=path=>read('marks/'+path).items||[];
+  const titleFor=path=>links.find(a=>relative(a)===path)?.childNodes[1].textContent||path;
+  const paragraphs=[...document.querySelectorAll('main article p,main>.standfirst,main>p,main article h2,main article h3,main h1')].filter(el=>!el.closest('figure,.rp-tools,.chapter-bench,.lab,.story-lab,.refs,.rp-plate')&&el.textContent.trim().length>=4);
+  const markTargets=paragraphs.filter(p=>!p.closest('.result,.summary,.evidence,.decision,.feedback,.story,.checks,.reply,.round,article[data-key],article[data-topic],article[data-caseid]'));
+  function targetAt(y){
+    return markTargets.filter(el=>el.getClientRects().length).reduce((prev,el)=>!prev||Math.abs(el.getBoundingClientRect().top-y)<Math.abs(prev.getBoundingClientRect().top-y)?el:prev,null);
+  }
+  function jump(){
+    if(!location.hash.startsWith('#mark-'))return;
+    const mark=notesFor(page).find(m=>'#mark-'+m.id===location.hash);
+    if(!mark)return;
+    const el=markTargets.find(e=>e.textContent.trim().startsWith(mark.quote))||markTargets[mark.index];
+    if(el){
+      for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
+      el.scrollIntoView({block:'center'});el.classList.add('rd-flash');setTimeout(()=>el.classList.remove('rd-flash'),3400);
+    }else scrollTo(0,mark.position*Math.max(0,document.documentElement.scrollHeight-innerHeight));
+  }
+  window.addEventListener('load',jump);window.addEventListener('hashchange',jump);
+  function editor(path,existing,anchor){
+    const box=node('div','rd-window','<h2>书签与笔记</h2>');
+    const m=existing||{id:Date.now().toString(36),quote:anchor?.textContent.trim().slice(0,90)||titleFor(path),index:markTargets.indexOf(anchor),position:scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)};
+    const quote=node('blockquote','');quote.textContent=m.quote;
+    const area=node('textarea','');area.placeholder='记下一个想法，或留空只存书签';area.setAttribute('aria-label','我的笔记');area.value=m.note||'';
+    const save=node('button','','保存到书房'),cancel=node('button','','取消');
+    const msg=node('p','','仅保存在此浏览器中。可在书房导出备份。');
+    box.append(quote,area,msg,save,cancel);
+    function commit(remove){
+      const items=notesFor(path).filter(e=>e.id!==m.id);
+      if(!remove)items.unshift({...m,note:area.value.trim()});
+      write('marks/'+path,{items});
+      if(!persistent){msg.textContent='本地存储不可用，请复制笔记后再关闭。';return}
+      desk('marks');
+    }
+    save.onclick=()=>commit(false);cancel.onclick=()=>preview.close();
+    if(existing){
+      const del=node('button','','删除此条');del.onclick=()=>{if(confirm('删除这条书签和笔记？'))commit(true)};box.append(del);
+    }
+    show(box);area.focus({preventScroll:true});
+  }
+  function desk(view='settings'){
+    const box=node('div','rd-window','<h2>我的书房</h2>');
+    for(const [id,label] of [['settings','阅读设置'],['marks','书签与笔记'],['network','知识关联']]){
+      const b=node('button','',label);b.setAttribute('aria-pressed',view===id);b.onclick=()=>desk(id);box.append(b);
+    }
+    const content=node('div','rd-content');box.append(content);
+    if(view==='settings'){
+      for(const [pref,title,values] of [['size','正文字号',[17,18,19,21,23]],['serif','正文字体',['黑体','宋体']],['night','阅读配色',['暖白','夜间']]]){
+        content.append(node('h3','',title));
+        values.forEach((v,i)=>{
+          const b=node('button','',String(v)),value=pref==='size'?v:!!i;
+          b.setAttribute('aria-pressed',(prefs[pref]??(pref==='size'?18:false))===value);
+          b.onclick=()=>{prefs[pref]=value;write('preferences',prefs);applyPrefs();desk('settings')};content.append(b);
+        });
+      }
+      content.append(node('p','rd-sample','一根指针为什么会偏转？从这个小问题出发，我们能走到光的电磁理论。'));
+      const art=node('button','','史料图册 · '+pictures.length+' 幅');art.onclick=gallery;content.append(art);
+      const fav=node('button','','查看收藏');fav.onclick=()=>{preview.close();if(!panel.open)open();if(!onlySaved)stars.click()};content.append(fav);
+    }else if(view==='marks'){
+      const items=links.flatMap(a=>notesFor(relative(a)).map(m=>[relative(a),m])).sort((a,b)=>b[1].id.localeCompare(a[1].id));
+      if(page){
+        const add=node('button','','在当前阅读位置添加书签');
+        add.onclick=()=>editor(page,null,targetAt(innerHeight*.35));content.append(add);
+      }
+      if(!items.length)content.append(node('p','','在章节标题下点“记一笔”，或选中正文后点“记下这段”。笔记保存在当前浏览器。'));
+      else{
+        const exportBtn=node('button','','导出 Markdown');
+        exportBtn.onclick=()=>{
+          const md=items.map(([path,m])=>'## ['+titleFor(path)+']('+url+path+')\n\n> '+m.quote.replaceAll('\n','\n> ')+'\n\n'+m.note).join('\n\n');
+          const a=node('a','');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));a.download='物理发现史-我的笔记.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+        };content.append(exportBtn);
+      }
+      for(const [path,m] of items){
+        const entry=node('div','rd-note'),link=node('a',''),quote=node('blockquote',''),note=node('p',''),edit=node('button','','编辑');
+        link.href=url+path+'#mark-'+m.id;link.textContent=titleFor(path)+' ↗';quote.textContent=m.quote;note.textContent=m.note;
+        link.onclick=()=>{preview.close();if(panel.open&&!desktop.matches)close();if(location.href===link.href)requestAnimationFrame(jump)};
+        edit.onclick=()=>editor(path,m);entry.append(link,quote,note,edit);content.append(entry);
+      }
+    }else{
+      const input=node('input','');input.type='search';input.placeholder='搜索人物、概念、章节或实验';input.setAttribute('aria-label',input.placeholder);content.append(input);
+      const cards=routes.map(routeLinks),none=node('p','','没有匹配的关联，请换一个关键词。');none.hidden=true;content.append(...cards,none);
+      input.oninput=()=>{for(const c of cards)c.hidden=!c.textContent.toLowerCase().includes(input.value.trim().toLowerCase());none.hidden=cards.some(c=>!c.hidden)};
+    }
+    show(box);
+  }
+  homeButton.onclick=()=>desk();
+  document.querySelectorAll('[data-desk]').forEach(b=>b.onclick=()=>desk('marks'));
+  if(toolbar){
+    const settings=node('button','','我的书房'),add=node('button','','记一笔');
+    settings.onclick=()=>desk();add.onclick=()=>editor(page,null,targetAt(innerHeight*.35));toolbar.append(add,settings);
+    const quick=node('button','rd-quick','记下这段');quick.hidden=true;document.body.append(quick);
+    let anchor;
+    document.addEventListener('selectionchange',()=>{
+      const selection=getSelection();anchor=selection.anchorNode?.parentElement?.closest('p,h2,h3');
+      quick.hidden=!selection.toString().trim()||!markTargets.includes(anchor)||preview.open;
+    });
+    quick.onpointerdown=e=>e.preventDefault();
+    quick.onclick=()=>{quick.hidden=true;editor(page,null,anchor)};
+    const matching=routes.filter(r=>pathsFor(r).includes(page));
+    if(matching.length){
+      const block=node('details','rd-neighbors','<summary>知识关联 · 人物、概念与实验</summary>');
+      block.append(...matching.map(routeLinks));
+      const more=node('button','','探索全部关联');more.onclick=()=>desk('network');block.append(more);
+      const turn=document.querySelector('.book-turn');
+      if(turn)turn.before(block);else document.querySelector('main').append(block);
+    }
+  }
+
+  // Preserve the text formulas as the no-script fallback.
+  const derivations={
+    dirac:[
+      ['r = p / (|q| B)','r 是轨道半径，p 是垂直于磁场的动量大小，q 是带符号的电荷，B 是磁感应强度。','在匀强磁场中只看横向运动。磁力垂直于速度，改变动量方向。','绕过小角度 Δθ 时，动量变化量约为 pΔθ。又有 Δθ = vΔt / r，这里 v 是横向速率。','把 pv / r 与磁力 |q|vB 相等起来。穿过铅板损失动量后，弯得更紧。电荷正负要从弯曲方向判断。'],
+      ['E² = p²c² + m²c⁴','E 为总能量，p 为总动量大小，m 为静质量，c 为真空光速。','对有质量的粒子，取 γ = 1 / √(1 − v²/c²)。相对论给出 E = γmc²，p = γmv。','相减得 E² − p²c² = γ²m²c⁴(1 − v²/c²)，括号恰好抵消 γ²。','移项后取平方根会出现两个符号。从这里到反粒子的预言，还需要量子理论。仅靠开平方，无法断定粒子的电荷。']
+    ],
+    higgs:[
+      ['m²c⁴ = 2E₁E₂(1 − cos θ)','E₁、E₂ 是两光子能量，θ 是方向夹角，m 是这一对光子的系统不变质量。','光子各自的动量大小是 E / c。把两支动量箭头相加，平方时会多出交叉项 2E₁E₂ cos θ / c²。','总能量平方里也有交叉项 2E₁E₂。减去总动量平方乘 c²，两项自乘的部分全部消去。','平行时剩零。若等能量 E、背对背飞出，总动量为零，质量就是 2E / c²。单个光子仍没有静质量。'],
+      ['m²c⁴ = E² − |p⃗|²c²','E 是所有选中粒子的能量之和，p⃗ 是动量的矢量和。','设想跟着母粒子飞行。它在这个参考系静止，能量为 mc²。','换到实验室系，能量和动量都变了，四动量的平方 E² − |p⃗|²c² 保持不变。','由四动量守恒，用完整衰变产物就能重建母粒子质量。无关光子也可以配对，因而要看大量事件中是否有峰。']
+    ],
+    maxwell:[
+      ['λ = c / f','λ 是相邻波峰间距，f 是频率，c 是真空光速。','每秒经过 f 个波峰，相邻波峰抵达的时间差是 T = 1 / f。','一个周期内波峰前进一个波长，于是 λ = cT。在介质中要换成该频率的相速度。','例如真空中 100 MHz 对应约 3 米。若实验测的是驻波相邻波节间距，读数只有半个波长。'],
+      ['c = 1 / √(μ₀ ε₀)','μ₀ 是真空磁导率，ε₀ 是真空介电常数。','想象平面波沿 x 传播。取电场沿 y、磁场沿 z，在没有电荷和电流的真空中，法拉第定律给出 ∂E/∂x = −∂B/∂t。','另一条旋度方程给出 ∂B/∂x = −μ₀ε₀ ∂E/∂t。对前式再求一次空间导数，代入后得到 ∂²E/∂x² = μ₀ε₀ ∂²E/∂t²。','把向右平移的波形 F(x − vt) 代进去，得到 1 = μ₀ε₀v²。正的波速恰与光速吻合。']
+    ],
+    noether:[
+      ['L = Iω　 K = L² / (2I)','L 为沿转轴的角动量，I 为转动惯量，ω 为角速度，K 为转动动能。','绕固定轴同速转动时，每个质点的速率是 rω。加总动能得 K = Iω² / 2。','把 ω 换成 L / I。外力矩可忽略时，收手前后 L 一样。','若 I 减半，角速度和转动动能都翻倍。多出的动能来自收手做功。试试加入制动，哪一步失效了？'],
+      ['I = I₀ + 2mr²','I₀ 是其余身体的转动惯量，m 是每只手里重物的质量，r 是到轴的垂直距离。','用同一角速度旋转，离轴两倍远的重物跑得快一倍，动能变成四倍。','把动能写成 m r²ω² / 2，就读出单个质点对 I 的贡献 mr²。','两边各加一份。若 r 减半，变为四分之一的只有重物贡献，身体部分在这个模型中不变。']
+    ],
+    riemann:[
+      ['角度和 = 180° + Δφ','Δφ 是两条经线的较小经度差。这里只考虑北极和赤道上两点围成的三角形。','沿赤道走，再转向正北。经线与赤道垂直，两个底角各占 90°。','到北极看，两条经线的夹角就是经度差。三角形的边都是大圆弧。','三角相加。经度差为 90° 时，三个角都是直角，三角形占全球面积的八分之一。'],
+      ['α + β + γ − π = A / R²','α、β、γ 用弧度表示，R 为球半径，A 为球面三角形面积。','两条经线夹角 Δφ 占整圈的 Δφ / (2π)。北半球面积为 2πR²。','因此前例的三角形面积 A = Δφ R²。恰好多出的角度就是 A / R²。','一般球面三角形也满足这一关系，称为吉拉尔定理。上面的切分只验证了特殊情形。固定面积，球越大，角盈越小。']
+    ],
+    singularity:[
+      ['x = r / rₛ　 K / Kₛ = x⁻⁶','r 是面积半径，rₛ 是史瓦西半径，Kₛ 是视界处的曲率标量 K。','固定黑洞质量，把 K 写成常数乘 r⁻⁶。','除以视界处的值，常数抵消，剩下 (rₛ / r)⁶。','在视界上比值为 1。半径减半，比值变成 64。只有让半径趋向零，经典表达式才发散。'],
+      ['K = 48G²M² / (c⁴r⁶)','K 是黎曼曲率张量与自身的缩并，G 是引力常数，M 是质量。限于无自转、不带电的史瓦西真空解。','潮汐来自相邻位置的引力差。对 GM / r² 求导，可以看出潮汐与 GM / r³ 同量级。','用长度作时空单位，曲率尺度是 GM / (c²r³)。平方后就出现 r⁻⁶。','这个估算只解释幂次。系数 48 需要用完整的时空度规计算，不能靠量纲推出。']
+    ]
+  };
+  const guides=derivations[document.body.dataset.math];
+  if(guides)document.querySelectorAll('.formula').forEach((el,i)=>{
+    const [formula,key,...steps]=guides[i];
+    el.textContent=formula;
+    const fraction=(a,b)=>'<mfrac><mrow>'+a+'</mrow><mrow>'+b+'</mrow></mfrac>';
+    const eq='<mo>=</mo>';
+    const typeset={
+      'dirac0':'<mi>r</mi>'+eq+fraction('<mi>p</mi>','<mo>|</mo><mi>q</mi><mo>|</mo><mi>B</mi>'),
+      'maxwell0':'<mi>λ</mi>'+eq+fraction('<mi>c</mi>','<mi>f</mi>'),
+      'maxwell1':'<mi>c</mi>'+eq+fraction('<mn>1</mn>','<msqrt><msub><mi>μ</mi><mn>0</mn></msub><msub><mi>ε</mi><mn>0</mn></msub></msqrt>'),
+      'noether0':'<mi>L</mi>'+eq+'<mi>I</mi><mi>ω</mi><mspace width="1em"/><mi>K</mi>'+eq+fraction('<msup><mi>L</mi><mn>2</mn></msup>','<mn>2</mn><mi>I</mi>'),
+      'riemann1':'<mi>α</mi><mo>+</mo><mi>β</mi><mo>+</mo><mi>γ</mi><mo>−</mo><mi>π</mi>'+eq+fraction('<mi>A</mi>','<msup><mi>R</mi><mn>2</mn></msup>'),
+      'singularity1':'<mi>K</mi>'+eq+fraction('<mn>48</mn><msup><mi>G</mi><mn>2</mn></msup><msup><mi>M</mi><mn>2</mn></msup>','<msup><mi>c</mi><mn>4</mn></msup><msup><mi>r</mi><mn>6</mn></msup>')
+    }[document.body.dataset.math+i];
+    if(typeset&&window.MathMLElement&&CSS.supports('display','math')){
+      el.innerHTML='<math displaystyle="true" aria-label="'+formula+'">'+typeset+'</math>';
+    }
+
+    const guide=node('details','rd-steps','<summary>符号与推理 · 分三步看</summary>');
+    const ol=node('ol','');
+    for(const step of steps)ol.append(node('li','',step));
+    guide.append(node('p','',key),ol);el.after(guide);
+  });
   layout();
 })();
