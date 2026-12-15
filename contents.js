@@ -348,7 +348,7 @@
   ["思想演化地图", [["图", "atlas.html", "三条路线 · 从牛顿、卡诺、法拉第到黑洞热力学"]]],
   ["思想实验", [["01", "mind-fall.html", "伽利略的落体 · 把两块石头绑在一起，会落得更快吗？"], ["02", "mind-bucket.html", "牛顿的水桶 · 桶壁和水彼此静止，水面一定是平的吗？"], ["03", "mind-demon.html", "麦克斯韦妖 · 只靠开关小门，能让冷热自己分开吗？"], ["04", "mind-lift.html", "爱因斯坦的电梯 · 一部没有窗的电梯，能藏住地球吗？"], ["05", "mind-cat.html", "薛定谔的猫 · 盒子里的两种可能，跟抛硬币有什么不同？"], ["06", "mind-friend.html", "维格纳的朋友 · 朋友说“我看到了”，门外的人还能测干涉吗？"], ["07", "mind-page.html", "黑洞信息悖论 · 两本不同的书落进黑洞，最后还能分清吗？"]]],
   ["数学如何预言物理世界", [["01", "math-maxwell.html", "麦克斯韦与电磁波 · 只测电和磁，能算出光跑多快吗？"], ["02", "math-dirac.html", "狄拉克与反物质 · 多出来的负号，能在照片上留下痕迹吗？"], ["03", "math-riemann.html", "黎曼与弯曲时空 · 不离开地面，怎样知道脚下是弯的？"], ["04", "math-noether.html", "诺特与守恒律 · 滑冰者收回手臂，谁让她转得更快？"], ["05", "math-higgs.html", "希格斯与质量峰 · 粒子早已消失，怎样称出它的质量？"], ["06", "math-singularity.html", "奇点与无穷大 · 分母变成零，宇宙真的出了问题吗？"]]],
-  ["探索物理发现史", [["1", "people.html", "物理学家人物志"], ["2", "chronicle.html", "物理发现时间轴"], ["3", "papers.html", "经典论文精读"], ["4", "mysteries.html", "未解之谜地图"], ["5", "rivals.html", "科学家群像与争论"], ["6", "models.html", "旧理论的兴衰"], ["7", "decisions.html", "回到发现现场"]]]
+  ["探索物理发现史", [["1", "people.html", "物理学家人物志"], ["2", "chronicle.html", "物理发现时间轴"], ["3", "papers.html", "经典论文精读"], ["4", "mysteries.html", "未解之谜地图"], ["5", "rivals.html", "科学家群像与争论"], ["6", "models.html", "旧理论的兴衰"], ["7", "decisions.html", "回到发现现场"], ["8", "beauty.html", "美与真理"], ["9", "thought.html", "思想实验的方法"], ["10", "limits.html", "物理学的边界"]]]
 ];
   const url = new URL('.', document.currentScript.src);
   const onBook = location.pathname.endsWith('/book.html');
@@ -369,7 +369,7 @@
   const search=panel.querySelector('input');
   const sections=groups.map(([title,items],i)=>{
     const el=document.createElement('details');
-    const number=i===15?'七卷':i===14?'六篇':i===13?'七篇':i===12?'导览':i===11?'五问':i===10?'五次':i===9?'八台':i===8?'专题':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
+    const number=i===15?'十卷':i===14?'六篇':i===13?'七篇':i===12?'导览':i===11?'五问':i===10?'五次':i===9?'八台':i===8?'专题':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
     el.innerHTML=`<summary><span>${number}</span>${title}</summary>`;
     for(const [n,path,name] of items){
       const a=document.createElement('a');
@@ -1040,6 +1040,11 @@
   if(toolbar&&historyRoute[page]){
     const dest=historyRoute[page];
     toolbar.after(node('div','history-back',`<a href="${url}${dest}">${dest.startsWith('decisions')?'回到发现现场 · 选择实验':dest.startsWith('models')?'旧理论的兴衰':'科学家群像与争论'} →</a>`));
+  }
+  const essays={"stories/mars.html": "beauty.html#kepler", "math-dirac.html": "beauty.html#dirac", "math-noether.html": "beauty.html#parity", "stories/light-clock.html": "thought.html#train", "stories/superconductor.html": "limits.html#gap", "mind-bucket.html": "thought.html#fall", "mind-fall.html": "thought.html#fall", "mind-lift.html": "thought.html#train", "mind-cat.html": "thought.html#cat", "mind-friend.html": "thought.html#cat", "mind-demon.html": "thought.html#cat", "mind-page.html": "thought.html#cat"};
+  if(toolbar&&essays[page]){
+    const dest=essays[page];
+    toolbar.after(node('div','history-back',`<a href="${url}${dest}">${dest.startsWith('beauty')?'美与真理':dest.startsWith('limits')?'物理学的边界':'思想实验的方法'} →</a>`));
   }
   layout();
 })();

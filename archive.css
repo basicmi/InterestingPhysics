@@ -54,3 +54,12 @@ section{margin:28px 0}
 .trial svg{display:block;width:100%;max-width:470px;background:#133536;border-radius:8px;margin:16px auto}
 .trial svg text{fill:#f8f4e7;font:14px system-ui;text-anchor:middle}
 .trial svg text:first-child{text-anchor:start}
+.lab31{border:1px solid #ced9cb;background:#edf0e7;border-radius:9px;margin:26px 0;padding:clamp(12px,3vw,22px)}
+.lab31 h3{margin:0 0 14px;color:#214843}
+.lab31 svg{display:block;width:100%;height:auto;background:#123538;border-radius:7px;font:15px system-ui}
+.inputs31>div{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}
+.inputs31 button{font:600 15px/1.6 system-ui;padding:8px 12px}
+.inputs31 label{display:block;font-size:15px;margin-top:10px}
+.inputs31 input{width:100%;margin:0;display:block;accent-color:#176051;height:34px}
+.answer31{margin-top:12px;padding-left:13px;border-left:3px solid #bc7b39}
+@media(max-width:520px){.lab31{margin-inline:-6px}.inputs31 button{padding:8px;font-size:14px}.lab31 svg{font-size:16px}}
