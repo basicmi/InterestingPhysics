@@ -1,6 +1,18 @@
 (()=>{
   const root=document.querySelector('#scene'),stage=root.querySelector('.stage25');
   stage.innerHTML='<svg viewBox="0 0 416 266" role="img"></svg><div class="controls25"></div><div class="reading25" role="status"></div>';
+  // Keep the floating chapter control clear of sliders and readings on phones.
+  const tab=document.getElementById('reader-open');
+  if(tab&&window.IntersectionObserver){
+    const local=document.createElement('button');
+    local.type='button';local.className='scene-menu';local.textContent='☰ 目录';
+    local.setAttribute('aria-controls','reader-index');
+    local.onclick=()=>tab.click();
+    root.querySelector('.stamp').append(local);
+    new IntersectionObserver(([entry])=>{
+      document.body.classList.toggle('scene-active',entry.isIntersecting);
+    }).observe(root);
+  }
   const svg=stage.firstChild,controls=svg.nextSibling,report=stage.lastChild;
   const amber='#ffd08c',mint='#89dec4',muted='#527477';
   const line=(x,y,u,v,c=muted,w=1)=>`<path d="M${x} ${y}L${u} ${v}" stroke="${c}" stroke-width="${w}" fill="none"/>`;
@@ -288,5 +300,153 @@
     window.addEventListener('pagehide',stop);
     draw();
   }
-  ({air,prism,compass,'earth-mass':balance,ether,foil,interference})[root.dataset.scene]();
+  function clock(){
+    svg.setAttribute('aria-label','车厢内的竖直光路与站台测得的斜向光路');
+    let v=.8,t=1,frame=0;
+    const preset=buttons(['停靠','0.60 c','0.80 c','0.90 c'],i=>{speed.value=[0,60,80,90][i];speed.oninput()});
+    const speed=range('车速 · 以光速为单位',90,x=>{v=x/100;draw()});speed.value=80;
+    const [play]=buttons(['播放一拍','到达上镜','回到下镜'],i=>{
+      if(i){stop();t=i/2;draw();return}
+      if(frame){stop();return}
+      if(t===1)t=0;
+      play.textContent='暂停';
+      let last=performance.now();
+      function tick(now){
+        t=Math.min(1,t+Math.max(0,now-last)/4500);last=now;draw();
+        if(t<1)frame=requestAnimationFrame(tick);else stop();
+      }
+      frame=requestAnimationFrame(tick);
+    });
+    const cursor=range('逐帧观察光脉冲',100,x=>{stop();t=x/100;draw()});
+    function stop(){cancelAnimationFrame(frame);frame=0;play.textContent='播放一拍'}
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+    function draw(){
+      select(preset,[0,.6,.8,.9].indexOf(v));cursor.value=Math.round(t*100);
+      const gamma=1/Math.sqrt(1-v*v),d=100*gamma*v,y=134-100*Math.min(t,1-t);
+      let g=label(70,32,'车厢参考系')+label(268,32,'站台参考系')+line(135,12,135,207);
+      for(const [x,len] of [[70,0],[166,d]]){
+        const u=x+t*len;
+        g+=trace([[x,134],[x+len/2,84],[x+len,134]],muted,'4 4');
+        if(t>.5)g+=line(x,134,x+len/2,84,amber,2);
+        g+=line(t>.5?x+len/2:x,t>.5?84:134,u,y,amber,2);
+        for(const b of [80,138])g+=line(u-18,b,u+18,b,mint,5);
+        g+=dot(u,y,5,amber)+label(x===70?70:268,186,(t*(x===70?1:gamma)).toFixed(3)+' s',true);
+      }
+      svg.innerHTML=g+label(208,237,'车速 '+v.toFixed(2)+' c　 ·　 时间倍率 '+gamma.toFixed(3));
+      const msg='车内一拍用 1 秒，站台计时 '+gamma.toFixed(3)+' 秒。'+(v?'站台测得的斜边更长，光速仍是 c。将半程光路画成直角三角形，就得到 Δt = Δτ / √(1 − v²/c²)。':'两套钟相对静止，光路长度相同。');
+      if(report.textContent!==msg)report.textContent=msg;
+    }
+    draw();
+  }
+  function bell(){
+    svg.setAttribute('aria-label','四组偏振相关值，前三项相加再减去第四项');
+    let angle=22.5,quantum=true,sample=0,values=[];
+    const modes=buttons(['预设答卷','纠缠光子'],i=>{quantum=!!i;measure()});
+    const presets=buttons(['0°','22.5°','45°'],i=>{slider.value=45*i;slider.oninput()});
+    const slider=range('右侧两种设置的偏角 θ · 0° 到 45°',90,v=>{angle=v/2;measure()});slider.value=45;
+    const trials=buttons(['理论值','每组 50 对','每组 5000 对'],i=>{sample=[0,50,5000][i];measure()});
+    function measure(){
+      const expected=[angle,-angle,45-angle,45+angle].map(a=>quantum?Math.cos(a*pi/90):1);
+      values=expected.map(e=>{
+        if(!sample)return e;
+        let same=0;for(let j=0;j<sample;j++)if(Math.random()<(1+e)/2)same++;
+        return 2*same/sample-1;
+      });
+      const score=a=>Math.abs(a[0]+a[1]+a[2]-a[3]);
+      select(modes,+quantum);select(presets,[0,22.5,45].indexOf(angle));select(trials,[0,50,5000].indexOf(sample));
+      let g=label(70,28,'左 / 右')+label(228,28,'−1　　 0　　 +1')+label(362,28,'相关值')+line(228,40,228,182);
+      values.forEach((e,i)=>{
+        const y=59+i*35;
+        g+=label(72,y+5,(i<2?'0':'45')+'° / '+(i%2?'−':'+')+angle+'°')+line(148,y,308,y)+line(228,y,228+80*e,y,e>=0?mint:amber,10)+label(362,y+5,e.toFixed(3),true);
+      });
+      svg.innerHTML=g+line(20,192,396,192)+label(208,218,'|S| = '+score(values).toFixed(3),true)+label(208,247,'局域上限 2　 ·　 量子上限 2√2');
+      report.textContent='相关值 =（同号次数 − 异号次数）÷ 总次数。按行算 |E₁ + E₂ + E₃ − E₄|。'+
+        (sample?'理论期望为 '+score(expected).toFixed(3)+'。再点同一组数可重抽。上限约束期望值，单批波动不能代替统计检验。':
+        quantum?'试试 22.5°。第四行变成负数，减去它反而让总数超过 2。单看任意一侧仍是随机的。':'任取预写的四个 ±1 答案，A₀(B₀+B₁)+A₁(B₀−B₁) 中总有一项为零，另一项只能是 ±2。混合不同答卷也越不过 2。');
+    }
+    measure();
+  }
+  function redshift(){
+    svg.setAttribute('aria-label','1929 年星系距离和径向速度散点图，橙线经过原点');
+    const data=[[.032,170],[.034,290],[.214,-130],[.263,-70],[.275,-185],[.275,-220],[.45,200],[.5,290],[.5,270],[.63,200],[.8,300],[.9,-30],[.9,650],[.9,150],[.9,500],[1,920],[1.1,450],[1.1,500],[1.4,500],[1.7,960],[2,500],[2,850],[2,800],[2,1090]];
+    let n=10,k=1,h=250;
+    const sets=buttons(['最近 10 个','全部 24 个'],i=>{n=i?24:10;draw()});
+    const scale=buttons(['原表距离','假设距离翻倍'],i=>{k=i+1;draw()});
+    const slope=range('调节斜率 · km/s/Mpc',800,v=>{h=v;draw()});
+    buttons(['最小二乘拟合','水平线'],i=>{h=i?0:fit();draw()});
+    const sum=f=>data.slice(0,n).reduce((a,[d,v])=>a+f(k*d,v),0);
+    const fit=()=>sum((d,v)=>d*v)/sum(d=>d*d);
+    function draw(){
+      slope.value=Math.round(h);select(sets,n===24?1:0);select(scale,k-1);
+      const X=d=>55+d*164/k,Y=v=>178-v*.126;
+      let g=label(107,22,'速度 · km/s')+label(306,22,'H = '+h.toFixed(1),true)+line(55,32,55,214);
+      for(const v of [-200,0,500,1000])g+=label(28,Y(v)+5,v)+line(55,Y(v),393,Y(v));
+      for(const d of [0,.5,1,1.5,2])g+=label(X(d*k),233,d*k);
+      const end=Math.min(2*k,1150/Math.max(h,1));
+      g+=line(55,Y(0),X(end),Y(end*h),amber,2);
+      for(const [d,v] of data.slice(0,n))g+=dot(X(k*d),Y(v),4,mint);
+      svg.innerHTML=g+label(222,258,'距离 · Mpc');
+      report.textContent='共 '+n+' 个目标，速度的均方根残差为 '+Math.sqrt(sum((d,v)=>(h*d-v)**2)/n).toFixed(1)+' km/s。'+
+        (n===10?'近邻的自身运动很显眼。先拟合，再加上远处星系，看看原来的线还能不能用。':k===1?'点离直线有远有近。先找残差最小的斜率，再把所有距离翻倍，重新拟合。':'同样的速度若对应两倍距离，最佳斜率就减半。图的横轴也重新标了刻度。');
+    }
+    draw();
+  }
+  function chirp(){
+    svg.setAttribute('aria-label','台站合成记录与可移动的候选波形，横轴为时间');
+    let speed=0,delay=0,noise=true,ctx,source,seed=1729;
+    const N=1600,duration=.32;
+    const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296-.5);
+    const background=seq(N,()=>random()*.52);
+    function pulse(t,rate){
+      const x=t/.22;
+      if(x<=0)return 0;
+      const u=Math.min(1,x),f=35+rate;
+      const phase=.22*(35*u+rate*u**4/4+f*Math.max(0,x-1));
+      return Math.sin(2*pi*phase)*Math.min(1,12*x)*(.16+.84*u**3)*Math.exp(-22*Math.max(0,x-1));
+    }
+    const signal=seq(N,i=>pulse(i*duration/N-.052,130));
+    const modes=buttons(['缓慢升频','中等升频','快速升频'],i=>{speed=i;draw()});
+    const move=range('平移模板 · −25 至 +25 毫秒',50,v=>{delay=v-25;draw()});
+    const [best,toggle]=buttons(['寻找最佳对齐','去掉噪声'],i=>{
+      if(i)noise=!noise;
+      else{
+        let high=-Infinity;
+        for(let d=-25;d<=25;d++){
+          const score=match(record(),template(d));
+          if(score>high){high=score;delay=d}
+        }
+      }
+      draw();
+    });
+    const audio=buttons(['听合成记录','听当前模板','停止声音'],i=>{
+      stop();if(i===2)return;
+      try{
+        ctx=ctx||new AudioContext();ctx.resume().catch(()=>{report.textContent='声音播放受限，仍可对照波形。'});
+        const values=i?template(delay):record();
+        const buffer=ctx.createBuffer(1,2500*3,5000);
+        const out=buffer.getChannelData(0);
+        for(let j=0;j<3;j++)values.forEach((v,k)=>{out[2500*j+k]=.38*v*Math.min(1,k/50,(N-1-k)/50)});
+        source=ctx.createBufferSource();source.buffer=buffer;source.connect(ctx.destination);source.onended=()=>{if(source?.buffer===buffer)select(audio,-1)};source.start();select(audio,i);
+      }catch{report.textContent='当前浏览器无法播放声音，仍可比较曲线。'}
+    });
+    function stop(){if(source){source.stop();source.disconnect();source=null}select(audio,-1)}
+    window.addEventListener('pagehide',stop);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+    const record=()=>signal.map((v,i)=>v+(noise?background[i]:0));
+    const template=d=>seq(N,i=>pulse(i*duration/N-.04-d/1000,[78,130,185][speed]));
+    const power=a=>a.reduce((s,x)=>s+x*x,0);
+    const match=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0)/Math.sqrt(power(a)*power(b));
+    function draw(){
+      stop();select(modes,speed);move.value=delay+25;toggle.textContent=noise?'去掉噪声':'恢复噪声';
+      const a=record(),b=template(delay),score=match(a,b);
+      let g=label(85,25,'合成记录')+label(289,25,'匹配度 '+score.toFixed(3))+label(85,142,'候选模板')+label(305,142,'偏移 '+delay+' ms');
+      for(const [y,arr,c] of [[78,a,mint],[193,b,amber]]){
+        g+=line(12,y,404,y)+trace(seq(N/2,j=>[12+j*784/N,y-38*arr[2*j]]),c);
+      }
+      svg.innerHTML=g+label(23,252,'0')+label(208,252,'时间 / 毫秒')+label(385,252,'320');
+      report.textContent=(score>.75?'很多周期同时对齐了。切换升频速度，再找最佳偏移，看看只对上末尾够不够。':'先为每种升频速度找最佳对齐，再比较得分。去掉噪声，看看分数还能升高多少。')+' +1 表示波形完全同相且成比例，负分表示相消占优。声音连续播放三遍。';
+    }
+    draw();
+  }
+  ({'light-clock':clock,bell,redshift,chirp,air,prism,compass,'earth-mass':balance,ether,foil,interference})[root.dataset.scene]();
 })();

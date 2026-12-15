@@ -24,3 +24,9 @@
 #scene .derive26 summary{cursor:pointer;color:var(--accent)}
 #scene .derive26 div{margin-top:12px}
 #scene button:disabled{opacity:.6}
+#scene button.scene-menu{display:none}
+@media(max-width:1079px){
+  .scene-active #reader-open:not(:focus){display:none}
+  #scene .stamp{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  #scene button.scene-menu{display:block;letter-spacing:normal;padding:6px 8px}
+}
