@@ -34,3 +34,23 @@ section{margin:28px 0}
 .web a:nth-of-type(5){left:82%}
 .web a:hover,.web a:focus{background:#19574c;color:white}
 @media(max-width:520px){nav{display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:14px}header{font-size:14px}button{padding:7px 9px}footer{gap:10px}main{padding-bottom:68px}}
+.history30 .sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.history30 .sides>div,.trial{padding:18px;background:#e6eee7;border-top:3px solid #40776e}
+.history30 .sides>div+div{background:#f2eadd;border-color:#aa7541}
+.history30 .sides h3,.trial h3{margin:0;color:#244b43}
+.history30 .sides p{margin-bottom:0}
+.history30 .jump a{background:#e6eee7;padding:5px 12px;border-radius:4px;text-decoration:none}
+.trial{margin:20px 0 12px;line-height:1.8;font-size:var(--rd-size,18px)}
+.trial :is(.options,.actions,.answers){display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 0;font-size:15px}
+.trial :is(button,a){text-align:left;background:#fffdf7;border-radius:5px;padding:9px 12px}
+.trial button:disabled:not([aria-pressed=true]){opacity:.58;cursor:default}
+.trial button[aria-pressed=true],.trial button:hover:enabled{background:#17564f;color:white}
+.trial :is(.results,.verdict)>div{padding:12px 0;border-bottom:1px solid #b7cfc5}
+.trial strong{display:block;color:#864714;font-size:16px}
+.trial .judgment{margin-top:18px}
+.trial .answers button{width:100%}
+.trial .actions{margin-top:20px}
+@media(max-width:620px){.history30 .sides{grid-template-columns:1fr}.history30 .trial{padding:13px}.history30 nav{display:flex}.history30 .jump{gap:8px}}
+.trial svg{display:block;width:100%;max-width:470px;background:#133536;border-radius:8px;margin:16px auto}
+.trial svg text{fill:#f8f4e7;font:14px system-ui;text-anchor:middle}
+.trial svg text:first-child{text-anchor:start}
