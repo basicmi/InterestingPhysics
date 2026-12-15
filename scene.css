@@ -26,7 +26,7 @@
 #scene button:disabled{opacity:.6}
 #scene button.scene-menu{display:none}
 @media(max-width:1079px){
-  .scene-active #reader-open:not(:focus){display:none}
-  #scene .stamp{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .scene-active #reader-open{display:none}
+  #scene .stamp{letter-spacing:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
   #scene button.scene-menu{display:block;letter-spacing:normal;padding:6px 8px}
 }

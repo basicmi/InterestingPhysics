@@ -448,5 +448,132 @@
     }
     draw();
   }
-  ({'light-clock':clock,bell,redshift,chirp,air,prism,compass,'earth-mass':balance,ether,foil,interference})[root.dataset.scene]();
+  function entropy(){
+    svg.setAttribute('aria-label','气体左右粒子计数和随时间改变的宏观状态熵');
+    let time=0,mode=1,frame=0,seed=1876;
+    const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+    const gas=seq(80,()=>[random()*.46,random(),random()*4-2,random()*5-2.5]);
+    const fold=x=>1-Math.abs(((x%2)+2)%2-1);
+    function state(t){
+      const dots=gas.map(([x,y,u,v],i)=>{
+        const z=t>1&&i<mode*40?2-t:t;
+        return [fold(x+z*u),fold(y+z*v)];
+      });
+      const n=dots.filter(([x])=>x<.5).length;
+      let s=0;
+      for(let j=1;j<=Math.min(n,80-n);j++)s+=Math.log((81-j)/j);
+      return {dots,n,s};
+    }
+    const options=buttons(['不反转','反转一半','全部反转'],i=>{stop();mode=i;time=1;draw()});
+    const [play]=buttons(['播放','散开后','看结局','重置'],i=>{
+      if(i){stop();time=[0,1,2,0][i];draw();return}
+      if(frame){stop();return}
+      if(time>=2)time=0;
+      play.textContent='暂停';
+      let last=performance.now();
+      function tick(now){
+        time=Math.min(2,time+Math.max(0,now-last)/4000);last=now;draw();
+        if(time<2)frame=requestAnimationFrame(tick);else stop();
+      }
+      frame=requestAnimationFrame(tick);
+    });
+    function stop(){cancelAnimationFrame(frame);frame=0;play.textContent='播放'}
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+    const scrub=range('时间 · 在中点按所选方案改变速度方向',200,v=>{stop();time=v/100;draw()});
+    function draw(){
+      select(options,mode);scrub.value=Math.round(100*time);
+      const {dots,n,s}=state(time);
+      let g=label(105,26,'左侧 '+n)+label(310,26,'右侧 '+(80-n))+
+        '<rect x="15" y="38" width="386" height="112" rx="5" fill="none" stroke="#729496"/>'+line(208,38,208,150);
+      dots.forEach(([x,y],i)=>g+=dot(19+378*x,42+104*y,3.3,i<mode*40?amber:mint));
+      g+=label(84,174,'S / kᵦ = '+s.toFixed(1))+label(313,174,'金色 · 反转组');
+      g+=line(18,234,398,234)+line(208,183,208,235)+label(45,255,'初态')+label(208,255,'中点')+label(368,255,'终态');
+      g+=trace(seq(1+Math.floor(time*50),i=>[18+i*3.8,234-.91*state(i/50).s]),mint)+dot(18+190*time,234-.91*s,4,amber);
+      svg.innerHTML=g;
+      const msg=time<1?'观察粒子如何散开。下方曲线偶尔下降，因为只用左右数量计算的熵会涨落。':time<2?'按“看结局”或继续播放。金色粒子会逐一重走来路，绿色粒子继续原有运动。':mode===2?'80 颗粒子全部回到初始位置，计数熵回到零。保持同一初态，只反转一半再试。':'左侧现在有 '+n+' 颗。只让部分粒子沿来路返回，恢复不了整个初态。换成全部反转，再看结局。';
+      if(report.textContent!==msg)report.textContent=msg;
+    }
+    draw();
+  }
+  function tunnel(){
+    svg.setAttribute('aria-label','探针和样品间的真空间隙，以及透射率随距离的对数曲线');
+    let gap=.4,height=5;
+    const preset=buttons(['靠近 0.1 nm','远离 0.1 nm','回到 0.4 nm'],i=>{gap=i===2?.4:Math.max(.1,Math.min(1,gap+(i?1:-1)*.1));draw()});
+    const widths=range('真空间隙 · 0.10 至 1.00 nm',90,v=>{gap=(10+v)/100;draw()});
+    const heights=range('势垒高度 · 3 至 7 eV',40,v=>{height=3+v/10;draw()});
+    function T(d){
+      const k=5.12317*Math.sqrt(height-2);
+      return 1/(1+height**2*Math.sinh(k*d)**2/(8*(height-2)));
+    }
+    function draw(){
+      widths.value=Math.round(100*gap)-10;heights.value=10*height-30;
+      preset[0].disabled=gap<=.10001;preset[1].disabled=gap>=.99999;
+      const x=d=>226+165*(d-.1)/.9,y=d=>48-16*Math.log10(T(d)),tip=188-gap*124;
+      let g=label(91,27,'针尖与样品')+label(303,27,'透射率 · 对数刻度');
+      g+='<path d="M41 41H141L91 '+tip+'Z" fill="#d19a60"/>'+dot(91,tip,5,amber);
+      for(let i=0;i<9;i++)g+=dot(23+i*17,202,8,mint);
+      g+=line(91,tip+6,91,193)+label(131,(tip+196)/2+5,gap.toFixed(2)+' nm');
+      for(let i=0;i<=9;i+=3)g+=line(226,48+16*i,391,48+16*i)+label(199,53+16*i,i?'1e−'+i:'1');
+      g+=trace(seq(91,i=>[x(.1+i/100),y(.1+i/100)]),mint)+dot(x(gap),y(gap),5,amber)+label(233,220,'0.1')+label(375,220,'1 nm');
+      svg.innerHTML=g+label(208,249,'势垒 '+height.toFixed(1)+' eV　 ·　 透射率 '+(100*T(gap)).toPrecision(3)+'%');
+      report.textContent='间隙再增加 0.10 nm，透射率将降到当前的 '+(100*T(gap+.1)/T(gap)).toFixed(1)+'%。把势垒调高，再比较相同的距离变化。经典粒子在这几种设置下都无法越过势垒。';
+    }
+    draw();
+  }
+  // Schwarzschild null orbit, u=m/r. At past infinity u=0, u'=m/b.
+  function photon(){
+    svg.setAttribute('aria-label','史瓦西黑洞附近的光路，内圈为视界，虚线圈为光子球');
+    let m=10,b=65;
+    const presets=buttons(['掠过','绕行','落入'],i=>{m=10;b=[80,52,46][i];draw()});
+    const mass=range('质量参数 m · 5 至 15',100,v=>{m=5+v/10;draw()});
+    const distance=range('入射距离 b · 30 至 90',600,v=>{b=30+v/10;draw()});
+    function draw(){
+      mass.value=Math.round(m*10-50);distance.value=Math.round(b*10-300);
+      select(presets,m===10?[80,52,46].indexOf(b):-1);
+      const h=.002,force=u=>3*u*u-u,pts=[];
+      let u=0,v=m/b,phi=0;
+      for(let i=0;i<16000;i++){
+        const a=force(u),v2=v+h*a/2,a2=force(u+h*v/2);
+        const v3=v+h*a2/2,a3=force(u+h*v2/2),v4=v+h*a3,a4=force(u+h*v3);
+        u+=h*(v+2*v2+2*v3+v4)/6;v+=h*(a+2*a2+2*a3+a4)/6;phi+=h;
+        if(u<=0||u>=.5)break;
+        if(m/u<420)pts.push([(208-m*Math.cos(phi)/u).toFixed(2),(138-m*Math.sin(phi)/u).toFixed(2)]);
+      }
+      const captured=u>=.5,critical=3*Math.sqrt(3)*m;
+      let g=label(208,23,'光从左侧入射 →　 ·　 m = '+m.toFixed(1)+'　 b = '+b.toFixed(1));
+      g+='<defs><clipPath id="ray28"><rect x="8" y="33" width="400" height="198"/></clipPath></defs>';
+      g+=line(12,138-b,400,138-b)+dot(208,138,2*m,'#03090a')+
+        '<circle cx="208" cy="138" r="'+(3*m)+'" fill="none" stroke="#8ed9cd" stroke-dasharray="3 3"/>';
+      g+='<g clip-path="url(#ray28)">'+trace(pts,amber)+'</g>';
+      svg.innerHTML=g+label(208,253,'临界距离 '+critical.toFixed(2)+'　 ·　 '+(captured?'落入视界':'向远方逃逸'));
+      report.textContent=(captured?'光线穿过黑色圆盘的边界，无法再向外传出信号。':'光线最终逃逸，方向累计偏折约 '+Math.round((phi-pi)*180/pi)+'°。')+' 固定 b，慢慢增大质量。靠近临界值时，微小改变就能让光线多绕很远。虚线圈表示光子球。';
+    }
+    draw();
+  }
+  function compact(){
+    svg.setAttribute('aria-label','圆周上的周期波及前五个动量模式对应的静能');
+    let R=1,n=2,limit=3;
+    const modes=buttons(['n = 1','n = 2','n = 3','n = 4','n = 5'],i=>{n=i+1;draw()});
+    const radius=range('卷曲半径 R · 0.25 至 2',35,v=>{R=.25+v*.05;draw()});
+    const energy=range('实验可用能量 · 1 至 8',14,v=>{limit=1+v/2;draw()});
+    function draw(){
+      select(modes,n-1);radius.value=Math.round((R-.25)*20);energy.value=2*limit-2;
+      const r=16+R*29,X=i=>225+38*i,Y=e=>209-8.3*e;
+      let g=label(99,26,'绕圆一周')+label(301,26,'模式静能');
+      g+='<circle cx="98" cy="127" r="'+r+'" stroke="#638886" fill="none"/>';
+      g+=trace(seq(241,i=>{
+        const t=i*pi/120,d=r+8*Math.sin(n*t);
+        return [98+d*Math.cos(t),127+d*Math.sin(t)];
+      }),amber)+dot(98+r,127,4,mint);
+      for(let j=0;j<5;j++){
+        const e=(j+1)/R;
+        g+=line(X(j),209,X(j),Y(e),j===n-1?amber:muted,9)+label(X(j),228,j+1);
+      }
+      g+=trace([[201,Y(limit)],[398,Y(limit)]],mint,'5 3')+label(98,226,'R = '+R.toFixed(2));
+      svg.innerHTML=g+label(208,254,'可用能量 '+limit.toFixed(1)+'　 ·　 所选静能 '+(n/R).toFixed(2));
+      report.textContent='假设模型 · 第 '+n+' 阶波恰好绕完 '+n+' 个周期。静能按 n/R 增长，'+(n/R<=limit?'没有超过绿色虚线。':'超过绿色虚线，现有能量不够。')+' 试着缩小半径。看不到新粒子，可能只是能量还不够，单凭这一点不能断定有额外维度。';
+    }
+    draw();
+  }
+  ({demon:entropy,'matter-wave':tunnel,mercury:photon,unification:compact,'light-clock':clock,bell,redshift,chirp,air,prism,compass,'earth-mass':balance,ether,foil,interference})[root.dataset.scene]();
 })();
