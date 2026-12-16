@@ -249,3 +249,12 @@ body .paths.archive-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 #reader-index .ri-scale{color:#185449;background:#e3ede6;border-radius:5px;font-weight:650;margin:4px 0 9px}
 
 @media(min-width:681px){section:is(#odd,#instruments) .life-list{grid-template-columns:repeat(4,minmax(0,1fr))}:is(#odd,#instruments) .life-list a{padding:12px 6px;gap:5px;font-size:15px}}
+
+#reality .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:9px}
+#reality .paths a{display:block;text-align:left;padding:15px;background:#e7efe9;color:#19483f;font:16px/1.55 system-ui;white-space:normal;height:auto}
+#reality .paths a:hover,#reality .paths a:focus-visible{background:#f4e7d6}
+#reality .paths a b{display:block;font:600 13px/1.6 system-ui;color:#855027;margin-bottom:6px;width:auto}
+.boundary42{background:#f6ecda;border-left:3px solid #af793c;padding:16px 20px;margin-block:28px}
+.boundary42 p{margin:5px 0;font-size:17px}
+#demo[data-case] .inputs31 button[aria-pressed=true]{background:#18534a;color:white}
+#demo[data-case] .inputs31 button{min-height:42px}
