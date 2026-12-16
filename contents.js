@@ -356,6 +356,7 @@
   ["看不见的世界是怎样被发现的", [["01", "observe-grain.html", "原子 · 一滴水里，藏着多高的一座山？"], ["02", "observe-beam.html", "电子 · 玻璃管里的一点绿光，怎么拆开了原子？"], ["03", "observe-foil.html", "原子核 · 一粒反弹是意外，一排数字呢？"], ["04", "observe-sirius.html", "隐形伴星 · 天狼星的脚步为什么时快时慢？"], ["05", "observe-s2.html", "黑洞 · 一颗星拐了个弯，银河系中心藏得住什么？"], ["06", "observe-halo.html", "暗物质 · 星系的边缘为什么没有慢下来？"]]],
   ["十个数量级故事", [["01", "scale-planck.html", "普朗克长度 · 空间也有最小的格子吗？"], ["02", "scale-atom.html", "原子与苹果 · 把苹果放大到地球那么大，原子会有多大？"], ["03", "scale-fall.html", "昆虫落地 · 为什么一只小虫掉下桌沿，常能接着走？"], ["04", "scale-heat.html", "小动物散热 · 同一条毯子，为什么小个子更容易冷？"], ["05", "scale-peak.html", "山的高度 · 为什么地球上没有一百千米高的山？"], ["06", "scale-dense.html", "中子星 · 把太阳塞进一座城市，物质会怎样？"], ["07", "scale-round.html", "行星的形状 · 为什么小行星像土豆，地球却接近球形？"], ["08", "scale-signal.html", "光速与月球 · 和月球上的朋友说话，要等几秒？"], ["09", "scale-sun.html", "恒星点火 · 木星再重一点，就能变成第二个太阳吗？"], ["10", "scale-horizon.html", "可观测宇宙 · 宇宙才约 138 亿岁，为什么能看到更远的地方？"]]],
   ["物理学中的反直觉世界", [["01", "odd-ice.html", "浮冰 · 为什么湖面先结冰，鱼却能在下面过冬？"], ["02", "odd-freeze.html", "热水结冰 · 热水有时先结冰，究竟是哪一步抢了先？"], ["03", "odd-bike.html", "自行车 · 自行车向右倒，为什么先要把车头转向右边？"], ["04", "odd-flight.html", "倒飞的飞机 · 机翼翻过来，升力也一定翻过来吗？"], ["05", "odd-rope.html", "绳上的波 · 波峰跑过整条绳子，线结为什么留在原地？"], ["06", "odd-reverse.html", "时间箭头 · 把每颗粒子的速度都反过来，时间就会倒流吗？"], ["07", "odd-vacuum.html", "真空的力 · 把空气抽光，两块金属板之间还会有力吗？"], ["08", "odd-twins.html", "全同电子 · 两个电子相遇后，哪一个是刚才那个？"]]],
+  ["物理学中最深刻的思想", [["01", "idea-symmetry.html", "对称性 · 把实验推迟到明天，为什么会牵扯到能量守恒？"], ["02", "idea-action.html", "最小作用量 · 光在岸边拐弯之前，怎么知道终点在哪儿？"], ["03", "idea-traffic.html", "涌现 · 车都在往前开，堵车的地方为什么往后跑？"], ["04", "idea-critical.html", "普适性 · 一块磁铁和一瓶流体，怎么会画出同一条曲线？"], ["05", "idea-zoom.html", "重整化 · 每隔一颗磁针就藏起一颗，剩下的还听谁的？"], ["06", "idea-entropy.html", "信息与熵 · 一条偶尔报错的消息，究竟值多少功？"], ["07", "idea-effective.html", "有效理论 · 牛顿没算准水星，为什么还能把飞船送到月球？"]]],
   ["改变世界的错误理论", [["01", "past-fire.html", "燃素说 · 一块金属变重了，究竟是谁进了瓶子？"], ["02", "past-heat.html", "热质说 · 两杯水混合，为什么像在倒一种看不见的液体？"], ["03", "past-wind.html", "光以太 · 没有吹来的以太风，能证明以太不存在吗？"], ["04", "past-venus.html", "托勒密宇宙 · 金星变成小满月，谁的宇宙图出了错？"], ["05", "past-knot.html", "涡旋原子 · 一缕烟打了结，就能成为原子吗？"], ["06", "past-sky.html", "稳恒态宇宙 · 如果宇宙一直这样，天空为什么还留着一炉余温？"], ["07", "past-chaos.html", "拉普拉斯妖与决定论 · 知道全部定律，能预报一百年后的雨吗？"]]],
   ["物理学家的世纪论战", [["01", "dispute-space.html", "牛顿与莱布尼茨 · 把宇宙往东挪一米，谁能发现？"], ["02", "dispute-box.html", "爱因斯坦与玻尔 · 把光关在箱子里称重，能难倒玻尔吗？"], ["03", "dispute-grain.html", "玻尔兹曼与奥斯特瓦尔德 · 看不见的原子，怎样让怀疑者改口？"], ["04", "dispute-duration.html", "爱因斯坦与柏格森 · 把旋律切成一秒一格，时间还剩下什么？"], ["05", "dispute-horizon.html", "霍金与萨斯坎德 · 霍金交出百科全书，黑洞就交出了秘密吗？"], ["06", "dispute-mind.html", "彭罗斯与计算主义者 · 能看出机器的盲点，就能证明人心超越机器吗？"]]],
   ["宇宙参数实验室", [["01", "world-orbit.html", "多一个空间维度，地球还能绕太阳转吗？"], ["02", "world-light.html", "光速只有每秒三十米，冲线成绩该听哪只表的？"], ["03", "world-atom.html", "电子重十倍，一杯水会缩小多少？"], ["04", "world-wave.html", "把普朗克常数调大，能看见尘埃穿过双缝吗？"], ["05", "world-star.html", "引力强一百万倍，恒星还能亮多久？"], ["06", "world-arrow.html", "宇宙倒带时，你还记得刚才发生过什么吗？"]]],
@@ -727,7 +728,7 @@
     if(window.physicsText||loading)return;
     loading=true;
     const script=document.createElement('script');
-    script.src=new URL('search-data.js?v=46',url);
+    script.src=new URL('search-data.js?v=47',url);
     script.onload=()=>{loading=false;filter()};
     script.onerror=()=>{loading=false;hitInfo.textContent='全文索引暂不可用，仍可搜章名'};
     document.head.append(script);
@@ -1095,6 +1096,11 @@
   if(toolbar&&oddRoutes[page]){
     const [dest,title]=oddRoutes[page];
     toolbar.after(node('div','history-back',`<a href="${url}${dest}">反直觉实验 · ${title} →</a>`));
+  }
+  const ideaRoutes={"math-noether.html": ["idea-symmetry.html", "对称性 · 把实验推迟到明天，为什么会牵扯到能量守恒？"], "stories/prism.html": ["idea-action.html", "最小作用量 · 光在岸边拐弯之前，怎么知道终点在哪儿？"], "past-chaos.html": ["idea-traffic.html", "涌现 · 车都在往前开，堵车的地方为什么往后跑？"], "life-magnet.html": ["idea-critical.html", "普适性 · 一块磁铁和一瓶流体，怎么会画出同一条曲线？"], "front-field.html": ["idea-zoom.html", "重整化 · 每隔一颗磁针就藏起一颗，剩下的还听谁的？"], "mind-demon.html": ["idea-entropy.html", "信息与熵 · 一条偶尔报错的消息，究竟值多少功？"], "stories/mercury.html": ["idea-effective.html", "有效理论 · 牛顿没算准水星，为什么还能把飞船送到月球？"], "reality-erase.html": ["idea-entropy.html", "信息与熵 · 一条偶尔报错的消息，究竟值多少功？"], "reality-symmetry.html": ["idea-critical.html", "普适性 · 一块磁铁和一瓶流体，怎么会画出同一条曲线？"], "past-venus.html": ["idea-effective.html", "有效理论 · 牛顿没算准水星，为什么还能把飞船送到月球？"], "patterns.html": ["idea-symmetry.html", "对称性 · 把实验推迟到明天，为什么会牵扯到能量守恒？"], "past-heat.html": ["idea-entropy.html", "信息与熵 · 一条偶尔报错的消息，究竟值多少功？"]};
+  if(toolbar&&ideaRoutes[page]){
+    const [dest,title]=ideaRoutes[page];
+    toolbar.after(node('div','history-back',`<a href="${url}${dest}">跨章追问 · ${title} →</a>`));
   }
   const frontierRoutes={"eq-gravity-field.html": ["front-cone.html", "相隔一公里的两声雷，哪一声先响？"], "eq-standard.html": ["front-field.html", "真空里量一次电荷，为什么还要问尺子多短？"], "mind-page.html": ["front-holo.html", "剪断量子纠缠，空间也会裂开吗？"], "stories/supernovae.html": ["front-sky.html", "宇宙有多快，为什么量出两个答案？"], "open-dark.html": ["front-xenon.html", "地下的一次闪光，够不够发现暗物质？"], "instrument-cloud.html": ["front-mirror.html", "为什么大爆炸之后还有东西剩下？"], "stories/solar-neutrinos.html": ["front-mass.html", "知道三个人的体重差，能称出最轻的那个吗？"]};
   if(toolbar&&frontierRoutes[page]){

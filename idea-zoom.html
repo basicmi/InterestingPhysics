@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每隔一颗磁针就藏起一颗，剩下的还听谁的？ · 物理学中最深刻的思想</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=47"><script defer src="ideas.js"></script><script defer src="contents.js?v=47"></script></head>
+<body><header><a href="./">◎　宇宙是怎样被读懂的</a><a href="book.html">全书目录</a></header>
+<main class="equations"><nav><a href="book.html#ideas">物理学中最深刻的思想</a><span>05 / 07</span></nav>
+<article><small>跨章专题　 /　重整化</small><h1>每隔一颗磁针就藏起一颗，剩下的还听谁的？</h1>
+<p>把一长排小磁针放在桌上，每颗只能朝上或朝下，邻居倾向于同向。现在拍张照片，拿纸遮住所有偶数位置。两颗看得见的针之间明明隔着一颗看不见的针。如果只研究照片里的奇数位置，能不能假装它们彼此直接打交道？</p>
+<h2>先别急着把中间那颗删掉</h2><p>取连续三颗。若左右两颗都朝上，中间那颗也朝上，就同时满足两边的愿望；若它朝下，两边都不满意。若左右两颗本来就相反，中间那颗无论怎样选，总有一边满意。要知道哪一种端点组合更常出现，必须把中间两种可能按热平衡权重加起来。</p>
+<p>设相互作用能标与热能之比为 K＝J/(kᵦT)。同向一对贡献的统计权重是 exp(K)，反向则是 exp(−K)。于是两个端点同向的总权重是 exp(2K)＋exp(−2K)，反向的总权重是 2。若换一条更稀疏的链，让它的相邻权重比等于原来这两个数的比，端点就会保留相同的相对概率。</p>
+<section class="lab31" id="demo" data-case="zoom"><small>动手检验　 /　教学模型</small><h3>把一段链缩成两个端点</h3><p>调节初始 K，再选择隔点消去的轮数。第一排标出原来的位置，第二排是保留的位置。金线跨过的原始间距每轮翻倍。下方给出相隔这段距离的两针同向概率。</p>
+
+<svg aria-hidden="true" viewBox="0 0 340 216"></svg><div class="inputs31"></div><div class="answer31" role="status"></div><button class="reset32">实验复位</button></section><h2>规则没换，数字在跑</h2><p>解出新的耦合，得到 K′＝½ ln cosh(2K)。还有一种更好算的写法，令 u＝tanh K，每做一轮 u 就变成 u²。在任何有限正温度和有限 J 下，u 小于 1。反复平方，两个远处端点的关联终究会小下去，哪怕最初几乎每一对邻居都愿意朝同一个方向。</p>
+<p>这解释了一个看似反常的事实。无限长的一维短程伊辛链在有限正温度没有自发磁化。很冷时，一张不够长的照片却会骗过你，因为它可能只拍到了朝向一致的一小段。</p>
+<h2>从这张桌子走到粒子物理</h2><p>卡丹诺夫把成块的自旋当作新变量，威尔逊把这种改变观察尺度、追踪参数变化的思想发展成理解临界现象的工具。不同材料在反复改变尺度后，可能走向同一个不动点附近。上一章那两个临界指数为何一致，在这里才有了解释的方向。量子场论里，换一个探测尺度再问电荷有多大，也是在追踪描述怎样随尺度改变。</p>
+<section class="boundary42"><small>模型边界与追问</small><p>这是一维、零外场、最近邻伊辛链的精确消元。真正的相互作用并没有因相机后退而变弱。更高维时，消元常会生出新的耦合，不能指望永远只改一个数字。</p>
+</section>
+<h2>接着读与核对原文</h2><footer><a href="front-field.html">真空里的电荷</a><a href="https://archive.math.arizona.edu/tgk/541_f24/notes/chap3.pdf">亚利桑那大学 · 一维伊辛模型 ↗</a><a href="https://www.nobelprize.org/uploads/2018/06/wilson-lecture-2.pdf">威尔逊 · 多种长度尺度 ↗</a></footer></article>
+<nav><a href="book.html#ideas">← 本编目录</a><a href="idea-entropy.html">下一篇 · 信息与熵 →</a></nav></main></body></html>
