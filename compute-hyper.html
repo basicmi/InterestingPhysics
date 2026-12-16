@@ -1,9 +1,11 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>每一步只用上一步一半的时间，能算完无穷步吗？ · 物理学与计算的边界</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=48"><script defer src="computing.js"></script><script defer src="contents.js?v=48"></script></head>
+<title>每一步只用上一步一半的时间，能算完无穷步吗？ · 物理学与计算的边界</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=56"><script defer src="computing.js"></script><script defer src="contents.js?v=56"></script></head>
 <body><header><a href="./">◎　宇宙是怎样被读懂的</a><a href="book.html">全书目录</a></header>
 <main class="equations"><nav><a href="book.html#computing">物理学与计算的边界</a><span>06 / 07</span></nav>
 <article><small>计算的物理学　 /　超计算与停机问题</small><h1>每一步只用上一步一半的时间，能算完无穷步吗？</h1>
 <p>请一台机器在第一秒完成第一步，接下来半秒完成第二步，再用四分之一秒完成第三步。把这些时间加起来，永远不会超过两秒。墙上的钟走到第二秒时，你能不能让机器报告一件普通计算机永远也弄不清的事情？</p>
+<details class="plain-example"><summary>时间加起来有限，机器就造得出来吗？</summary><div>半秒、四分之一秒、八分之一秒加下去不超过一秒。可每一步都要求机器再快一倍，哪里能停下加速？</div></details>
+
 <h2>给停机问题接一盏灯</h2><p>从一段任意程序和它的输入出发，模拟它的一步，再模拟下一步。灯起初熄灭，一旦程序停机就点亮，并且永不熄灭。若真有一部能按上述日程执行无穷步、又能在第二秒可靠保留并读出极限状态的机器，它仿佛就能判断这段程序会不会停机。</p>
 <p>图灵证明的是，不存在一套普通算法，能对每个程序及输入都在有限步骤内给出正确的停机判断。上面的设想悄悄换掉了“有限步骤”。争论由此从逻辑移到了物理。我们究竟准许这台装置调用哪些资源？</p>
 <section class="lab31" id="demo" data-case="hyper"><small>动手检验　 /　教学模型</small><h3>给加速机器一份有限预算</h3><p>第 n 步的时长为 2 的 1−n 次方秒。假定每一步都要走到可完全区分的量子态，并在这一步内按固定哈密顿量演化。调节步数和可用的平均超额能量。</p>

@@ -393,7 +393,7 @@
   const search=panel.querySelector('input');
   const sections=groups.map(([title,items],i)=>{
     const el=document.createElement('details');
-    const number=items.length===8&&i>=17?'八篇':items.length===10&&i>=17?'十篇':i>=17?'六篇':i===16?'十篇':i===15?'十卷':i===14?'六篇':i===13?'七篇':i===12?'导览':i===11?'五问':i===10?'五次':i===9?'八台':i===8?'专题':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
+    const number=i>=17?items.length+'篇':i===16?'十篇':i===15?'十卷':i===14?'六篇':i===13?'七篇':i===12?'导览':i===11?'五问':i===10?'五次':i===9?'八台':i===8?'专题':i===7?'六篇':'第'+'一二三四五六七'[i]+'编';
     el.innerHTML=`<summary><span>${number}</span>${title}</summary>`;
     for(const [n,path,name] of items){
       const a=document.createElement('a');
@@ -512,7 +512,1113 @@
   ]
 };
   Object.assign(archive,{"stories/ether.html": ["media/archive/Michelson_morley_experiment_1887.webp", "1887 · 迈克耳孙与莫雷的干涉仪", "找出互相垂直的两条光路。旋转整台仪器，原来顺着假想以太风的光路就会转到侧面。", "凯斯西储大学 · 网页版已缩放转码", "美国公有领域", "https://commons.wikimedia.org/wiki/File:Michelson_morley_experiment_1887.jpg"], "stories/afterglow.html": ["media/archive/Holmdel_Horn_Antenna.webp", "2012 年摄 · 霍姆德尔喇叭天线", "开口接收天空信号，另一端连接接收机。要认出宇宙余辉，还得扣掉天线自身和大气的贡献。", "Erik Dunham · 网页版已缩放转码", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Holmdel_Horn_Antenna.jpg"], "stories/chirp.html": ["media/archive/LIGO_Hanford_aerial_05.webp", "2008 · 汉福德引力波观测站", "从建筑群向外追踪两条垂直的长臂。干涉仪比较两条光路的相对长度变化。", "LIGO Laboratory · 网页版已缩放转码", "美国公有领域", "https://commons.wikimedia.org/wiki/File:LIGO_Hanford_aerial_05.jpg"], "math-dirac.html": ["media/archive/PositronDiscovery.webp", "1932 · 正电子的云室径迹", "水平暗带是铅板。比较粒子穿过它前后的弯曲程度，再判断哪一侧是出射方向。", "Carl D. Anderson · 网页版已缩放转码", "美国公有领域", "https://commons.wikimedia.org/wiki/File:PositronDiscovery.jpg"], "math-noether.html": ["media/archive/Noether.webp", "埃米·诺特", "她从引力理论里的守恒问题出发，找到了连续对称性和守恒律之间的联系。", "摄影者不详 · 美国数学协会档案 · 网页版已缩放转码", "公有领域", "https://commons.wikimedia.org/wiki/File:Noether.jpg"], "stories/unification.html": ["media/archive/Apjlab0ec7f3_EHT-image-of-M87-black-hole.webp", "2019 年公布 · M87 星系中心的黑洞", "上图整合观测，下排比较不同日期的重建。亮环来自黑洞周围的辐射，不能把它读成视界本身在发光。", "事件视界望远镜合作组 · 网页版已缩放转码", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Apjlab0ec7f3_EHT-image-of-M87-black-hole.jpg"]});
-  const glossary=[["椭圆", "Ellipse", "到两个焦点的距离之和固定的平面曲线。行星轨道近似椭圆，太阳在其中一个焦点。"], ["轨道", "Orbit", "天体相对选定参考系运动时画出的路径。"], ["木卫一", "Io", "木星的四颗伽利略卫星中最靠近木星的一颗。进出木星阴影的时刻可用于研究光的传播。"], ["卫星", "Satellite", "绕行星等天体运行的天然或人造物体。"], ["光速", "Speed of light", "真空中的光速 c 固定为每秒 299,792,458 米。介质中的光传播速度可以不同。"], ["扭秤", "Torsion balance", "把微弱的力矩转成悬丝的扭转角，借此测量很小的力。"], ["密度", "Density", "单位体积内的质量。若讨论粒子数密度，则数的是单位体积内的粒子数。"], ["近日点", "Perihelion", "天体绕太阳运行时，轨道上离太阳最近的点。"], ["进动", "Precession", "轨道或转轴的方向随时间逐渐转动的现象。"], ["压强", "Pressure", "单位面积上垂直于表面的力。帕斯卡等于牛顿每平方米。"], ["大气压", "Atmospheric pressure", "空气施加在物体表面上的压强，随海拔与天气变化。"], ["真空", "Vacuum", "物质极稀少的空间。实验中的真空仍可能残留少量气体。"], ["体积", "Volume", "物体或气体所占的三维空间大小。"], ["热机", "Heat engine", "在循环中吸收热量并把其中一部分转化成机械功的装置。"], ["热源", "Heat reservoir", "可向系统供热或从中吸热的环境。理想热库在交换热量时温度不变。"], ["机械功", "Mechanical work", "力沿位移传递的能量。恒力沿运动方向做的功等于力乘位移。"], ["温升", "Temperature rise", "物体温度的增加量。相同能量输入下，热容量大的物体温升更小。"], ["熵", "Entropy", "描述宏观状态的物理量。等概率时，玻尔兹曼熵随可实现该状态的微观状态数的对数增加。"], ["布朗运动", "Brownian motion", "悬浮微粒受到周围分子不均匀碰撞而出现的无规则运动。"], ["扩散", "Diffusion", "微观随机运动导致物质分布逐渐展宽的过程。"], ["棱镜", "Prism", "具有不平行折射面的透明光学元件，可使不同波长的光偏向不同方向。"], ["折射", "Refraction", "波在介质交界处因传播速度不同而改变方向的现象，垂直入射时方向可以不变。"], ["干涉", "Interference", "波或概率幅相加产生增强与减弱的现象，取决于相对相位。"], ["相位", "Phase", "标记周期性变化进行到哪一步的量。一整轮对应 360°。"], ["电流", "Electric current", "电荷通过某个截面的速率，单位是安培。"], ["磁场", "Magnetic field", "描述磁相互作用的场。它可以改变运动电荷的方向，也可以对磁矩施加力矩。"], ["电磁波", "Electromagnetic wave", "变化的电场与磁场共同传播形成的波。可见光和无线电波都是例子。"], ["驻波", "Standing wave", "空间中振幅分布固定的波动图样，常由两列反向传播的波叠加形成。"], ["以太", "Luminiferous ether", "历史上为解释光的传播而假设的介质。现代电磁理论无需这种介质。"], ["黑体", "Blackbody", "能吸收全部入射辐射的理想物体。热平衡时它发出的辐射谱只由温度决定。"], ["光子", "Photon", "电磁场的能量量子，单个光子的能量等于普朗克常量乘频率。"], ["频率", "Frequency", "每秒发生的周期数，单位是赫兹。"], ["衍射", "Diffraction", "波通过孔隙或遇到障碍后扩展、叠加产生的空间图样。"], ["波长", "Wavelength", "波在空间中完成一次周期变化所对应的距离。"], ["散射", "Scattering", "入射粒子或波与物质相互作用后改变传播方向或能量的过程。"], ["原子核", "Atomic nucleus", "原子中心的致密部分，带正电，集中了原子绝大部分质量。"], ["夸克", "Quark", "组成质子、中子等强子的基本粒子。日常条件下无法把单个夸克分离出来。"], ["超导", "Superconductivity", "材料在一定条件下出现零直流电阻、迈斯纳效应等特性的量子相态。"], ["磁通", "Magnetic flux", "磁场垂直分量在一个面上的积分。改变磁场方向或面积都能改变它。"], ["自旋", "Spin", "量子粒子的内禀角动量。不能把它简单当成小球绕轴自转。"], ["磁矩", "Magnetic moment", "描述物体在磁场中取向和相互作用强弱的矢量。"], ["贝尔不等式", "Bell inequality", "在局域因果性、设置独立等假设下，多组测量结果的统计关联必须遵守的限制。"], ["纠缠", "Entanglement", "复合量子系统的状态无法写成各部分独立状态的概率混合。"], ["隐变量", "Hidden variable", "某些理论为补充量子态描述而引入的额外变量。"], ["光谱", "Spectrum", "光的强度随波长或频率的分布，其中的谱线可以携带物质成分信息。"], ["电离", "Ionization", "原子或分子失去或获得电子，变成离子的过程。"], ["造父变星", "Cepheid variable", "亮度周期性变化的一类脉动恒星。经校准后可从周期推断光度。"], ["光度", "Luminosity", "天体每单位时间向外辐射的总能量，与观测者的距离无关。"], ["简并压", "Degeneracy pressure", "费米子受泡利不相容原理约束而产生的压力，在低温下仍可存在。"], ["白矮星", "White dwarf", "许多恒星演化后留下的致密星体，主要依靠电子简并压抵抗引力。"], ["脉冲星", "Pulsar", "自转使辐射束周期性扫过我们视线的中子星。"], ["中子星", "Neutron star", "主要由极致密核物质组成的恒星遗迹，典型半径约十多千米。"], ["引力波", "Gravitational wave", "以光速传播的时空扰动，能使自由物体间的相对距离出现微小变化。"], ["中微子", "Neutrino", "电中性、质量极小的基本粒子，极少与普通物质发生相互作用。"], ["宇宙射线", "Cosmic ray", "从太空到达地球的高能粒子，主要包括质子和其他原子核。"], ["红移", "Redshift", "观测波长比发射波长更长。红移量 z 是波长增加值与原发射波长之比。"], ["暗物质", "Dark matter", "由引力效应推断的一类物质，尚未确定其微观身份。"], ["微波背景", "Cosmic microwave background", "早期宇宙变得透明后留下的热辐射，随宇宙膨胀红移至今天的微波波段。"], ["超新星", "Supernova", "恒星演化中某些剧烈爆发事件。经过校准的 Ia 型超新星可用于测距。"], ["暗能量", "Dark energy", "在标准宇宙学框架下解释宇宙加速膨胀的成分，其物理本质仍待研究。"], ["黑洞", "Black hole", "具有事件视界的时空区域。从视界内出发的光无法逃到遥远外界。"], ["量子引力", "Quantum gravity", "研究引力与时空量子性质的理论方向，仍缺少经实验确立的完整理论。"], ["弦理论", "String theory", "以一维弦的量子态描述粒子的候选理论框架，作为自然界的统一描述尚未得到实验证实。"], ["守恒", "Conservation", "在指定系统和条件下，某个物理量的总值不随时间改变。"], ["对称性", "Symmetry", "对系统施加某种变换后，所讨论的规律或性质保持不变。"], ["傅里叶", "Joseph Fourier", "法国数学家和物理学家。他在热传导研究中系统运用三角级数来表示温度分布。"], ["热力学第二定律", "Second law of thermodynamics", "孤立系统的宏观熵不会自发降低。局部变得有序时，还要计入环境中的变化。"], ["比特", "Bit", "信息量的基本单位。两个等可能的结果中，知道实际发生了哪一个就获得一比特信息。"], ["阿伏伽德罗常数", "Avogadro constant", "一摩尔指定粒子所对应的粒子数除以一摩尔，数值为 6.02214076 × 10²³ mol⁻¹。"], ["角动量", "Angular momentum", "描述相对某个参考点的转动状态的量。若关于该点的合外力矩为零，角动量守恒。"], ["广义相对论", "General relativity", "爱因斯坦提出的引力理论。物质与能量影响时空几何，几何又影响物质与光的运动。"], ["量子力学", "Quantum mechanics", "用量子态和测量规则预测物理结果及其概率的理论，能够解释原子光谱与干涉等现象。"]];
+  const glossary=[
+  [
+    "椭圆",
+    "Ellipse",
+    "到两个焦点的距离之和固定的平面曲线。行星轨道近似椭圆，太阳在其中一个焦点。"
+  ],
+  [
+    "轨道",
+    "Orbit",
+    "天体相对选定参考系运动时画出的路径。"
+  ],
+  [
+    "木卫一",
+    "Io",
+    "木星的四颗伽利略卫星中最靠近木星的一颗。进出木星阴影的时刻可用于研究光的传播。"
+  ],
+  [
+    "卫星",
+    "Satellite",
+    "绕行星等天体运行的天然或人造物体。"
+  ],
+  [
+    "光速",
+    "Speed of light",
+    "真空中的光速 c 固定为每秒 299,792,458 米。介质中的光传播速度可以不同。"
+  ],
+  [
+    "扭秤",
+    "Torsion balance",
+    "把微弱的力矩转成悬丝的扭转角，借此测量很小的力。"
+  ],
+  [
+    "密度",
+    "Density",
+    "单位体积内的质量。若讨论粒子数密度，则数的是单位体积内的粒子数。"
+  ],
+  [
+    "近日点",
+    "Perihelion",
+    "天体绕太阳运行时，轨道上离太阳最近的点。"
+  ],
+  [
+    "进动",
+    "Precession",
+    "轨道或转轴的方向随时间逐渐转动的现象。"
+  ],
+  [
+    "压强",
+    "Pressure",
+    "单位面积上垂直于表面的力。帕斯卡等于牛顿每平方米。"
+  ],
+  [
+    "大气压",
+    "Atmospheric pressure",
+    "空气施加在物体表面上的压强，随海拔与天气变化。"
+  ],
+  [
+    "真空",
+    "Vacuum",
+    "物质极稀少的空间。实验中的真空仍可能残留少量气体。"
+  ],
+  [
+    "体积",
+    "Volume",
+    "物体或气体所占的三维空间大小。"
+  ],
+  [
+    "热机",
+    "Heat engine",
+    "在循环中吸收热量并把其中一部分转化成机械功的装置。"
+  ],
+  [
+    "热源",
+    "Heat reservoir",
+    "可向系统供热或从中吸热的环境。理想热库在交换热量时温度不变。"
+  ],
+  [
+    "机械功",
+    "Mechanical work",
+    "力沿位移传递的能量。恒力沿运动方向做的功等于力乘位移。"
+  ],
+  [
+    "温升",
+    "Temperature rise",
+    "物体温度的增加量。相同能量输入下，热容量大的物体温升更小。"
+  ],
+  [
+    "熵",
+    "Entropy",
+    "描述宏观状态的物理量。等概率时，玻尔兹曼熵随可实现该状态的微观状态数的对数增加。"
+  ],
+  [
+    "布朗运动",
+    "Brownian motion",
+    "悬浮微粒受到周围分子不均匀碰撞而出现的无规则运动。"
+  ],
+  [
+    "扩散",
+    "Diffusion",
+    "微观随机运动导致物质分布逐渐展宽的过程。"
+  ],
+  [
+    "棱镜",
+    "Prism",
+    "具有不平行折射面的透明光学元件，可使不同波长的光偏向不同方向。"
+  ],
+  [
+    "折射",
+    "Refraction",
+    "波在介质交界处因传播速度不同而改变方向的现象，垂直入射时方向可以不变。"
+  ],
+  [
+    "干涉",
+    "Interference",
+    "波或概率幅相加产生增强与减弱的现象，取决于相对相位。"
+  ],
+  [
+    "相位",
+    "Phase",
+    "标记周期性变化进行到哪一步的量。一整轮对应 360°。"
+  ],
+  [
+    "电流",
+    "Electric current",
+    "电荷通过某个截面的速率，单位是安培。"
+  ],
+  [
+    "磁场",
+    "Magnetic field",
+    "描述磁相互作用的场。它可以改变运动电荷的方向，也可以对磁矩施加力矩。"
+  ],
+  [
+    "电磁波",
+    "Electromagnetic wave",
+    "变化的电场与磁场共同传播形成的波。可见光和无线电波都是例子。"
+  ],
+  [
+    "驻波",
+    "Standing wave",
+    "空间中振幅分布固定的波动图样，常由两列反向传播的波叠加形成。"
+  ],
+  [
+    "以太",
+    "Luminiferous ether",
+    "历史上为解释光的传播而假设的介质。现代电磁理论无需这种介质。"
+  ],
+  [
+    "黑体",
+    "Blackbody",
+    "能吸收全部入射辐射的理想物体。热平衡时它发出的辐射谱只由温度决定。"
+  ],
+  [
+    "光子",
+    "Photon",
+    "电磁场的能量量子，单个光子的能量等于普朗克常量乘频率。"
+  ],
+  [
+    "频率",
+    "Frequency",
+    "每秒发生的周期数，单位是赫兹。"
+  ],
+  [
+    "衍射",
+    "Diffraction",
+    "波通过孔隙或遇到障碍后扩展、叠加产生的空间图样。"
+  ],
+  [
+    "波长",
+    "Wavelength",
+    "波在空间中完成一次周期变化所对应的距离。"
+  ],
+  [
+    "散射",
+    "Scattering",
+    "入射粒子或波与物质相互作用后改变传播方向或能量的过程。"
+  ],
+  [
+    "原子核",
+    "Atomic nucleus",
+    "原子中心的致密部分，带正电，集中了原子绝大部分质量。"
+  ],
+  [
+    "夸克",
+    "Quark",
+    "组成质子、中子等强子的基本粒子。日常条件下无法把单个夸克分离出来。"
+  ],
+  [
+    "超导",
+    "Superconductivity",
+    "材料在一定条件下出现零直流电阻、迈斯纳效应等特性的量子相态。"
+  ],
+  [
+    "磁通",
+    "Magnetic flux",
+    "磁场垂直分量在一个面上的积分。改变磁场方向或面积都能改变它。"
+  ],
+  [
+    "自旋",
+    "Spin",
+    "量子粒子的内禀角动量。不能把它简单当成小球绕轴自转。"
+  ],
+  [
+    "磁矩",
+    "Magnetic moment",
+    "描述物体在磁场中取向和相互作用强弱的矢量。"
+  ],
+  [
+    "贝尔不等式",
+    "Bell inequality",
+    "在局域因果性、设置独立等假设下，多组测量结果的统计关联必须遵守的限制。"
+  ],
+  [
+    "纠缠",
+    "Entanglement",
+    "复合量子系统的状态无法写成各部分独立状态的概率混合。"
+  ],
+  [
+    "隐变量",
+    "Hidden variable",
+    "某些理论为补充量子态描述而引入的额外变量。"
+  ],
+  [
+    "光谱",
+    "Spectrum",
+    "光的强度随波长或频率的分布，其中的谱线可以携带物质成分信息。"
+  ],
+  [
+    "电离",
+    "Ionization",
+    "原子或分子失去或获得电子，变成离子的过程。"
+  ],
+  [
+    "造父变星",
+    "Cepheid variable",
+    "亮度周期性变化的一类脉动恒星。经校准后可从周期推断光度。"
+  ],
+  [
+    "光度",
+    "Luminosity",
+    "天体每单位时间向外辐射的总能量，与观测者的距离无关。"
+  ],
+  [
+    "简并压",
+    "Degeneracy pressure",
+    "费米子受泡利不相容原理约束而产生的压力，在低温下仍可存在。"
+  ],
+  [
+    "白矮星",
+    "White dwarf",
+    "许多恒星演化后留下的致密星体，主要依靠电子简并压抵抗引力。"
+  ],
+  [
+    "脉冲星",
+    "Pulsar",
+    "自转使辐射束周期性扫过我们视线的中子星。"
+  ],
+  [
+    "中子星",
+    "Neutron star",
+    "主要由极致密核物质组成的恒星遗迹，典型半径约十多千米。"
+  ],
+  [
+    "引力波",
+    "Gravitational wave",
+    "以光速传播的时空扰动，能使自由物体间的相对距离出现微小变化。"
+  ],
+  [
+    "中微子",
+    "Neutrino",
+    "电中性、质量极小的基本粒子，极少与普通物质发生相互作用。"
+  ],
+  [
+    "宇宙射线",
+    "Cosmic ray",
+    "从太空到达地球的高能粒子，主要包括质子和其他原子核。"
+  ],
+  [
+    "红移",
+    "Redshift",
+    "观测波长比发射波长更长。红移量 z 是波长增加值与原发射波长之比。"
+  ],
+  [
+    "暗物质",
+    "Dark matter",
+    "由引力效应推断的一类物质，尚未确定其微观身份。"
+  ],
+  [
+    "微波背景",
+    "Cosmic microwave background",
+    "早期宇宙变得透明后留下的热辐射，随宇宙膨胀红移至今天的微波波段。"
+  ],
+  [
+    "超新星",
+    "Supernova",
+    "恒星演化中某些剧烈爆发事件。经过校准的 Ia 型超新星可用于测距。"
+  ],
+  [
+    "暗能量",
+    "Dark energy",
+    "在标准宇宙学框架下解释宇宙加速膨胀的成分，其物理本质仍待研究。"
+  ],
+  [
+    "黑洞",
+    "Black hole",
+    "具有事件视界的时空区域。从视界内出发的光无法逃到遥远外界。"
+  ],
+  [
+    "量子引力",
+    "Quantum gravity",
+    "研究引力与时空量子性质的理论方向，仍缺少经实验确立的完整理论。"
+  ],
+  [
+    "弦理论",
+    "String theory",
+    "以一维弦的量子态描述粒子的候选理论框架，作为自然界的统一描述尚未得到实验证实。"
+  ],
+  [
+    "守恒",
+    "Conservation",
+    "在指定系统和条件下，某个物理量的总值不随时间改变。"
+  ],
+  [
+    "对称性",
+    "Symmetry",
+    "对系统施加某种变换后，所讨论的规律或性质保持不变。"
+  ],
+  [
+    "傅里叶",
+    "Joseph Fourier",
+    "法国数学家和物理学家。他在热传导研究中系统运用三角级数来表示温度分布。"
+  ],
+  [
+    "热力学第二定律",
+    "Second law of thermodynamics",
+    "孤立系统的宏观熵不会自发降低。局部变得有序时，还要计入环境中的变化。"
+  ],
+  [
+    "比特",
+    "Bit",
+    "信息量的基本单位。两个等可能的结果中，知道实际发生了哪一个就获得一比特信息。"
+  ],
+  [
+    "阿伏伽德罗常数",
+    "Avogadro constant",
+    "一摩尔指定粒子所对应的粒子数除以一摩尔，数值为 6.02214076 × 10²³ mol⁻¹。"
+  ],
+  [
+    "角动量",
+    "Angular momentum",
+    "描述相对某个参考点的转动状态的量。若关于该点的合外力矩为零，角动量守恒。"
+  ],
+  [
+    "广义相对论",
+    "General relativity",
+    "爱因斯坦提出的引力理论。物质与能量影响时空几何，几何又影响物质与光的运动。"
+  ],
+  [
+    "量子力学",
+    "Quantum mechanics",
+    "用量子态和测量规则预测物理结果及其概率的理论，能够解释原子光谱与干涉等现象。"
+  ],
+  [
+    "参考系",
+    "reference frame",
+    "用谁的尺和钟标记位置与时刻。乘客相对座位静止，相对站台却在移动。"
+  ],
+  [
+    "惯性系",
+    "inertial frame",
+    "在这种参考系里，不受合力的物体会静止或沿直线匀速运动。刹车的车厢就不符合这一点。"
+  ],
+  [
+    "加速度",
+    "acceleration",
+    "速度每秒怎样变。车速表读数不变，转弯时方向在变，也有加速度。"
+  ],
+  [
+    "动量",
+    "momentum",
+    "衡量运动物体能在碰撞中传递多少运动，有方向。低速时等于质量乘速度。"
+  ],
+  [
+    "动能",
+    "kinetic energy",
+    "物体因运动具有的能量。低速下，同一辆车车速加倍，动能变为四倍。"
+  ],
+  [
+    "势能",
+    "potential energy",
+    "由各部分相对位置决定的能量。抬高重物后，重物和地球这个系统多了引力势能。"
+  ],
+  [
+    "功率",
+    "power",
+    "每秒转移多少能量。灯泡消耗 10 瓦，表示每秒用掉 10 焦耳电能。"
+  ],
+  [
+    "数量级",
+    "order of magnitude",
+    "粗看一个数接近 10 的几次方。相差三个数量级，约差一千倍。"
+  ],
+  [
+    "量纲",
+    "dimension",
+    "一个量由长度、时间等基本量怎样组合成。速度用米每秒或千米每小时，量纲都是长度除以时间。"
+  ],
+  [
+    "无量纲",
+    "dimensionless",
+    "单位能完全约掉。例如路程与轮子周长之比就是圈数。"
+  ],
+  [
+    "角分",
+    "arcminute",
+    "把一度分成 60 份，其中一份就是一角分。满月看起来约有 30 角分宽。"
+  ],
+  [
+    "角秒",
+    "arcsecond",
+    "一角分的六十分之一。约等于在两百米外看一毫米宽的东西所张的角。"
+  ],
+  [
+    "平方反比",
+    "inverse square",
+    "距离变成两倍，效果只剩四分之一。想想同样的光摊在四倍大的球面上。"
+  ],
+  [
+    "周期",
+    "period",
+    "重复一次要花的时间。秒针走一圈的周期是 60 秒。"
+  ],
+  [
+    "振幅",
+    "amplitude",
+    "衡量起伏有多大。弹簧上下振动时，从中间位置到最高点的距离就是振幅。"
+  ],
+  [
+    "叠加原理",
+    "superposition principle",
+    "在线性系统里，可把各自引起的变化相加。水面上升一厘米和下降一厘米在相遇处可以抵消。"
+  ],
+  [
+    "偏振",
+    "polarization",
+    "光的电场朝哪些方向振动。旋转偏光镜时某些反光会暗下去。"
+  ],
+  [
+    "光程",
+    "optical path length",
+    "用真空中的距离表示光积累的相位。在均匀玻璃里，等于路程乘折射率。"
+  ],
+  [
+    "折射率",
+    "refractive index",
+    "真空光速除以光波波峰在材料中的速度。值为 1.5 时，波峰速度约为真空中的三分之二。"
+  ],
+  [
+    "干涉仪",
+    "interferometer",
+    "把波分开、再合起来的装置。路程有微小改变，明暗条纹就可能移动。"
+  ],
+  [
+    "分辨率",
+    "resolution",
+    "分清相邻细节的能力。能发现一个亮点，未必能看清它其实是两颗星。"
+  ],
+  [
+    "电场",
+    "electric field",
+    "在某处放一个很小的正电荷，它每单位电荷受到的电力，包括大小和方向。"
+  ],
+  [
+    "电荷",
+    "electric charge",
+    "决定物体怎样参与电磁作用的量。正负两种电荷可以相互抵消，电子带负电。"
+  ],
+  [
+    "磁畴",
+    "magnetic domain",
+    "磁性材料中许多微小磁矩朝向大致一致的小区。不同小区的效果可能互相抵消。"
+  ],
+  [
+    "磁通量",
+    "magnetic flux",
+    "衡量穿过一个面的磁场。把线圈转到与均匀磁场平行，穿过圈面的磁通量就为零。"
+  ],
+  [
+    "热力学",
+    "thermodynamics",
+    "从温度、压强、热和功等整体读数研究能量怎样转移，无需逐个跟踪分子。"
+  ],
+  [
+    "内能",
+    "internal energy",
+    "物体内部各部分运动和相互作用等带来的能量。整杯水随火车向前跑的动能另算。"
+  ],
+  [
+    "微观状态",
+    "microstate",
+    "把内部细节也列出来的一种安排。两枚硬币一正一反，可以是正反，也可以是反正。"
+  ],
+  [
+    "涨落",
+    "fluctuation",
+    "读数围绕平均值的起伏。即使平均每秒收到十颗光子，每秒也未必恰好收到十颗。"
+  ],
+  [
+    "相变",
+    "phase transition",
+    "许多粒子的整体行为随条件改变而发生质变。水结冰时，分子排列出现了长程秩序。"
+  ],
+  [
+    "临界点",
+    "critical point",
+    "性质发生关键变化的条件。例如液体和气体的差别在液气临界点消失。"
+  ],
+  [
+    "混沌",
+    "chaos",
+    "规则确定，接近的起点却可能很快走向不同结果。初始读数有限的精度会限制预报时间。"
+  ],
+  [
+    "涌现",
+    "emergence",
+    "许多个体相互作用才显出的整体规律。堵车会向后传，单辆车却一直向前开。"
+  ],
+  [
+    "噪声",
+    "noise",
+    "混在目标信号里的无关变化。同一段天线杂音，换个研究问题也可能成为信号。"
+  ],
+  [
+    "校准",
+    "calibration",
+    "拿已知的标准和仪器比较，弄清读数对应的实际量。比如先用标准砝码检查秤。"
+  ],
+  [
+    "误差",
+    "measurement error",
+    "测量值与真值的差。重复测量能减轻随机起伏，却未必能发现整把尺都刻短了。"
+  ],
+  [
+    "不确定度",
+    "uncertainty",
+    "说明测量结果能精确到什么程度。比较两个读数的差别时，也要看各自可能波动多大。"
+  ],
+  [
+    "残差",
+    "residual",
+    "实测值减去模型预报值。预报 10，实测 12，残差就是 2。"
+  ],
+  [
+    "相关性",
+    "correlation",
+    "知道一个量能帮助猜另一个量。两只钟一起变快，也可能是它们同时受温度影响。"
+  ],
+  [
+    "期望值",
+    "expectation value",
+    "按每种结果出现的概率加权平均。公平骰子的期望点数是 3.5，单次却掷不出这个数。"
+  ],
+  [
+    "指数衰减",
+    "exponential decay",
+    "每过同样长的时间，剩下同样的比例。例如每分钟减半，80 就依次变成 40、20、10。"
+  ],
+  [
+    "对数",
+    "logarithm",
+    "问底数要乘方到多少才得到目标数。10 的三次方是 1000，所以 1000 的常用对数是 3。"
+  ],
+  [
+    "梯度",
+    "gradient",
+    "一个量往哪边增大最快、每走一米增大多少。地图上的陡坡就是高度梯度大的地方。"
+  ],
+  [
+    "微分方程",
+    "differential equation",
+    "把一个量和它的变化快慢联系起来的等式。例如水温每分钟降多少，取决于它比室温高多少。"
+  ],
+  [
+    "边界条件",
+    "boundary condition",
+    "事先说明系统边缘受什么限制。细绳两端钉死，就要求两端的位移始终为零。"
+  ],
+  [
+    "初始条件",
+    "initial conditions",
+    "计算开始时已知的情况。只知道球在哪里还不够，通常还要知道它往哪儿、以多快的速度运动。"
+  ],
+  [
+    "自由度",
+    "degree of freedom",
+    "描述系统时可以独立改变的量有几个。珠子沿固定铁丝滑动，一个位置数就够了。"
+  ],
+  [
+    "作用量",
+    "action",
+    "给整段运动轨迹算的数。普通力学里，把每一小段的动能减势能，乘这段时长，再全部相加。"
+  ],
+  [
+    "拉格朗日量",
+    "Lagrangian",
+    "用来写运动规律的量。常见力学问题里取动能减势能，场论还要描述各处的场怎样相互影响。"
+  ],
+  [
+    "狭义相对论",
+    "special relativity",
+    "研究匀速直线运动的观察者怎样比较时空读数。他们测得相同的真空光速，却可能不同意两件事是否同时。"
+  ],
+  [
+    "时空",
+    "spacetime",
+    "把地点和时刻合起来描述事件。只给车站名或只给发车时间，都找不到那次发车。"
+  ],
+  [
+    "固有时",
+    "proper time",
+    "钟沿自己的旅程实际走过的时间。两只钟再次相遇，直接比较各自累积的读数即可。"
+  ],
+  [
+    "光锥",
+    "light cone",
+    "在时空图上，从一点发出的光划出信号能到达的边界。倒过来画，也能看出哪些事可能影响这一点。"
+  ],
+  [
+    "类空",
+    "spacelike",
+    "两件事相距太远，连光都来不及从一处赶到另一处。不同运动状态的人可能给出相反的先后次序。"
+  ],
+  [
+    "曲率",
+    "curvature",
+    "几何偏离平直的程度。在球面上沿大圆围出三角形，三个角加起来会超过 180 度。"
+  ],
+  [
+    "测地线",
+    "geodesic",
+    "在弯曲几何中尽可能直的路。地球表面沿赤道前进就是一例。"
+  ],
+  [
+    "等效原理",
+    "equivalence principle",
+    "在足够小的自由落体实验室里，物体会像在远离引力源的太空中一样漂浮。大范围仍能看出引力差异。"
+  ],
+  [
+    "事件视界",
+    "event horizon",
+    "黑洞周围的一道因果边界。越过它以后，即便向外发光，信号也到不了遥远的外界。"
+  ],
+  [
+    "施瓦西半径",
+    "Schwarzschild radius",
+    "不旋转、不带电黑洞的视界半径。质量翻倍，这个半径也翻倍。"
+  ],
+  [
+    "奇点",
+    "singularity",
+    "广义相对论里常指某些自由落体或光的路径走到有限参数值就无法再延伸。公式里除以零本身还不能判定。"
+  ],
+  [
+    "潮汐力",
+    "tidal force",
+    "物体不同部位受到的引力有差别，因而被拉长或压扁。月球对地球近侧和远侧的拉力就不同。"
+  ],
+  [
+    "引力透镜",
+    "gravitational lensing",
+    "前景物体的引力改变光路，使背景星系的像变形、变亮，甚至出现多份。"
+  ],
+  [
+    "多普勒效应",
+    "Doppler effect",
+    "波源和接收者相对运动会改变收到的频率。救护车驶过后，听到的音调会降低。"
+  ],
+  [
+    "光年",
+    "light-year",
+    "光在真空中一年走过的距离，约九万四千六百亿千米。"
+  ],
+  [
+    "秒差距",
+    "parsec",
+    "从这个距离看，地球绕太阳的轨道半径垂直于视线时约占一角秒。约合 3.26 光年。"
+  ],
+  [
+    "视差",
+    "parallax",
+    "换个位置看，近物相对远景挪动的角度。轮流闭一只眼看手指就能观察到。"
+  ],
+  [
+    "吸收线",
+    "absorption line",
+    "某些颜色的光更容易被沿途物质吸收，在光谱相应位置留下暗线。"
+  ],
+  [
+    "核聚变",
+    "nuclear fusion",
+    "较轻的原子核结合成较重的核。太阳里氢变成氦的过程能释放能量。"
+  ],
+  [
+    "哈勃常数",
+    "Hubble constant",
+    "描述今天宇宙膨胀速率的数。在较近的大尺度上，星系距离加倍，平均退行速度也约加倍。"
+  ],
+  [
+    "宇宙学常数",
+    "cosmological constant",
+    "引力方程中一个固定的项。它可等效为一种宇宙膨胀时能量密度仍不变的成分。"
+  ],
+  [
+    "尺度因子",
+    "scale factor",
+    "标记宇宙整体伸展程度的比例尺。它翻倍时，随膨胀漂移的两点之间的距离也翻倍。"
+  ],
+  [
+    "暴胀",
+    "cosmic inflation",
+    "早期宇宙曾极快地加速膨胀的假说。它能解释相距很远的天区为何温度相近，具体机制仍待检验。"
+  ],
+  [
+    "量子场论",
+    "quantum field theory · QFT",
+    "把量子规律用到遍布空间的场上。场可以多出或少掉一份激发，因此也能描述粒子的产生和消失。"
+  ],
+  [
+    "量子场",
+    "quantum field",
+    "遵守量子规律的场。电磁场吸收或放出一份特定频率的能量时，就涉及一个光子。"
+  ],
+  [
+    "量子态",
+    "quantum state",
+    "用来预测各种测量结果及其概率的数学描述。即使已知量子态，也可能猜不中下一次测量。"
+  ],
+  [
+    "波函数",
+    "wave function",
+    "描述量子态的一种方式。在位置表示下，把它的模平方在一小段上累加，就得到在那里找到粒子的概率。"
+  ],
+  [
+    "概率幅",
+    "probability amplitude",
+    "带有大小和相位的数，能像箭头一样相加。无法区分的路径要先加这些数，再取模平方求概率。"
+  ],
+  [
+    "叠加态",
+    "superposition",
+    "几种可能性按一定相位合在同一个量子态中。重新合并路径时，结果可能因相位而增强或抵消。"
+  ],
+  [
+    "退相干",
+    "decoherence",
+    "环境也留下了路径线索，使只观察系统的人越来越难看到干涉。它还没有回答为何只看见某个结果。"
+  ],
+  [
+    "隧穿",
+    "tunneling",
+    "按经典力学能量不够翻过的障碍，在量子实验里仍可能在另一侧发现粒子。障碍越厚，通常越难穿过。"
+  ],
+  [
+    "能级",
+    "energy level",
+    "系统允许测到的某个能量值。原子从高能级降到低能级时，可以把差额交给一个光子。"
+  ],
+  [
+    "跃迁",
+    "transition",
+    "系统从一个状态换到另一个状态，例如原子吸收光后进入较高能级。"
+  ],
+  [
+    "基态",
+    "ground state",
+    "给定条件下能量最低的量子态。能量已经最低，某些测量结果仍然会有起伏。"
+  ],
+  [
+    "激发态",
+    "excited state",
+    "能量高于基态的状态，例如吸收了能量的原子。返回低能级时可能发光。"
+  ],
+  [
+    "算符",
+    "operator",
+    "作用在状态上的数学操作。代表测量时，它的特殊取值告诉我们可能读到哪些数。"
+  ],
+  [
+    "本征值",
+    "eigenvalue",
+    "一个操作只把某个非零向量乘上一个数，这个数就是本征值。量子测量可能给出的离散读数就是例子。"
+  ],
+  [
+    "对易",
+    "commute",
+    "先做甲再做乙，与交换次序的结果相同。先加一再翻倍与先翻倍再加一就不对易。"
+  ],
+  [
+    "局域性",
+    "locality",
+    "影响只能通过附近逐步传递。在贝尔实验里要具体问，给定共同原因后，本地结果还依赖远处的什么？"
+  ],
+  [
+    "局域模型",
+    "local model",
+    "贝尔实验中，两端可以共享过去的资料，各自根据本地设置作答，无需得知对方刚选了什么。"
+  ],
+  [
+    "不确定性原理",
+    "uncertainty principle",
+    "同样制备许多粒子，位置分布压得越窄，动量分布就必须足够宽。换更精密的尺也绕不开。"
+  ],
+  [
+    "泡利不相容原理",
+    "Pauli exclusion principle",
+    "两个电子不能占据完全相同的单粒子量子态。同一原子轨道能住两个电子，因为自旋状态可不同。"
+  ],
+  [
+    "费米子",
+    "fermion",
+    "遵守泡利不相容原理的一类粒子，包括电子和夸克。把许多电子挤在一起会迫使它们占用更多状态。"
+  ],
+  [
+    "玻色子",
+    "boson",
+    "允许许多同类粒子处于同一量子态的一类粒子。激光中许多光子就占据同一模式。"
+  ],
+  [
+    "正电子",
+    "positron",
+    "电子的反粒子，质量相同，电荷大小相同、符号相反。"
+  ],
+  [
+    "反物质",
+    "antimatter",
+    "由反粒子组成的物质。反氢原子由反质子和正电子组成。"
+  ],
+  [
+    "湮灭",
+    "annihilation",
+    "粒子与反粒子相遇后转化成别的粒子。例如电子和正电子可以转化为两个光子，能量仍有去处。"
+  ],
+  [
+    "衰变",
+    "decay",
+    "不稳定的粒子或原子核自发转化成别的粒子。能预测一大群的变化比例，却难指定某一颗的时刻。"
+  ],
+  [
+    "质子",
+    "proton",
+    "带一个单位正电荷的粒子。氢最常见的原子核就是一颗质子。"
+  ],
+  [
+    "中子",
+    "neutron",
+    "原子核中不带净电荷的粒子。它和质子质量接近，内部也有夸克。"
+  ],
+  [
+    "强相互作用",
+    "strong interaction",
+    "把夸克束缚成质子和中子等粒子的作用。它的剩余效果还把质子和中子结合在原子核内。"
+  ],
+  [
+    "弱相互作用",
+    "weak interaction",
+    "能改变粒子种类的一种基本作用。自由中子变为质子、电子和反中微子就靠它。"
+  ],
+  [
+    "胶子",
+    "gluon",
+    "在夸克之间传递强相互作用的粒子。胶子之间也能直接发生强相互作用。"
+  ],
+  [
+    "强子",
+    "hadron",
+    "由夸克和胶子等组成的粒子，质子、中子都是例子。"
+  ],
+  [
+    "重子",
+    "baryon",
+    "普通重子中，夸克数减去反夸克数等于三。质子和中子就属于这一类。"
+  ],
+  [
+    "轻子",
+    "lepton",
+    "不参加强相互作用的一类基本粒子。电子和中微子都是轻子。"
+  ],
+  [
+    "标准模型",
+    "Standard Model",
+    "描述已知基本粒子以及电磁、弱、强三种作用的理论框架。它还没有把引力纳入其中。"
+  ],
+  [
+    "希格斯场",
+    "Higgs field",
+    "即使在真空中平均值也不为零的场。电子等基本粒子与它的相互作用和自身质量有关。"
+  ],
+  [
+    "希格斯粒子",
+    "Higgs boson",
+    "希格斯场的一份激发。它很快衰变，实验者从留下的其他粒子反推它的质量。"
+  ],
+  [
+    "电弱理论",
+    "electroweak theory",
+    "把电磁和弱相互作用写进同一个框架，曾预言中微子撞到物质后仍以中微子离开的过程。"
+  ],
+  [
+    "大统一理论",
+    "grand unified theory",
+    "尝试把强、弱和电磁作用归到同一套规则下的一类猜想。多数方案还不包括引力。"
+  ],
+  [
+    "规范场",
+    "gauge field",
+    "允许各地独立选取某些数学约定时，用来比较相邻地点状态的场。电磁势是一个例子。"
+  ],
+  [
+    "耦合",
+    "coupling",
+    "两个系统彼此影响的联系。两只摆用弹簧连起来，一只摆就能把能量交给另一只。"
+  ],
+  [
+    "耦合常数",
+    "coupling constant",
+    "描述相互作用强弱的参数。量子场论中，换一个探测尺度，测得的有效强度也可能改变。"
+  ],
+  [
+    "精细结构常数",
+    "fine-structure constant · α",
+    "衡量电磁作用强弱、不带单位的数。低能下约为 1/137，能影响原子谱线间的细小间距。"
+  ],
+  [
+    "重整化",
+    "renormalization",
+    "先用一些实测量固定理论参数，改变计算所能分辨的尺度时相应调整参数，再检验对其他读数的预测。"
+  ],
+  [
+    "有效理论",
+    "effective theory",
+    "在指定尺度和精度内保留重要影响的理论。算水波时可以先用密度和流速，不逐个追踪分子。"
+  ],
+  [
+    "量子电动力学",
+    "quantum electrodynamics · QED",
+    "描述光和带电粒子如何相互作用的量子理论，可用来计算氢原子能级的细微差别。"
+  ],
+  [
+    "量子色动力学",
+    "quantum chromodynamics · QCD",
+    "描述夸克和胶子之间强相互作用的理论。“色”是区分相互作用性质的标签，眼睛看不到。"
+  ],
+  [
+    "虚粒子",
+    "virtual particle",
+    "某些近似计算中用来表示中间过程的记号。实验末端不能像接收一颗飞来的光子那样直接接收它。"
+  ],
+  [
+    "真空涨落",
+    "vacuum fluctuations",
+    "即使场处在最低能量状态，重复测量某些量仍会得到分散的读数。"
+  ],
+  [
+    "卡西米尔力",
+    "Casimir force",
+    "由电磁涨落和材料响应等产生的物体间作用力。两块相距很近的平板是典型例子。"
+  ],
+  [
+    "自发对称性破缺",
+    "spontaneous symmetry breaking",
+    "规律同等对待多个方向，系统实际却选定一个。竖直细杆受压向某一侧弯曲就是直观类比。"
+  ],
+  [
+    "宇称",
+    "parity",
+    "把三个空间坐标同时反号的变换所关联的性质。结合旋转，可以用镜子里的实验来理解。"
+  ],
+  [
+    "普朗克常数",
+    "Planck constant · h",
+    "把光的频率换成单个光子能量的比例常数。频率加倍，每个光子的能量也加倍。ℏ 等于 h 除以 2π。"
+  ],
+  [
+    "普朗克长度",
+    "Planck length",
+    "用光速、引力常数和约化普朗克常数组合出的长度，约 1.6 × 10⁻³⁵ 米。还没有实验证明它是最小刻度。"
+  ],
+  [
+    "圈量子引力",
+    "loop quantum gravity",
+    "尝试把几何本身量子化的研究方案。某些面积有分立的可能读数，这一预测仍待实验检验。"
+  ],
+  [
+    "因果集",
+    "causal set",
+    "用一批分立事件和哪些事件能影响哪些事件来描述时空的模型。事件之间未必都能排出先后。"
+  ],
+  [
+    "全息对偶",
+    "holographic duality",
+    "在某些理论中，有引力的空间内部与少一维的边界理论能描述同一套物理。能否直接用于我们的宇宙仍是问题。"
+  ],
+  [
+    "霍金辐射",
+    "Hawking radiation",
+    "量子场在黑洞时空中的理论预言。远方会收到近似热辐射，孤立黑洞因而逐渐失去质量。"
+  ],
+  [
+    "轴子",
+    "axion",
+    "为解释强相互作用中某种对称性为何保持得如此好而提出的假想粒子，也是暗物质候选者。"
+  ],
+  [
+    "量子比特",
+    "qubit",
+    "量子信息的基本单位。按指定方式读出得到 0 或 1，换一种测法还能看出相位的影响。"
+  ],
+  [
+    "量子纠错",
+    "quantum error correction",
+    "把一个量子态的资料分散到多个系统里，让一部分出错时仍有机会恢复原态。"
+  ],
+  [
+    "停机问题",
+    "halting problem",
+    "给出任意程序和输入，能否总在有限时间内判断它最终会不会停？没有适用于全部情况的通用算法。"
+  ],
+  [
+    "可逆计算",
+    "reversible computation",
+    "根据输出能唯一找回输入的计算。把 0 和 1 都改成 0 就丢了原来的信息。"
+  ],
+  [
+    "像素",
+    "pixel",
+    "一张数字图像中单独记录颜色或明暗的最小图格。把照片放大到能看见小方块，就能看出一格格的排列。"
+  ],
+  [
+    "动力系统",
+    "dynamical system",
+    "给一个初始状态，再指定它怎样随时间更新。钟摆的角度和速度就能构成这样的状态。"
+  ],
+  [
+    "肌电信号",
+    "electromyogram · EMG",
+    "肌肉活动伴随的电变化。用电极记录它，可以给动作开始的时刻做标记。"
+  ],
+  [
+    "准备电位",
+    "readiness potential",
+    "把多次自主动作前的脑电记录对齐并平均后，常见的一段缓慢变化。它的起点未必就是一次决定的时刻。"
+  ],
+  [
+    "参数",
+    "parameter",
+    "模型里用来指定具体条件的数。同一个降温公式，换个保温杯，表示散热快慢的参数就得换。"
+  ],
+  [
+    "极限",
+    "limit",
+    "不断继续某个过程时，结果可以任意接近的目标值。0.9、0.99、0.999 这样写下去，极限是 1。"
+  ],
+  [
+    "对照",
+    "control comparison",
+    "有意让两次实验只在关心的条件上不同，帮助判断读数为何变化。比如给同一台仪器轮流接通和断开信号源。"
+  ],
+  [
+    "公理",
+    "axiom",
+    "一套推理选定的出发点。在这套推理里先接受它，其他结论再由它和推理规则导出。"
+  ],
+  [
+    "焦距",
+    "focal length",
+    "平行于主轴的光经过会聚薄透镜后聚到一点。从透镜中心到这一点的距离就是焦距。"
+  ],
+  [
+    "物距",
+    "object distance",
+    "在薄透镜实验中，物体到透镜中心沿主轴方向的距离。把书移近放大镜，物距就减小。"
+  ],
+  [
+    "实像",
+    "real image",
+    "光线实际会聚形成的像。放一张白纸在那里就能接住它。"
+  ],
+  [
+    "虚像",
+    "virtual image",
+    "光线的反向延长线会合形成的像。人能看见镜中的脸，却无法在镜后用纸接住这张脸。"
+  ],
+  [
+    "纠缠熵",
+    "entanglement entropy",
+    "当整体处在纯态时，只看其中一部分会因纠缠而缺少多少信息，可以用这个量表示。"
+  ],
+  [
+    "纯态",
+    "pure state",
+    "可以用一个量子态向量完整描述的状态。即使制备完全一样，某些测量仍有多种可能结果。"
+  ],
+  [
+    "模拟读数",
+    "simulated reading",
+    "根据给定的模型和条件算出的仪器示例值。它可以帮助练习判断，不能当作历史实验的原始记录。"
+  ]
+];
   const links=[...list.querySelectorAll('details a')];
   const relative=a=>a.pathname.slice(url.pathname.length);
   const page=current?relative(current):'';
@@ -630,9 +1736,19 @@
     if(row)card.append(routeLinks(row));
     return card;
   }
-  dictionary.onclick=()=>{
-    const box=node('div','rp-gloss','<h2>中英文术语</h2><input type="search" placeholder="输入中文或英文" aria-label="检索术语">');
-    const cards=glossary.map(t=>termCard(t));
+  const pageText=document.querySelector('main')?.textContent||'';
+  const localTerms=glossary.filter(([name])=>pageText.includes(name))
+    .sort((a,b)=>pageText.indexOf(a[0])-pageText.indexOf(b[0]));
+  function openTerms(local){
+    const box=node('div','rp-gloss','<h2></h2><input type="search" placeholder="输入中文、英文或缩写" aria-label="检索术语">');
+    const terms=local?localTerms:glossary;
+    box.querySelector('h2').textContent=(local?'本页术语':'全书术语')+' · '+terms.length;
+    if(current){
+      const flip=node('button','rp-launch',local?'看全书术语':'只看本页');
+      flip.type='button';flip.onclick=()=>openTerms(!local);
+      box.append(flip,node('p','','正文里带虚线的词，点一下就能查看释义。'));
+    }
+    const cards=terms.map(t=>termCard(t));
     const miss=node('p','','没有匹配的词条');miss.hidden=true;
     box.append(...cards,miss);show(box);
     const input=box.querySelector('input');
@@ -640,20 +1756,28 @@
       cards.forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(input.value.trim().toLowerCase()));
       miss.hidden=cards.some(c=>!c.hidden);
     };
-  };
+  }
+  dictionary.onclick=()=>openTerms(false);
   if(current){
     const tip=node('div','rp-tip');document.body.append(tip);tip.hidden=true;
-    const used=new Set(), words=[...glossary].sort((a,b)=>b[0].length-a[0].length);
+    const visibleTerms=new Set(),foldedTerms=new Set(), words=[...glossary].sort((a,b)=>b[0].length-a[0].length);
     const pattern=new RegExp(words.map(w=>w[0]).join('|'),'g');
-    for(const p of document.querySelectorAll('main article p,main .standfirst')){
-      if(p.closest('.chapter-bench,.story-lab,.lab,details,figure')||p.matches('.kicker,[role=status]'))continue;
-      for(const n of [...p.childNodes]){
-        if(n.nodeType!==3)continue;
+    for(const p of document.querySelectorAll('main p,main li,main figcaption,main dd,main .plain-example')){
+      if(p.closest('nav,footer,button,a,label,svg,[aria-live],[role=status],.refs,.kicker,.result'))continue;
+      const walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);
+      const nodes=[];
+      while(walker.nextNode()){
+        const el=walker.currentNode.parentElement;
+        if(!el.closest('a,button,label,summary,select,output,code,math,svg,sup,sub,script,style,[aria-live],[role=status]') && el.closest('p,li,figcaption,dd,.plain-example')===p)nodes.push(walker.currentNode);
+      }
+      const used=p.closest("details")?foldedTerms:visibleTerms;
+      let count=0;
+      for(const n of nodes){
         const frag=document.createDocumentFragment();let offset=0;
         for(const m of n.data.matchAll(pattern)){
           const zh=m[0];
-          if(used.has(zh))continue;
-          used.add(zh);
+          if(used.has(zh)||count>=2)continue;
+          used.add(zh);count++;
           const t=words.find(w=>w[0]===zh);
           const btn=node('button','rp-word',zh);btn.type='button';
           btn.setAttribute('aria-label',zh+' · '+t[1]+'，查看释义');
@@ -661,7 +1785,7 @@
             tip.replaceChildren(termCard(t));tip.hidden=false;
             const r=btn.getBoundingClientRect();
             tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left))+'px';
-            tip.style.top=(r.top>tip.offsetHeight+12?r.top-tip.offsetHeight-6:r.bottom+6)+'px';
+            tip.style.top=Math.max(6,Math.min(innerHeight-tip.offsetHeight-6,r.top>tip.offsetHeight+12?r.top-tip.offsetHeight-6:r.bottom+6))+'px';
           }
           btn.onpointerenter=e=>{if(e.pointerType==='mouse')hover()};
           btn.onfocus=hover;btn.onblur=btn.onpointerleave=()=>tip.hidden=true;
@@ -680,6 +1804,10 @@
     toolbar=node('div','rp-tools','<span></span><button type="button"></button><button type="button"></button>');
     document.querySelector('main h1').after(toolbar);
     const [star,done]=toolbar.querySelectorAll('button');
+    if(localTerms.length){
+      const terms=node('button','','本页术语 · '+localTerms.length);
+      terms.type='button';terms.onclick=()=>openTerms(true);toolbar.append(terms);
+    }
     star.onclick=()=>{const v=read(page);v.star=!v.star;write(page,v);if(onlySaved)filter();else refresh()};
     done.onclick=()=>{const v=read(page);v.done=!v.done;write(page,v);if(onlySaved)filter();else refresh()};
   }
@@ -737,7 +1865,7 @@
     if(window.physicsText||loading)return;
     loading=true;
     const script=document.createElement('script');
-    script.src=new URL('search-data.js?v=55',url);
+    script.src=new URL('search-data.js?v=56',url);
     script.onload=()=>{loading=false;filter()};
     script.onerror=()=>{loading=false;hitInfo.textContent='全文索引暂不可用，仍可搜章名'};
     document.head.append(script);
@@ -791,7 +1919,7 @@
     try{term=decodeURIComponent(location.hash.slice(6)).toLowerCase()}catch{return}
     if(!term)return;
     document.querySelector('.rp-found')?.classList.remove('rp-found');
-    const block=[...document.querySelectorAll('main p,main h2,main h3,main li,main figcaption,main summary,main label,main h1')].find(p=>p.textContent.toLowerCase().includes(term));
+    const block=[...document.querySelectorAll('main .plain-example,main p,main h2,main h3,main li,main figcaption,main summary,main label,main h1')].find(p=>p.textContent.toLowerCase().includes(term));
     if(!block)return;
     if(document.body.dataset.case && block.closest("article"))block.closest("article").hidden=false;
     const details=block.closest('details');if(details)details.open=true;

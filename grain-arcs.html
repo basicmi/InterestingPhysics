@@ -1,11 +1,13 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>两段互不接触的线，怎么会在深处连起来？ · 空间是连续的，还是离散的？</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=54"><script defer src="grain.js"></script><script defer src="contents.js?v=54"></script></head>
+<title>两段互不接触的线，怎么会在深处连起来？ · 空间是连续的，还是离散的？</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=56"><script defer src="grain.js"></script><script defer src="contents.js?v=56"></script></head>
 <body><header><a href="./">◎　宇宙是怎样被读懂的</a><a href="book.html">全书目录</a></header>
 <main class="equations"><nav><a href="book.html#grain">空间是连续的，还是离散的？</a><span>07 / 08</span></nav>
 <article><small>空间是连续的，还是离散的？　 /　纠缠与几何</small><h1>两段互不接触的线，怎么会在深处连起来？</h1>
 <p>在纸边涂两段等长的金线，隔着一小段空白。给你四个端点，请在纸内用两条不相交的弧把它们配成两对。一个办法是各管各，另一种是外面绕一条大弧，里面用小弧跨过空白。哪一种更省？</p>
+<details class="plain-example"><summary>两种连法怎样公平比较？</summary><div>固定四个端点，分别把每种连法的两段长度加起来。总长较小的方案可能随间距改变而换位。</div></details>
+
 <h2>先别拿直尺去量屏幕</h2><p>在普通纸上，比一比半圆的周长就能回答。但我们现在用一张特别的地图。越靠近边缘，同样一厘米的墨迹代表的实际路程越长。为了不让每条弧在边缘都变得无穷长，先在离边缘同样近的地方把它们截断。</p>
-<p>2006 年，Ryu 和 Takayanagi 提出，在一类具有全息对偶的系统里，边界某个区域的纠缠熵可以用内部相应极小曲面的面积表示。最便于画出来的例子中，边界空间只有一维，曲面简化为曲线。在真空对应的双曲几何时间切片上，图中的半圆正是候选测地线。</p>
+<p>先看图的边缘，在那里选一段。只看这一段，会因为它和其余部分的量子纠缠而缺少多少信息？当整体处在纯态时，可以用一个叫纠缠熵的量来衡量。<br><br>2006 年，Ryu 和 Takayanagi 提出，在某些静态全息模型中，可以换个地方做这道题。把边缘的端点往内部连，找符合条件且面积最小的曲面，面积就和纠缠熵成正比。这里边缘只有一维，求面积简化成求线长。图上的半圆是候选路径，长度要按这个弯曲空间自己的尺来量。</p>
 <section class="lab31" id="demo" data-case="arcs"><small>动手检验　 /　全息模型</small><h3>拖开两段金线</h3><p>每段长度取 1，间隔为 d。先分别看两种连法，再让程序自动挑选。青色表示当前展示的候选弧。真正比较的是下方给出的长度差，别用屏幕上的像素数替代它。</p>
 
 <svg aria-hidden="true" viewBox="0 0 340 216"></svg><div class="inputs31"></div><div class="answer31" role="status"></div><button class="reset32">实验复位</button></section><h2>让无穷大的部分互相消掉</h2><p>一条跨度为 L 的弧，去掉共同系数后，长度的主导表达式为 ln(L/ε)，ε 是这个截断尺度。各管各时两条跨度都是 1。内外配对时，跨度是 d 和 2＋d。相减后 ε 消失，内外方案减去分开方案，剩下 ln[d(2＋d)]。</p>

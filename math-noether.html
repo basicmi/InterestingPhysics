@@ -1,7 +1,9 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>诺特与守恒律 · 数学如何预言物理世界</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="mind.css"><link rel="stylesheet" href="math.css"><script defer src="math.js"></script><script defer src="contents.js"></script></head>
+<title>诺特与守恒律 · 数学如何预言物理世界</title><link rel="stylesheet" href="clocks.css"><link rel="stylesheet" href="contents.css?v=56"><link rel="stylesheet" href="mind.css"><link rel="stylesheet" href="math.css"><script defer src="math.js"></script><script defer src="contents.js?v=56"></script></head>
 <body data-math="noether"><header><a href="book.html">← 全书目录</a><span>数学与物理　/　04　诺特与守恒律</span></header><main>
 <small>1918 · 对称性给出的约束</small><h1>滑冰者收回手臂，谁让她转得更快？</h1><p>花样滑冰运动员刚开始旋转时张开双臂。她把双手收向胸前，冰面没有再推她一把，转速却升高了。要是她还握着两只小重物，同时拍下收手前后的画面，你会盯住哪一个量？</p>
+<details class="plain-example"><summary>收手后什么没变？</summary><div>忽略外界扭转，角动量不变。手臂离转轴近了，身体更容易转动，同样的角动量对应更快的转速。</div></details>
+
 <div id="predict" data-correct="0"><strong>先猜一猜</strong><div><button>转速改变，角动量仍可不变</button><button>转得更快，角动量应该更大</button></div><p id="reply" role="status"></p></div>
 <section id="model"><div><svg viewBox="0 0 340 220" role="img" aria-label="从 80 厘米向内收。先忽略外力矩，再给系统一次制动。比较角动量 L 和转动动能 K，看看哪一个需要肌肉做功来解释。"></svg><div id="read" role="status"></div></div>
 <div class="adjust"><small>模型推演</small><div class="formula">L = Iω　　K = L² / (2I)</div><div id="modes"><button>无外力矩</button><button>制动一次</button></div>

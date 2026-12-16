@@ -1,9 +1,11 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>量子计算机找到答案后，为什么还会把它弄丢？ · 物理学与计算的边界</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=48"><script defer src="computing.js"></script><script defer src="contents.js?v=48"></script></head>
+<title>量子计算机找到答案后，为什么还会把它弄丢？ · 物理学与计算的边界</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=56"><script defer src="computing.js"></script><script defer src="contents.js?v=56"></script></head>
 <body><header><a href="./">◎　宇宙是怎样被读懂的</a><a href="book.html">全书目录</a></header>
 <main class="equations"><nav><a href="book.html#computing">物理学与计算的边界</a><span>05 / 07</span></nav>
 <article><small>计算的物理学　 /　量子加速</small><h1>量子计算机找到答案后，为什么还会把它弄丢？</h1>
 <p>桌上放着十六只外表相同的盒子，只有一只装着奖品。你手里有一个能识别正确编号的检查器。普通搜索可以从头查到尾，查过的编号做上记号。若有人告诉你量子计算机能同时装下所有编号，为什么它还需要检查好几轮？</p>
+<details class="plain-example"><summary>为什么找到答案后还会错过？</summary><div>想象指针每次转固定角度。刚对准目标时停下最好，再转几次反倒偏离。量子搜索中改变的是成功概率。</div></details>
+
 <h2>在什么地方做记号</h2><p>把十六个编号制备成均匀叠加态。每个编号的振幅都是 1/4，测量概率等于振幅绝对值的平方，所以每个编号都只有 1/16 的机会被读出。现在让检查器只把正确编号的振幅变成负数。你若立刻测量，成功率一丝也没有提高。负号消失在平方里。</p>
 <p>1996 年，洛夫·格罗弗提出的算法利用了这个暂时读不出的负号。它会计算所有振幅的平均值，再让每一个振幅绕平均值做一次镜像反射。那个刚被翻到负半轴的编号，会一下跃到比大家都高的位置。这里的平均和反射是量子门实现的整体变换，无需逐项读出振幅。</p>
 <section class="lab31" id="demo" data-case="grover"><small>动手检验　 /　教学模型</small><h3>看一轮搜索的两个半步</h3><p>先看均匀叠加，再只做标记，最后做反射。金色柱代表正确编号，绿色柱代表其余各项。横线表示零振幅。调整轮数，看看错过最高点会怎样。</p>

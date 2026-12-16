@@ -1,8 +1,10 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>麦克斯韦方程组 · 改变世界的十个方程</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css"><script defer src="equations.js"></script><script defer src="contents.js"></script></head>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>麦克斯韦方程组 · 改变世界的十个方程</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=56"><script defer src="equations.js"></script><script defer src="contents.js?v=56"></script></head>
 <body><header><a href="./">◎　宇宙是怎样被读懂的</a><a href="book.html">全书目录</a></header>
 <main class="equations" data-equation="maxwell"><nav><a href="book.html#equations">改变世界的十个方程</a><span>04 / 10</span></nav>
 <article><small>1865　 /　麦克斯韦方程组</small><h1>电容器的两块板之间，电流去了哪里？</h1>
-<p>给电容器充电。导线里能测到电流，两块金属板中间却隔着绝缘空隙。现在用一根想象的橡皮筋圈住导线，给圈内蒙上一层薄膜。平放时薄膜被电流穿过，把它鼓到两板之间，穿过薄膜的传导电流又成了零。</p><div class="math32">∇·E = ρ/ε₀<br>∇·B = 0<br>∇×E = −∂B/∂t<br>∇×B = μ₀J + μ₀ε₀ ∂E/∂t</div>
+<p>给电容器充电。导线里能测到电流，两块金属板中间却隔着绝缘空隙。现在用一根想象的橡皮筋圈住导线，给圈内蒙上一层薄膜。平放时薄膜被电流穿过，把它鼓到两板之间，穿过薄膜的传导电流又成了零。</p>
+<details class="plain-example"><summary>导线到了金属板就断了，另一侧怎么办？</summary><div>板上积累的电荷改变了板间电场。计算磁场时，变化的电场也要记进去。</div></details>
+<div class="math32">∇·E = ρ/ε₀<br>∇·B = 0<br>∇×E = −∂B/∂t<br>∇×B = μ₀J + μ₀ε₀ ∂E/∂t</div>
 <p>若只按穿过薄膜的传导电流计算圈边的磁场，同一个圈竟得到两个答案。麦克斯韦的理论给变化的电场也留了位置。充电时板间电场正在增强，恰好补上了这笔差额。这个现代讲法把他当年复杂的场与介质图景压缩成一次一致性检查。</p><h2>读懂符号</h2><p>这是后来整理的真空微观形式。前两行说电荷密度 ρ 是电场 E 的源，磁场 B 没有对应的孤立源。后两行联系场的环流与变化率，J 为电流密度。没有电荷和电流的区域也允许波，波速 c = 1/√(μ₀ε₀)。</p>
 <section class="lab31" id="demo"><h3>同时追踪一列波的电场与磁场</h3><p>两条曲线分别画 E 和 cB 在各自轴上的分量。把传播方向翻转，哪条曲线也必须翻转？</p><div class="plot31"></div><div class="inputs31"></div><div class="answer31" role="status"></div><button class="reset32">恢复初始条件</button></section>
 <h2>拿什么检验？</h2><p>赫兹用振荡电路激发电磁波，在远处寻找感应火花。让波反射回来，空间里出现强弱相间的区域。相邻波节之间只有半个波长。尺子量出的波长与振荡频率相乘，就能同光速比较。光学和电磁学由此共用了一套实验语言。</p><h2>再问一步</h2><p>第二行写着磁场的散度为零。把一根磁铁分开，总得到更小的磁偶极子。自然界有没有孤立磁荷？若找到了，应当怎样改写这四行，才能同时容纳电荷和磁荷？</p>

@@ -1,9 +1,11 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>撕掉一角，里面的消息还在吗？ · 现实的底层结构</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=42"><script defer src="reality.js"></script><script defer src="contents.js?v=43"></script></head>
+<title>撕掉一角，里面的消息还在吗？ · 现实的底层结构</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=56"><script defer src="reality.js"></script><script defer src="contents.js?v=56"></script></head>
 <body><header><a href="./">◎　宇宙是怎样被读懂的</a><a href="book.html">全书目录</a></header>
 <main class="equations"><nav><a href="book.html#reality">现实的底层结构</a><span>03 / 13</span></nav>
 <article><small>现实的底层结构　 /　宇宙与信息</small><h1>撕掉一角，里面的消息还在吗？</h1>
 <p>有一张写着密码的纸条。你想把它分给三个朋友，任意两个人碰头就能读出密码，只有一个人在场时，他连一个数字也猜不准。沿着纸条剪两刀显然办不到。换一种写法呢？</p>
+<details class="plain-example"><summary>拿两份怎么消掉随机数？</summary><div>假设密码是 3，随机数是 2，头两张写 5 和 7。两倍的 5 减 7 得 3。超出范围时按 11 取余。</div></details>
+
 <h2>把消息写在关系里</h2><p>假设密码 s 是 0 到 10 的整数。随机抽一个同样范围的数 r，把 s＋r、s＋2r、s＋3r 分给三个人。发出去之前，每个数都只保留除以 11 的余数。第一位收到 6，可能是 2 加 4，也可能是 10 加 7 再绕过 11。只要 r 均匀随机，每个密码都说得通。</p>
 <p>若第一位和第二位碰头，就拿第一张的两倍减去第二张。随机数恰好被消掉。可要是第一张不见了，第二位和第三位还有办法吗？</p>
 <section class="lab31" id="demo" data-case="code"><small>动手检验　 /　教学模型</small><h3>亲手擦掉两张卡片</h3><p>点卡片切换保留或擦除，再换一组密文。下方逐一检查哪些密码仍和手里的卡片相容。每轮独立抽取密码与掩码。</p>

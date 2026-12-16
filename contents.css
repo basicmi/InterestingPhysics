@@ -301,3 +301,14 @@ body .paths.archive-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ledger .chap51 summary{padding:10px 0;cursor:pointer;color:#18534a}
 .ledger .chap51 a{display:grid;grid-template-columns:5em 1fr;padding:9px 0;border-top:1px solid #d7d8cc}
 .ledger .chap51 b{font-variant-numeric:tabular-nums;color:#884a21}
+
+main button.rp-word.rp-word{all:unset;display:inline;color:inherit;font:inherit;text-decoration:underline dotted #b88a4c;text-underline-offset:.22em;cursor:help}
+main button.rp-word.rp-word:focus-visible{outline:2px solid #ad7840}
+main button.rp-word.rp-word:hover{background:#cfa25226}
+.rp-tip{max-height:calc(100vh - 12px);overflow:hidden}
+.rp-gloss .rp-launch{margin:10px 0}
+main .plain-example{display:block;box-sizing:border-box;max-width:100%;margin:1.2em 0;padding:.7em 1em;border-left:3px solid #a9844e;background:#bda36214;font-size:.96em;line-height:1.85;text-align:left;letter-spacing:normal;color:inherit}
+main .plain-example b{display:block;font-size:.85em;letter-spacing:.08em;color:inherit;opacity:.8}
+
+main details.plain-example>summary{display:list-item;list-style:revert;cursor:pointer;font-size:1em;line-height:1.65;font-weight:600;color:inherit}
+main details.plain-example>div{margin-top:.65em;line-height:1.85}

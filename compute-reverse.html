@@ -1,9 +1,11 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>把计算倒放，能把热也收回来吗？ · 物理学与计算的边界</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=48"><script defer src="computing.js"></script><script defer src="contents.js?v=48"></script></head>
+<title>把计算倒放，能把热也收回来吗？ · 物理学与计算的边界</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=56"><script defer src="computing.js"></script><script defer src="contents.js?v=56"></script></head>
 <body><header><a href="./">◎　宇宙是怎样被读懂的</a><a href="book.html">全书目录</a></header>
 <main class="equations"><nav><a href="book.html#computing">物理学与计算的边界</a><span>04 / 07</span></nav>
 <article><small>计算的物理学　 /　可逆计算</small><h1>把计算倒放，能把热也收回来吗？</h1>
 <p>在纸上算一道乘法。算完以后，你想把草稿擦干净，只留下题目和答案。有没有办法让铅笔沿原来的轨迹退回去，把每一笔都撤掉，却不把答案一同抹掉？</p>
+<details class="plain-example"><summary>翻转和清零有什么差别？</summary><div>看到翻转后是 0，就知道原来是 1。看到清零后是 0，原来两种可能都还在。</div></details>
+
 <h2>一个与门藏起了什么</h2><p>两个输入都是 1，输出才是 1。若只给你输出 0，原来可能是 00、01 或 10。三条来路挤在同一个出口，单凭出口无法倒推。这叫逻辑不可逆。兰道尔提醒人们，若真把未知的区别从存储器里抹掉，账要在环境中结清。</p>
 <p>给与门添一根工作线 w，保留输入 a 和 b。让工作线变成 w XOR (a AND b)，其中 XOR 表示两位不同时才输出 1。若 w 起初是 0，就得到普通与运算的答案。把同一个门再运行一次，工作线又回到原样。今天常用托福里门来表示这个操作。</p>
 <section class="lab31" id="demo" data-case="reverse"><small>动手检验　 /　教学模型</small><h3>先算，再复制，最后反算</h3><p>输入可以自由切换。工作位和输出位从零开始。逐步走完三个步骤，再试着跳过复制。四根线上的颜色表示当前比特值。</p>
