@@ -360,6 +360,7 @@
   ["时间的本质", [["01", "tempo-echo.html", "自旋回波 · 已经消失的信号，怎么会自己回来？"], ["02", "tempo-heat.html", "熵与涨落 · 两块金属贴在一起，热量怎么知道该往哪边走？"], ["03", "tempo-record.html", "记录与记忆 · 为什么相机里只有昨天的照片？"], ["04", "tempo-dawn.html", "宇宙初态 · 早期宇宙那么热，为什么还说它熵很低？"], ["05", "tempo-train.html", "相对同时性 · 两道闪电，谁有资格说它们同时发生？"], ["06", "tempo-pendulum.html", "量子引力的时间难题 · 只剩一只摆，能给整个宇宙报时吗？"], ["07", "tempo-pair.html", "纠缠与关系时间 · 两只停住的表，怎样显出一段旋律？"]]],
   ["因果、自由意志与宇宙的可预测性", [["01", "cause-halt.html", "拉普拉斯妖与停机问题 · 知道每一步的规则，能预知机器终有一天会停吗？"], ["02", "cause-digits.html", "混沌与信息 · 一台从不掷硬币的机器，能吐出一串硬币结果吗？"], ["03", "cause-guess.html", "量子随机性 · 一串各占一半的零和一，谁能提前猜中？"], ["04", "cause-missing.html", "贝尔检验与漏检 · 两台不会通信的机器，怎样赢下百分之百的贝尔游戏？"], ["05", "cause-late.html", "延迟选择与量子擦除 · 第二天才拿到的名单，能改变昨天的照片吗？"], ["06", "cause-switch.html", "量子开关 · 两道工序，能不能连先后次序也一起干涉？"], ["07", "cause-agency.html", "准备电位与自由意志 · 手指还没动，大脑已经替你决定了吗？"]]],
   ["听讲伴读", [["01", "energy-guide.html", "能量从哪里来？ · 19 个问题"]]],
+  ["物理定律为什么是现在这个样子？", [["01", "laws-dimensions.html", "三维空间与一维时间 · 在黑暗里点一盏灯，能数出空间有几维吗？"], ["02", "laws-mirror.html", "对称性与宇称破缺 · 给外星人打电话，怎样告诉他哪边是左？"], ["03", "laws-speed.html", "光速上限与运动学 · 两艘飞船迎面飞来，为什么会有两种接近速度？"], ["04", "laws-alpha.html", "精细结构常数的测量 · 只差十亿分之一，两把尺算不算量出了同一个数？"], ["05", "laws-gravity.html", "引力为什么这么弱 · 一粒尘埃上的几颗电子，能跟整颗地球拔河吗？"], ["06", "laws-lab.html", "宇宙参数实验室 · 把电磁作用调强一倍，还能把原子调回原来大小吗？"], ["07", "laws-measure.html", "精细调节与抽样规则 · 抽中了适合自己的宇宙，能证明还有许多宇宙吗？"], ["08", "laws-rules.html", "规律、解释与可检验性 · 一张行星表，能逼出唯一的自然定律吗？"]]],
   ["空间是连续的，还是离散的？", [["01", "grain-zeno.html", "芝诺与无限分割 · 到家以前，要经过无穷多个路口吗？"], ["02", "grain-planck.html", "普朗克长度与量纲 · 只靠三条常数，能算出宇宙的最小像素吗？"], ["03", "grain-boost.html", "离散结构与洛伦兹对称性 · 如果时空是一张方格纸，谁有资格说它是正方形？"], ["04", "grain-chain.html", "因果集与最长链 · 擦掉时间戳，还能读出哪条路经历得最久吗？"], ["05", "grain-spin.html", "圈量子引力的几何谱 · 如果面积有一格，为什么下一档未必是两格？"], ["06", "grain-surface.html", "黑洞熵与全息界 · 给黑洞加一倍半径，能多存几本书？"], ["07", "grain-arcs.html", "纠缠与几何 · 两段互不接触的线，怎么会在深处连起来？"], ["08", "grain-burst.html", "伽马暴与传播检验 · 一颗迟到的光子，能告诉我们空间有颗粒吗？"]]],
   ["真空究竟是什么？", [["01", "vacuum-noise.html", "真空涨落与压缩光 · 把最后一束光挡住，仪器为什么还有读数？"], ["02", "vacuum-fluid.html", "卡西米尔力的方向 · 两块互相吸引的材料，泡进液体就能互相推开吗？"], ["03", "vacuum-lamb.html", "兰姆位移与虚粒子 · 氢原子里差出来的那一点，真是虚粒子撞出来的吗？"], ["04", "vacuum-unruh.html", "昂鲁效应 · 同一片真空，为什么加速的温度计会热？"], ["05", "vacuum-higgs.html", "场的底值与自相互作用 · 找到了希格斯粒子，为什么还要找两颗一起出现？"], ["06", "vacuum-offset.html", "宇宙学常数问题 · 把能量零点往上挪，宇宙会察觉吗？"], ["07", "vacuum-bubble.html", "假真空与成核 · 真空如果只是暂时稳定，怎样才算逃出了谷底？"]]],
   ["宇宙的能量账", [["01", "cosledger-mirror.html", "多普勒效应与做功 · 一面后退的镜子，能从光里拿走多少能量？"], ["02", "cosledger-tower.html", "引力红移与守恒量 · 光爬上高塔变红了，再让它回来呢？"], ["03", "cosledger-pulse.html", "宇宙时间膨胀 · 远方的超新星，为什么谢幕得格外慢？"], ["04", "cosledger-thermometer.html", "微波背景的降温 · 怎样给一百多亿年前的天空量体温？"], ["05", "cosledger-pressure.html", "压强与局部守恒 · 没有活塞，宇宙里的光在对谁做功？"], ["06", "cosledger-curve.html", "空间曲率与标准尺 · 宇宙真是平的，拿什么尺子量过？"], ["07", "cosledger-fate.html", "几何与宇宙命运 · 三座平直的宇宙，会有同一个结局吗？"]]],
@@ -736,7 +737,7 @@
     if(window.physicsText||loading)return;
     loading=true;
     const script=document.createElement('script');
-    script.src=new URL('search-data.js?v=54',url);
+    script.src=new URL('search-data.js?v=55',url);
     script.onload=()=>{loading=false;filter()};
     script.onerror=()=>{loading=false;hitInfo.textContent='全文索引暂不可用，仍可搜章名'};
     document.head.append(script);
@@ -1139,6 +1140,11 @@
   if(toolbar&&grainRoutes[page]){
     const [dest,title]=grainRoutes[page];
     toolbar.after(node('div','history-back',`<a href="${url}${dest}">时空结构 · ${title} →</a>`));
+  }
+  const lawRoutes={"world-orbit.html": ["laws-dimensions.html", "在黑暗里点一盏灯，能数出空间有几维吗？"], "idea-symmetry.html": ["laws-mirror.html", "给外星人打电话，怎样告诉他哪边是左？"], "world-light.html": ["laws-speed.html", "两艘飞船迎面飞来，为什么会有两种接近速度？"], "reality-alpha.html": ["laws-alpha.html", "只差十亿分之一，两把尺算不算量出了同一个数？"], "scale-round.html": ["laws-gravity.html", "一粒尘埃上的几颗电子，能跟整颗地球拔河吗？"], "world-star.html": ["laws-lab.html", "把电磁作用调强一倍，还能把原子调回原来大小吗？"], "reality-selection.html": ["laws-measure.html", "抽中了适合自己的宇宙，能证明还有许多宇宙吗？"], "try-kepler.html": ["laws-rules.html", "一张行星表，能逼出唯一的自然定律吗？"]};
+  if(toolbar&&lawRoutes[page]){
+    const [dest,title]=lawRoutes[page];
+    toolbar.after(node('div','history-back',`<a href="${url}${dest}">物理定律 · ${title} →</a>`));
   }
   const ideaRoutes={"math-noether.html": ["idea-symmetry.html", "对称性 · 把实验推迟到明天，为什么会牵扯到能量守恒？"], "stories/prism.html": ["idea-action.html", "最小作用量 · 光在岸边拐弯之前，怎么知道终点在哪儿？"], "past-chaos.html": ["idea-traffic.html", "涌现 · 车都在往前开，堵车的地方为什么往后跑？"], "life-magnet.html": ["idea-critical.html", "普适性 · 一块磁铁和一瓶流体，怎么会画出同一条曲线？"], "front-field.html": ["idea-zoom.html", "重整化 · 每隔一颗磁针就藏起一颗，剩下的还听谁的？"], "mind-demon.html": ["idea-entropy.html", "信息与熵 · 一条偶尔报错的消息，究竟值多少功？"], "stories/mercury.html": ["idea-effective.html", "有效理论 · 牛顿没算准水星，为什么还能把飞船送到月球？"], "reality-erase.html": ["idea-entropy.html", "信息与熵 · 一条偶尔报错的消息，究竟值多少功？"], "reality-symmetry.html": ["idea-critical.html", "普适性 · 一块磁铁和一瓶流体，怎么会画出同一条曲线？"], "past-venus.html": ["idea-effective.html", "有效理论 · 牛顿没算准水星，为什么还能把飞船送到月球？"], "patterns.html": ["idea-symmetry.html", "对称性 · 把实验推迟到明天，为什么会牵扯到能量守恒？"], "past-heat.html": ["idea-entropy.html", "信息与熵 · 一条偶尔报错的消息，究竟值多少功？"]};
   if(toolbar&&ideaRoutes[page]){
