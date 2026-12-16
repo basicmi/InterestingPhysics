@@ -250,10 +250,10 @@ body .paths.archive-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 @media(min-width:681px){section:is(#odd,#instruments) .life-list{grid-template-columns:repeat(4,minmax(0,1fr))}:is(#odd,#instruments) .life-list a{padding:12px 6px;gap:5px;font-size:15px}}
 
-:is(#reality,#worlds,#disputes,#past,#ideas,#computing,#temporality,#causality) .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:9px}
-:is(#reality,#worlds,#disputes,#past,#ideas,#computing,#temporality,#causality) .paths a{display:block;text-align:left;padding:15px;background:#e7efe9;color:#19483f;font:16px/1.55 system-ui;white-space:normal;height:auto}
-:is(#reality,#worlds,#disputes,#past,#ideas,#computing,#temporality,#causality) .paths a:hover,:is(#reality,#worlds,#disputes,#past,#ideas,#computing,#temporality,#causality) .paths a:focus-visible{background:#f4e7d6}
-:is(#reality,#worlds,#disputes,#past,#ideas,#computing,#temporality,#causality) .paths a b{display:block;font:600 13px/1.6 system-ui;color:#855027;margin-bottom:6px;width:auto}
+:is(#reality,#worlds,#disputes,#past,#ideas,#computing,#temporality,#causality,#emergence,#energyguide) .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:9px}
+:is(#reality,#worlds,#disputes,#past,#ideas,#computing,#temporality,#causality,#emergence,#energyguide) .paths a{display:block;text-align:left;padding:15px;background:#e7efe9;color:#19483f;font:16px/1.55 system-ui;white-space:normal;height:auto}
+:is(#reality,#worlds,#disputes,#past,#ideas,#computing,#temporality,#causality,#emergence,#energyguide) .paths a:hover,:is(#reality,#worlds,#disputes,#past,#ideas,#computing,#temporality,#causality,#emergence,#energyguide) .paths a:focus-visible{background:#f4e7d6}
+:is(#reality,#worlds,#disputes,#past,#ideas,#computing,#temporality,#causality,#emergence,#energyguide) .paths a b{display:block;font:600 13px/1.6 system-ui;color:#855027;margin-bottom:6px;width:auto}
 .boundary42{background:#f6ecda;border-left:3px solid #af793c;padding:16px 20px;margin-block:28px}
 .boundary42 p{margin:5px 0;font-size:17px}
 #demo[data-case] .inputs31 button[aria-pressed=true]{background:#18534a;color:white}
@@ -264,8 +264,8 @@ body .paths.archive-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 #demo[data-case] .entries44{max-height:7em;overflow:auto;font:15px/1.8 system-ui;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 #demo[data-case] .entries44:not(:empty){background:#fffaf0;border-radius:6px;padding:10px;margin-top:10px}
 
-:is(#past,#disputes,#ideas,#computing,#temporality,#causality){scroll-margin-top:75px}
-:is(#past,#disputes,#ideas,#computing,#temporality,#causality) .paths a{border-top:2px solid #a57647}
+:is(#past,#disputes,#ideas,#computing,#temporality,#causality,#emergence,#energyguide){scroll-margin-top:75px}
+:is(#past,#disputes,#ideas,#computing,#temporality,#causality,#emergence,#energyguide) .paths a{border-top:2px solid #a57647}
 .voices45{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(263px,100%),1fr));gap:14px;margin:29px 0}
 .voices45>div,.poll45{background:#f4ebda;padding:clamp(14px,3vw,22px);border-radius:8px}
 .voices45>div+div{background:#e6eeeb}
@@ -287,3 +287,17 @@ body .paths.archive-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 #demo .sheet48 em{color:#915022;font-style:normal;display:block;font-size:13px}
 #demo .sheet48 strong{grid-column:1/-1;border-top:1px solid #bacbc3;padding-top:8px;margin-top:5px}
 #demo .sheet48+button{margin-top:18px}
+.ledger section[id]{scroll-margin-top:90px;margin:32px 0 20px}
+.ledger section small{color:#975128;font:600 15px system-ui}
+.ledger section[id] h2{margin:5px 0 12px}
+.ledger .jumps{display:flex;flex-wrap:wrap;gap:9px}
+.ledger .jumps a{padding:8px 14px;background:#e0eee7;border-radius:5px;font:600 15px system-ui}
+.ledger meter{display:block;width:100%;height:16px;margin-bottom:8px}
+#demo canvas{width:100%;height:auto;display:block;border-radius:8px;background:#103537}
+#demo canvas[data-touch]{cursor:crosshair}
+#demo .inputs31 .run51{background:#15554b;color:white;min-width:72px}
+#demo .answer31{font-variant-numeric:tabular-nums}
+.ledger .chap51{margin-top:16px;font:15px/1.6 system-ui}
+.ledger .chap51 summary{padding:10px 0;cursor:pointer;color:#18534a}
+.ledger .chap51 a{display:grid;grid-template-columns:5em 1fr;padding:9px 0;border-top:1px solid #d7d8cc}
+.ledger .chap51 b{font-variant-numeric:tabular-nums;color:#884a21}
