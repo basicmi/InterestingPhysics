@@ -1,0 +1,16 @@
+[data-odd] .scene svg{max-height:350px}
+.timeline,.transport{display:flex;align-items:center;gap:8px}
+.timeline input{flex:1;min-width:0;accent-color:#1c6658;height:36px}
+.timeline output{font:14px system-ui;font-variant-numeric:tabular-nums;color:#385b52}
+.transport{flex-wrap:wrap}
+.transport :is(button,select){font:15px system-ui;min-height:43px;cursor:pointer;border:1px solid #a2b6a6;padding:6px 12px;border-radius:6px}
+.transport select,.transport button:not(:hover){background:#fffdf5;color:#18544a}
+.transport #play{background:#155748;color:white;min-width:70px}
+[data-odd] .inputs31{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:0 20px}
+[data-odd] .answer31{font-variant-numeric:tabular-nums;min-height:3.6em}
+[data-odd] .inputs31 input{height:38px}
+@media(max-width:520px){
+ .transport{gap:5px}.transport :is(button,select){padding:5px 8px;font-size:14px}
+ .transport #play{min-width:57px}
+}
+[data-odd] .answer31{white-space:pre-line}
