@@ -360,6 +360,7 @@
   ["时间的本质", [["01", "tempo-echo.html", "自旋回波 · 已经消失的信号，怎么会自己回来？"], ["02", "tempo-heat.html", "熵与涨落 · 两块金属贴在一起，热量怎么知道该往哪边走？"], ["03", "tempo-record.html", "记录与记忆 · 为什么相机里只有昨天的照片？"], ["04", "tempo-dawn.html", "宇宙初态 · 早期宇宙那么热，为什么还说它熵很低？"], ["05", "tempo-train.html", "相对同时性 · 两道闪电，谁有资格说它们同时发生？"], ["06", "tempo-pendulum.html", "量子引力的时间难题 · 只剩一只摆，能给整个宇宙报时吗？"], ["07", "tempo-pair.html", "纠缠与关系时间 · 两只停住的表，怎样显出一段旋律？"]]],
   ["因果、自由意志与宇宙的可预测性", [["01", "cause-halt.html", "拉普拉斯妖与停机问题 · 知道每一步的规则，能预知机器终有一天会停吗？"], ["02", "cause-digits.html", "混沌与信息 · 一台从不掷硬币的机器，能吐出一串硬币结果吗？"], ["03", "cause-guess.html", "量子随机性 · 一串各占一半的零和一，谁能提前猜中？"], ["04", "cause-missing.html", "贝尔检验与漏检 · 两台不会通信的机器，怎样赢下百分之百的贝尔游戏？"], ["05", "cause-late.html", "延迟选择与量子擦除 · 第二天才拿到的名单，能改变昨天的照片吗？"], ["06", "cause-switch.html", "量子开关 · 两道工序，能不能连先后次序也一起干涉？"], ["07", "cause-agency.html", "准备电位与自由意志 · 手指还没动，大脑已经替你决定了吗？"]]],
   ["听讲伴读", [["01", "energy-guide.html", "能量从哪里来？ · 19 个问题"]]],
+  ["真空究竟是什么？", [["01", "vacuum-noise.html", "真空涨落与压缩光 · 把最后一束光挡住，仪器为什么还有读数？"], ["02", "vacuum-fluid.html", "卡西米尔力的方向 · 两块互相吸引的材料，泡进液体就能互相推开吗？"], ["03", "vacuum-lamb.html", "兰姆位移与虚粒子 · 氢原子里差出来的那一点，真是虚粒子撞出来的吗？"], ["04", "vacuum-unruh.html", "昂鲁效应 · 同一片真空，为什么加速的温度计会热？"], ["05", "vacuum-higgs.html", "场的底值与自相互作用 · 找到了希格斯粒子，为什么还要找两颗一起出现？"], ["06", "vacuum-offset.html", "宇宙学常数问题 · 把能量零点往上挪，宇宙会察觉吗？"], ["07", "vacuum-bubble.html", "假真空与成核 · 真空如果只是暂时稳定，怎样才算逃出了谷底？"]]],
   ["宇宙的能量账", [["01", "cosledger-mirror.html", "多普勒效应与做功 · 一面后退的镜子，能从光里拿走多少能量？"], ["02", "cosledger-tower.html", "引力红移与守恒量 · 光爬上高塔变红了，再让它回来呢？"], ["03", "cosledger-pulse.html", "宇宙时间膨胀 · 远方的超新星，为什么谢幕得格外慢？"], ["04", "cosledger-thermometer.html", "微波背景的降温 · 怎样给一百多亿年前的天空量体温？"], ["05", "cosledger-pressure.html", "压强与局部守恒 · 没有活塞，宇宙里的光在对谁做功？"], ["06", "cosledger-curve.html", "空间曲率与标准尺 · 宇宙真是平的，拿什么尺子量过？"], ["07", "cosledger-fate.html", "几何与宇宙命运 · 三座平直的宇宙，会有同一个结局吗？"]]],
   ["涌现：复杂世界怎样从简单规律中产生", [["01", "emerge-temperature.html", "温度与涨落 · 单个分子飞得快，就能说它很热吗？"], ["02", "emerge-flock.html", "群体运动 · 领头鸟休息时，谁带整群鸟转弯？"], ["03", "emerge-ising.html", "伊辛模型与相变 · 一块磁铁烧热了，里面的小磁针都坏了吗？"], ["04", "emerge-cross.html", "渗流与普适性 · 封路和封路口，哪一种更容易让城市瘫痪？"], ["05", "emerge-spots.html", "反应扩散与生命起源 · 一个斑点分成了两个，离生命还有多远？"], ["06", "emerge-memory.html", "联想记忆与意识 · 一张残缺的脸被认出来时，谁在看它？"], ["07", "emerge-glider.html", "元胞自动机与还原论 · 五个亮点都换了位置，飞过去的还是同一个东西吗？"]]],
   ["物理学中最深刻的思想", [["01", "idea-symmetry.html", "对称性 · 把实验推迟到明天，为什么会牵扯到能量守恒？"], ["02", "idea-action.html", "最小作用量 · 光在岸边拐弯之前，怎么知道终点在哪儿？"], ["03", "idea-traffic.html", "涌现 · 车都在往前开，堵车的地方为什么往后跑？"], ["04", "idea-critical.html", "普适性 · 一块磁铁和一瓶流体，怎么会画出同一条曲线？"], ["05", "idea-zoom.html", "重整化 · 每隔一颗磁针就藏起一颗，剩下的还听谁的？"], ["06", "idea-entropy.html", "信息与熵 · 一条偶尔报错的消息，究竟值多少功？"], ["07", "idea-effective.html", "有效理论 · 牛顿没算准水星，为什么还能把飞船送到月球？"]]],
@@ -734,7 +735,7 @@
     if(window.physicsText||loading)return;
     loading=true;
     const script=document.createElement('script');
-    script.src=new URL('search-data.js?v=52',url);
+    script.src=new URL('search-data.js?v=53',url);
     script.onload=()=>{loading=false;filter()};
     script.onerror=()=>{loading=false;hitInfo.textContent='全文索引暂不可用，仍可搜章名'};
     document.head.append(script);
@@ -1127,6 +1128,11 @@
   if(toolbar&&cosledgerRoutes[page]){
     const [dest,title]=cosledgerRoutes[page];
     toolbar.after(node('div','history-back',`<a href="${url}${dest}">宇宙的能量账 · ${title} →</a>`));
+  }
+  const vacuumRoutes={"instrument-strain.html": ["vacuum-noise.html", "把最后一束光挡住，仪器为什么还有读数？"], "odd-vacuum.html": ["vacuum-fluid.html", "两块互相吸引的材料，泡进液体就能互相推开吗？"], "front-field.html": ["vacuum-lamb.html", "氢原子里差出来的那一点，真是虚粒子撞出来的吗？"], "mind-lift.html": ["vacuum-unruh.html", "同一片真空，为什么加速的温度计会热？"], "reality-symmetry.html": ["vacuum-higgs.html", "找到了希格斯粒子，为什么还要找两颗一起出现？"], "cosledger-pressure.html": ["vacuum-offset.html", "把能量零点往上挪，宇宙会察觉吗？"], "math-higgs.html": ["vacuum-bubble.html", "真空如果只是暂时稳定，怎样才算逃出了谷底？"]};
+  if(toolbar&&vacuumRoutes[page]){
+    const [dest,title]=vacuumRoutes[page];
+    toolbar.after(node('div','history-back',`<a href="${url}${dest}">量子真空 · ${title} →</a>`));
   }
   const ideaRoutes={"math-noether.html": ["idea-symmetry.html", "对称性 · 把实验推迟到明天，为什么会牵扯到能量守恒？"], "stories/prism.html": ["idea-action.html", "最小作用量 · 光在岸边拐弯之前，怎么知道终点在哪儿？"], "past-chaos.html": ["idea-traffic.html", "涌现 · 车都在往前开，堵车的地方为什么往后跑？"], "life-magnet.html": ["idea-critical.html", "普适性 · 一块磁铁和一瓶流体，怎么会画出同一条曲线？"], "front-field.html": ["idea-zoom.html", "重整化 · 每隔一颗磁针就藏起一颗，剩下的还听谁的？"], "mind-demon.html": ["idea-entropy.html", "信息与熵 · 一条偶尔报错的消息，究竟值多少功？"], "stories/mercury.html": ["idea-effective.html", "有效理论 · 牛顿没算准水星，为什么还能把飞船送到月球？"], "reality-erase.html": ["idea-entropy.html", "信息与熵 · 一条偶尔报错的消息，究竟值多少功？"], "reality-symmetry.html": ["idea-critical.html", "普适性 · 一块磁铁和一瓶流体，怎么会画出同一条曲线？"], "past-venus.html": ["idea-effective.html", "有效理论 · 牛顿没算准水星，为什么还能把飞船送到月球？"], "patterns.html": ["idea-symmetry.html", "对称性 · 把实验推迟到明天，为什么会牵扯到能量守恒？"], "past-heat.html": ["idea-entropy.html", "信息与熵 · 一条偶尔报错的消息，究竟值多少功？"]};
   if(toolbar&&ideaRoutes[page]){
