@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>量子计算机找到答案后，为什么还会把它弄丢？ · 物理学与计算的边界</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=48"><script defer src="computing.js"></script><script defer src="contents.js?v=48"></script></head>
+<body><header><a href="./">◎　宇宙是怎样被读懂的</a><a href="book.html">全书目录</a></header>
+<main class="equations"><nav><a href="book.html#computing">物理学与计算的边界</a><span>05 / 07</span></nav>
+<article><small>计算的物理学　 /　量子加速</small><h1>量子计算机找到答案后，为什么还会把它弄丢？</h1>
+<p>桌上放着十六只外表相同的盒子，只有一只装着奖品。你手里有一个能识别正确编号的检查器。普通搜索可以从头查到尾，查过的编号做上记号。若有人告诉你量子计算机能同时装下所有编号，为什么它还需要检查好几轮？</p>
+<h2>在什么地方做记号</h2><p>把十六个编号制备成均匀叠加态。每个编号的振幅都是 1/4，测量概率等于振幅绝对值的平方，所以每个编号都只有 1/16 的机会被读出。现在让检查器只把正确编号的振幅变成负数。你若立刻测量，成功率一丝也没有提高。负号消失在平方里。</p>
+<p>1996 年，洛夫·格罗弗提出的算法利用了这个暂时读不出的负号。它会计算所有振幅的平均值，再让每一个振幅绕平均值做一次镜像反射。那个刚被翻到负半轴的编号，会一下跃到比大家都高的位置。这里的平均和反射是量子门实现的整体变换，无需逐项读出振幅。</p>
+<section class="lab31" id="demo" data-case="grover"><small>动手检验　 /　教学模型</small><h3>看一轮搜索的两个半步</h3><p>先看均匀叠加，再只做标记，最后做反射。金色柱代表正确编号，绿色柱代表其余各项。横线表示零振幅。调整轮数，看看错过最高点会怎样。</p>
+
+<svg aria-hidden="true" viewBox="0 0 340 216"></svg><div class="inputs31"></div><div class="answer31" role="status"></div><button class="reset32">实验复位</button></section><h2>亲自算十六只盒子的第一轮</h2><p>标记以后，平均振幅为 (15×¼−¼)/16＝7/32。反射后的正确振幅是 2×7/32＋¼＝11/16。于是成功率从 6.25% 变为约 47.27%。再做两轮，概率已经很接近一。若一直做下去，正确编号的振幅又会变小。</p>
+<p>把所有错误编号合成一个方向，正确编号单独作为另一个方向，整个过程可以画成平面上的旋转。旋转不会在经过目标时自动停下。若共有 N 项且只有一个正确答案，所需的检查器调用次数约为 π√N/4，量级是平方根加速。</p>
+<section class="boundary42"><small>模型边界与追问</small><p>这里比较理想查询次数。把现实中的数据准备好、构造检查器、让量子门可靠运行以及核验测量结果，都要另付成本。若原来的数据已经排好序，经典算法也有更聪明的查法。</p>
+</section>
+<h2>接着读与核对原文</h2><footer><a href="lab-slits.html">双缝干涉</a><a href="https://arxiv.org/abs/quant-ph/9605043">格罗弗 · 量子搜索原文 ↗</a><a href="https://arxiv.org/abs/quant-ph/9711070">佐尔卡 · 格罗弗搜索的最优性 ↗</a></footer></article>
+<nav><a href="book.html#computing">← 本编目录</a><a href="compute-hyper.html">下一篇 · 超计算与停机问题 →</a></nav></main></body></html>

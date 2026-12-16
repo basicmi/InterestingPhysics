@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一公斤物质，最多能做多少次计算？ · 物理学与计算的边界</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=48"><script defer src="computing.js"></script><script defer src="contents.js?v=48"></script></head>
+<body><header><a href="./">◎　宇宙是怎样被读懂的</a><a href="book.html">全书目录</a></header>
+<main class="equations"><nav><a href="book.html#computing">物理学与计算的边界</a><span>03 / 07</span></nav>
+<article><small>计算的物理学　 /　终极计算机模拟器</small><h1>一公斤物质，最多能做多少次计算？</h1>
+<p>把一瓶一升装的水放在桌上。它重约一公斤。要把同样重、同样大的东西改造成一台计算机，你会先问能放下多少晶体管，还是先问一件更奇怪的事，物理定律最多允许瓶子里面发生多少次可以分辨的变化？</p>
+<h2>劳埃德把整公斤都算了进去</h2><p>2000 年，塞思·劳埃德发表了一个关于“终极笔记本电脑”的思想实验。他把尺寸和质量固定在一升、一公斤，先不指定它用硅、光子还是别的物质计算。将整个静能 mc² 作为极端的可用能量预算，按每秒 4E/h 估计，得到约 5.43×10⁵⁰ 次基本操作的量级。</p>
+<p>这个数字有一个容易忽略的前提。日常电脑的绝大部分质量用来维持材料和结构，根本没有任你支配的整份静能。给电脑接一只 100 瓦电源，得到的是每秒能补充多少焦耳。把这 100 瓦直接塞进上面的 E，连单位都不对。</p>
+<section class="lab31" id="demo" data-case="laptop"><small>动手检验　 /　教学模型</small><h3>把速度、通信和热分开算</h3><p>先试一公斤、一升。把可用于演化的能量份额降低几个数量级，再换散热环境。下方可存一份本轮读数，对照调参后的变化。所有极限分开估算。</p>
+
+<svg aria-hidden="true" viewBox="0 0 340 216"></svg><div class="inputs31"></div><div class="answer31" role="status"></div><button class="reset32">实验复位</button></section><h2>把机箱缩小，究竟赚了什么</h2><p>模拟器把机箱近似为球。体积一升时，直径约 12.4 厘米。即使信号能在真空中沿直线穿过去，从一端传到另一端也要约 0.414 纳秒。把体积缩小一千倍，直径缩小十倍，穿越延迟也缩小十倍。可表面积同时只剩百分之一。靠外壳辐射排热时，这笔交易可能赔得很重。</p>
+<p>“信息上界”另用贝肯斯坦界 2πER/(ℏc ln 2)，这里 E 取完整弱自引力系统的总能量近似 mc²，R 为外接球半径。这是一条很宽松的上界。劳埃德另用给定体积和能量下的热态估算可容纳的信息，量级约为 10³¹ 比特。两种估计回答不同的问题，不能把前者当成已经能装进去的内存。</p>
+<h2>为什么模拟器不报一个总算力</h2><p>热这一栏只考虑向温度均匀的环境辐射，净排热为 εσA(T⁴−T₀⁴)。假设没有外部制冷，持续可消耗功率取供电和非负净排热中的较小值。再把它除以 kᵦT ln 2，得到把全部预算用于理想擦除独立随机比特时的速率上限。若环境更热，装置还会从环境吸热。</p>
+<p>每次张量运算会引起多少数据搬运、逻辑状态变化和不可逆擦除，需要具体机器和程序才能回答。给出一个统一的 FLOPS 数字，反而会藏起这三种代价的区别。</p>
+<section class="boundary42"><small>模型边界与追问</small><p>可用能量、总静能、外壳温度与稳态供电在这里是独立的假设。让一公斤静能都参与极高速演化，同时要求它维持室温，并不构成一套自洽的机器设计。模拟器用于比较各条约束，不能同时兑现所有上界。</p>
+</section>
+<h2>接着读与核对原文</h2><footer><a href="compute-speed.html">量子速度极限</a><a href="https://arxiv.org/abs/quant-ph/9908043">劳埃德 · 计算的终极物理极限 ↗</a><a href="https://arxiv.org/abs/quant-ph/0404042">贝肯斯坦 · 信息上界的适用条件 ↗</a><a href="https://www.hyperphysics.phy-astr.gsu.edu/hbase/thermo/stefan.html">净热辐射与斯特藩定律 ↗</a></footer></article>
+<nav><a href="book.html#computing">← 本编目录</a><a href="compute-reverse.html">下一篇 · 可逆计算 →</a></nav></main></body></html>

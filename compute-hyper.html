@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每一步只用上一步一半的时间，能算完无穷步吗？ · 物理学与计算的边界</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=48"><script defer src="computing.js"></script><script defer src="contents.js?v=48"></script></head>
+<body><header><a href="./">◎　宇宙是怎样被读懂的</a><a href="book.html">全书目录</a></header>
+<main class="equations"><nav><a href="book.html#computing">物理学与计算的边界</a><span>06 / 07</span></nav>
+<article><small>计算的物理学　 /　超计算与停机问题</small><h1>每一步只用上一步一半的时间，能算完无穷步吗？</h1>
+<p>请一台机器在第一秒完成第一步，接下来半秒完成第二步，再用四分之一秒完成第三步。把这些时间加起来，永远不会超过两秒。墙上的钟走到第二秒时，你能不能让机器报告一件普通计算机永远也弄不清的事情？</p>
+<h2>给停机问题接一盏灯</h2><p>从一段任意程序和它的输入出发，模拟它的一步，再模拟下一步。灯起初熄灭，一旦程序停机就点亮，并且永不熄灭。若真有一部能按上述日程执行无穷步、又能在第二秒可靠保留并读出极限状态的机器，它仿佛就能判断这段程序会不会停机。</p>
+<p>图灵证明的是，不存在一套普通算法，能对每个程序及输入都在有限步骤内给出正确的停机判断。上面的设想悄悄换掉了“有限步骤”。争论由此从逻辑移到了物理。我们究竟准许这台装置调用哪些资源？</p>
+<section class="lab31" id="demo" data-case="hyper"><small>动手检验　 /　教学模型</small><h3>给加速机器一份有限预算</h3><p>第 n 步的时长为 2 的 1−n 次方秒。假定每一步都要走到可完全区分的量子态，并在这一步内按固定哈密顿量演化。调节步数和可用的平均超额能量。</p>
+
+<svg aria-hidden="true" viewBox="0 0 340 216"></svg><div class="inputs31"></div><div class="answer31" role="status"></div><button class="reset32">实验复位</button></section><h2>收敛的是日程表</h2><p>完成第 n 步后，离两秒还剩的时间恰好等于第 n 步用时。越到后来，要完成一次正交化所需的平均超额能量下限就越高。你给它两倍能量，在这套安排里也只能多挤进一道步骤。若每次还要让信号跨过固定距离，光速又会给出另一条限制。</p>
+<p>换一盏灯，事情更有趣。让灯每一步都翻转，亮、灭、亮、灭。每一个有限时刻的动作都定义得清清楚楚，灯的序列却没有趋近一个值。时间求和成功，不代表所有输出都自动获得了终态。原来的停机灯避免了这种交替，仍得解释装置怎样抵达并读出那个极限。</p>
+<section class="boundary42"><small>模型边界与追问</small><p>经典丘奇–图灵论题讨论有效计算的含义。关于自然界允许怎样的机器，还有额外的物理主张。这一实验只给一种逐步加速方案设置了条件，无法凭它排除一切设想中的超计算模型。</p>
+</section>
+<h2>接着读与核对原文</h2><footer><a href="limits.html">计算与预测的边界</a><a href="https://plato.stanford.edu/entries/church-turing/">斯坦福哲学百科 · 丘奇–图灵论题 ↗</a><a href="https://plato.stanford.edu/entries/spacetime-supertasks/">超任务与时空 ↗</a><a href="https://arxiv.org/abs/quant-ph/9710043">量子演化速度界 ↗</a></footer></article>
+<nav><a href="book.html#computing">← 本编目录</a><a href="compute-self.html">下一篇 · 自指与宇宙模拟 →</a></nav></main></body></html>

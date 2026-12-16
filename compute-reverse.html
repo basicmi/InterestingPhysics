@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把计算倒放，能把热也收回来吗？ · 物理学与计算的边界</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=48"><script defer src="computing.js"></script><script defer src="contents.js?v=48"></script></head>
+<body><header><a href="./">◎　宇宙是怎样被读懂的</a><a href="book.html">全书目录</a></header>
+<main class="equations"><nav><a href="book.html#computing">物理学与计算的边界</a><span>04 / 07</span></nav>
+<article><small>计算的物理学　 /　可逆计算</small><h1>把计算倒放，能把热也收回来吗？</h1>
+<p>在纸上算一道乘法。算完以后，你想把草稿擦干净，只留下题目和答案。有没有办法让铅笔沿原来的轨迹退回去，把每一笔都撤掉，却不把答案一同抹掉？</p>
+<h2>一个与门藏起了什么</h2><p>两个输入都是 1，输出才是 1。若只给你输出 0，原来可能是 00、01 或 10。三条来路挤在同一个出口，单凭出口无法倒推。这叫逻辑不可逆。兰道尔提醒人们，若真把未知的区别从存储器里抹掉，账要在环境中结清。</p>
+<p>给与门添一根工作线 w，保留输入 a 和 b。让工作线变成 w XOR (a AND b)，其中 XOR 表示两位不同时才输出 1。若 w 起初是 0，就得到普通与运算的答案。把同一个门再运行一次，工作线又回到原样。今天常用托福里门来表示这个操作。</p>
+<section class="lab31" id="demo" data-case="reverse"><small>动手检验　 /　教学模型</small><h3>先算，再复制，最后反算</h3><p>输入可以自由切换。工作位和输出位从零开始。逐步走完三个步骤，再试着跳过复制。四根线上的颜色表示当前比特值。</p>
+
+<svg aria-hidden="true" viewBox="0 0 340 216"></svg><div class="inputs31"></div><div class="answer31" role="status"></div><button class="reset32">实验复位</button></section><h2>贝内特的三段旅程</h2><p>1973 年，查尔斯·贝内特说明怎样把一般计算组织成逻辑可逆的过程。先保存足够的信息，使每一步都能后退。到了终点，把经典结果复制到干净的输出区。随后把计算倒着做，让中间用过的工作区恢复初态。这个过程常被叫作反计算。</p>
+<p>代价在哪里？若把每一步历史全保存，空间很快就会耗尽。你可以只在某些地方留检查点，需要时再算一遍。这样省下存储，却增加了步骤。量子算法也常要反计算，清掉仍与答案纠缠的辅助寄存器，免得它们妨碍接下来的干涉。</p>
+<section class="boundary42"><small>模型边界与追问</small><p>逻辑上能倒回去，不保证真实晶体管沿原路无损运行。电阻、漏电、时钟和纠错仍要付费。这里复制的是确定的经典位，对未知量子态直接照搬这个操作，通常会得到纠缠，不能制造两份独立的副本。</p>
+</section>
+<h2>接着读与核对原文</h2><footer><a href="reality-erase.html">一位信息的擦除代价</a><a href="https://www.dna.caltech.edu/courses/cs191/paperscs191/bennett1973.pdf">贝内特 · 计算的逻辑可逆性 ↗</a><a href="https://www.nature.com/articles/nature10872">单比特擦除实验 ↗</a></footer></article>
+<nav><a href="book.html#computing">← 本编目录</a><a href="compute-grover.html">下一篇 · 量子加速 →</a></nav></main></body></html>
