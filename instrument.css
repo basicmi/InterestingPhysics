@@ -1,0 +1,19 @@
+[data-instrument] .screen svg{max-height:365px}
+[data-instrument] .inputs31{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));column-gap:20px}
+[data-instrument] .inputs31 input{height:40px}
+[data-instrument] .lab31 h3{margin:6px 0 12px;font-size:21px}
+[data-instrument] .answer31{font-variant-numeric:tabular-nums}
+.buttons40{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:13px 0 0}
+.buttons40 button{background:#fffdf6;color:#174a43;border-color:#aabeb0;font:15px system-ui;padding:8px 12px;min-height:43px}
+.buttons40 button:hover:not(:disabled),#sample{background:#185449;color:white}
+.buttons40 button:disabled{opacity:.5;cursor:default}
+.book40{margin-top:18px;padding:15px;background:#fffaf0;border:1px solid #dedac8;border-radius:7px}
+#count{margin-left:10px;font-size:13px}
+#records{max-height:226px;overflow:auto;margin:8px 0;font-size:14px}
+#records table{width:100%;border-collapse:collapse;text-align:right;line-height:1.6;font-variant-numeric:tabular-nums}
+#records th{position:sticky;top:0;background:#f4eede;color:#524333;font-weight:600}
+#records td,#records th{padding:6px 4px;border-bottom:1px solid #dddacc}
+#records th:first-child,#records td:first-child{text-align:left}
+#records tbody tr:first-child{color:#904717}
+#compare{font-size:15px;line-height:1.75}
+@media(max-width:500px){.book40{padding:10px}.buttons40 button{padding:7px}.lab31 .buttons40{gap:5px}#records th,#records td{padding:5px 2px}}

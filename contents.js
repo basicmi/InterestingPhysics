@@ -355,7 +355,8 @@
   ["物理学家的错误与失败", [["01", "rethink-shadow.html", "牛顿与光 · 隔着墙听得见琴声，为什么看不见琴？"], ["02", "rethink-water.html", "流动的以太 · 一条算得很准的公式，能证明以太存在吗？"], ["03", "rethink-pairs.html", "爱因斯坦与概率 · 一副预先配好的手套，能解释量子关联吗？"], ["04", "rethink-lambda.html", "宇宙常数 · 把宇宙调到静止，它能一直静止吗？"], ["05", "rethink-pauli.html", "泡利与中微子 · 看不见的粒子，怎样留下两次闪光？"], ["06", "rethink-hawking.html", "霍金的赌约 · 一本棒球百科全书，能偿还黑洞里的信息吗？"]]],
   ["看不见的世界是怎样被发现的", [["01", "observe-grain.html", "原子 · 一滴水里，藏着多高的一座山？"], ["02", "observe-beam.html", "电子 · 玻璃管里的一点绿光，怎么拆开了原子？"], ["03", "observe-foil.html", "原子核 · 一粒反弹是意外，一排数字呢？"], ["04", "observe-sirius.html", "隐形伴星 · 天狼星的脚步为什么时快时慢？"], ["05", "observe-s2.html", "黑洞 · 一颗星拐了个弯，银河系中心藏得住什么？"], ["06", "observe-halo.html", "暗物质 · 星系的边缘为什么没有慢下来？"]]],
   ["十个数量级故事", [["01", "scale-planck.html", "普朗克长度 · 空间也有最小的格子吗？"], ["02", "scale-atom.html", "原子与苹果 · 把苹果放大到地球那么大，原子会有多大？"], ["03", "scale-fall.html", "昆虫落地 · 为什么一只小虫掉下桌沿，常能接着走？"], ["04", "scale-heat.html", "小动物散热 · 同一条毯子，为什么小个子更容易冷？"], ["05", "scale-peak.html", "山的高度 · 为什么地球上没有一百千米高的山？"], ["06", "scale-dense.html", "中子星 · 把太阳塞进一座城市，物质会怎样？"], ["07", "scale-round.html", "行星的形状 · 为什么小行星像土豆，地球却接近球形？"], ["08", "scale-signal.html", "光速与月球 · 和月球上的朋友说话，要等几秒？"], ["09", "scale-sun.html", "恒星点火 · 木星再重一点，就能变成第二个太阳吗？"], ["10", "scale-horizon.html", "可观测宇宙 · 宇宙才约 138 亿岁，为什么能看到更远的地方？"]]],
-  ["物理学中的反直觉世界", [["01", "odd-ice.html", "浮冰 · 为什么湖面先结冰，鱼却能在下面过冬？"], ["02", "odd-freeze.html", "热水结冰 · 热水有时先结冰，究竟是哪一步抢了先？"], ["03", "odd-bike.html", "自行车 · 自行车向右倒，为什么先要把车头转向右边？"], ["04", "odd-flight.html", "倒飞的飞机 · 机翼翻过来，升力也一定翻过来吗？"], ["05", "odd-rope.html", "绳上的波 · 波峰跑过整条绳子，线结为什么留在原地？"], ["06", "odd-reverse.html", "时间箭头 · 把每颗粒子的速度都反过来，时间就会倒流吗？"], ["07", "odd-vacuum.html", "真空的力 · 把空气抽光，两块金属板之间还会有力吗？"], ["08", "odd-twins.html", "全同电子 · 两个电子相遇后，哪一个是刚才那个？"]]]
+  ["物理学中的反直觉世界", [["01", "odd-ice.html", "浮冰 · 为什么湖面先结冰，鱼却能在下面过冬？"], ["02", "odd-freeze.html", "热水结冰 · 热水有时先结冰，究竟是哪一步抢了先？"], ["03", "odd-bike.html", "自行车 · 自行车向右倒，为什么先要把车头转向右边？"], ["04", "odd-flight.html", "倒飞的飞机 · 机翼翻过来，升力也一定翻过来吗？"], ["05", "odd-rope.html", "绳上的波 · 波峰跑过整条绳子，线结为什么留在原地？"], ["06", "odd-reverse.html", "时间箭头 · 把每颗粒子的速度都反过来，时间就会倒流吗？"], ["07", "odd-vacuum.html", "真空的力 · 把空气抽光，两块金属板之间还会有力吗？"], ["08", "odd-twins.html", "全同电子 · 两个电子相遇后，哪一个是刚才那个？"]]],
+  ["物理学史上的伟大仪器", [["01", "instrument-scope.html", "伽利略望远镜 · 一颗光点，多久才绕木星一圈？"], ["02", "instrument-prism.html", "牛顿棱镜 · 光谱里哪一种颜色最难拐弯？"], ["03", "instrument-balance.html", "卡文迪许扭秤 · 一根总也停不准的指针，怎么称地球？"], ["04", "instrument-fringe.html", "迈克耳孙干涉仪 · 一面镜子走了多远，为什么要数明暗？"], ["05", "instrument-cloud.html", "威尔逊云室 · 一条没有箭头的弧线，怎么认出正电子？"], ["06", "instrument-mass.html", "质谱仪 · 氖的原子量为什么不是整数？"], ["07", "instrument-radio.html", "射电望远镜 · 每天早到四分钟的杂音，来自哪里？"], ["08", "instrument-strain.html", "引力波探测器 · 比质子还小的位移，凭什么相信它？"]]]
 ];
   const url = new URL('.', document.currentScript.src);
   const onBook = location.pathname.endsWith('/book.html');
@@ -1089,6 +1090,11 @@
   if(toolbar&&oddRoutes[page]){
     const [dest,title]=oddRoutes[page];
     toolbar.after(node('div','history-back',`<a href="${url}${dest}">反直觉实验 · ${title} →</a>`));
+  }
+  const instrumentRoutes={"stories/jovian.html": ["instrument-scope.html", "伽利略望远镜"], "stories/prism.html": ["instrument-prism.html", "牛顿棱镜"], "stories/earth-mass.html": ["instrument-balance.html", "卡文迪许扭秤"], "stories/ether.html": ["instrument-fringe.html", "迈克耳孙干涉仪"], "math-dirac.html": ["instrument-cloud.html", "威尔逊云室"], "observe-beam.html": ["instrument-mass.html", "质谱仪"], "stories/radio.html": ["instrument-radio.html", "射电望远镜"], "stories/chirp.html": ["instrument-strain.html", "引力波探测器"]};
+  if(toolbar&&instrumentRoutes[page]){
+    const [dest,title]=instrumentRoutes[page];
+    toolbar.after(node('div','history-back',`<a href="${url}${dest}">虚拟实验室 · ${title} →</a>`));
   }
   layout();
 })();

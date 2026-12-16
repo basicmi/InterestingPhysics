@@ -214,12 +214,12 @@ body .paths.archive-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 #equations{scroll-margin:20px;margin:32px 0}
 #equations .eq-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:490px){#equations .eq-list{grid-template-columns:1fr}}
-:is(#life,#trace,section#rethink,#observe,#scales,#odd){scroll-margin:22px;margin:20px 0 32px}
-:is(#life,#trace,section#rethink,#observe,#scales,#odd) .life-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
-:is(#life,#trace,section#rethink,#observe,#scales,#odd) .life-list a{background:#e3ede7;color:#1d5048}
-:is(#life,#trace,section#rethink,#observe,#scales,#odd) .life-list a:hover{background:#f0e7d6}
-@media(max-width:680px){:is(#life,#trace,section#rethink,#observe,#scales,#odd) .life-list{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#life,#trace,section#rethink,#observe,#scales,#odd) .life-list a{padding:12px 6px;gap:5px}}
-@media(max-width:420px){:is(#life,#trace,section#rethink,#observe,#scales,#odd) .life-list b{display:none}}
+:is(#life,#trace,section#rethink,#observe,#scales,#odd,#instruments){scroll-margin:22px;margin:20px 0 32px}
+:is(#life,#trace,section#rethink,#observe,#scales,#odd,#instruments) .life-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+:is(#life,#trace,section#rethink,#observe,#scales,#odd,#instruments) .life-list a{background:#e3ede7;color:#1d5048}
+:is(#life,#trace,section#rethink,#observe,#scales,#odd,#instruments) .life-list a:hover{background:#f0e7d6}
+@media(max-width:680px){:is(#life,#trace,section#rethink,#observe,#scales,#odd,#instruments) .life-list{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#life,#trace,section#rethink,#observe,#scales,#odd,#instruments) .life-list a{padding:12px 6px;gap:5px}}
+@media(max-width:420px){:is(#life,#trace,section#rethink,#observe,#scales,#odd,#instruments) .life-list b{display:none}}
 .equations .note33{margin-top:16px;padding:10px;background:#faf8ee}
 .equations .vote36,.equations .review36{margin:22px 0;padding:16px;border-left:3px solid #b87a3e;background:#f4eddf}
 .vote36 h3{margin:6px 0 12px}
@@ -248,4 +248,4 @@ body .paths.archive-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 #scales .life-list a{padding:12px 6px;gap:5px;font-size:15px}}
 #reader-index .ri-scale{color:#185449;background:#e3ede6;border-radius:5px;font-weight:650;margin:4px 0 9px}
 
-@media(min-width:681px){section#odd .life-list{grid-template-columns:repeat(4,minmax(0,1fr))}#odd .life-list a{padding:12px 6px;gap:5px;font-size:15px}}
+@media(min-width:681px){section:is(#odd,#instruments) .life-list{grid-template-columns:repeat(4,minmax(0,1fr))}:is(#odd,#instruments) .life-list a{padding:12px 6px;gap:5px;font-size:15px}}
