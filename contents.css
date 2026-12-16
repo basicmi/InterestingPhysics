@@ -312,3 +312,18 @@ main .plain-example b{display:block;font-size:.85em;letter-spacing:.08em;color:i
 
 main details.plain-example>summary{display:list-item;list-style:revert;cursor:pointer;font-size:1em;line-height:1.65;font-weight:600;color:inherit}
 main details.plain-example>div{margin-top:.65em;line-height:1.85}
+
+.rp-gloss .rp-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.rp-dialog .rp-tabs button{background:transparent;padding:6px 10px;border-radius:16px;font-size:14px}
+.rp-dialog .rp-tabs [aria-pressed=true]{background:#205047;color:white}
+.rp-key{margin:10px 0;padding:9px 13px;background:#ecefe5;border-radius:6px;font-size:15px}
+.rp-key summary{cursor:pointer;color:#205047}
+.rp-dim{border-left:2px solid #af935d;background:#f3eee2;padding:6px 12px;font-size:14px;line-height:1.7;margin:8px 0}
+.rp-total{color:#566961;font-size:14px}
+.rp-entry{overflow-wrap:anywhere}
+.rp-dialog .rp-entry>.rp-launch{margin-top:12px}
+.rp-gloss input{box-sizing:border-box}
+
+.rp-speed{background:#faf9f2;padding:10px;border-radius:6px}
+.rp-speed input{width:100%;padding:0;border:none;accent-color:#246351}
+.rp-speed output{display:block;color:#205047;font-variant-numeric:tabular-nums}
