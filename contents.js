@@ -513,6 +513,41 @@
 };
   Object.assign(archive,{"stories/ether.html": ["media/archive/Michelson_morley_experiment_1887.webp", "1887 · 迈克耳孙与莫雷的干涉仪", "找出互相垂直的两条光路。旋转整台仪器，原来顺着假想以太风的光路就会转到侧面。", "凯斯西储大学 · 网页版已缩放转码", "美国公有领域", "https://commons.wikimedia.org/wiki/File:Michelson_morley_experiment_1887.jpg"], "stories/afterglow.html": ["media/archive/Holmdel_Horn_Antenna.webp", "2012 年摄 · 霍姆德尔喇叭天线", "开口接收天空信号，另一端连接接收机。要认出宇宙余辉，还得扣掉天线自身和大气的贡献。", "Erik Dunham · 网页版已缩放转码", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Holmdel_Horn_Antenna.jpg"], "stories/chirp.html": ["media/archive/LIGO_Hanford_aerial_05.webp", "2008 · 汉福德引力波观测站", "从建筑群向外追踪两条垂直的长臂。干涉仪比较两条光路的相对长度变化。", "LIGO Laboratory · 网页版已缩放转码", "美国公有领域", "https://commons.wikimedia.org/wiki/File:LIGO_Hanford_aerial_05.jpg"], "math-dirac.html": ["media/archive/PositronDiscovery.webp", "1932 · 正电子的云室径迹", "水平暗带是铅板。比较粒子穿过它前后的弯曲程度，再判断哪一侧是出射方向。", "Carl D. Anderson · 网页版已缩放转码", "美国公有领域", "https://commons.wikimedia.org/wiki/File:PositronDiscovery.jpg"], "math-noether.html": ["media/archive/Noether.webp", "埃米·诺特", "她从引力理论里的守恒问题出发，找到了连续对称性和守恒律之间的联系。", "摄影者不详 · 美国数学协会档案 · 网页版已缩放转码", "公有领域", "https://commons.wikimedia.org/wiki/File:Noether.jpg"], "stories/unification.html": ["media/archive/Apjlab0ec7f3_EHT-image-of-M87-black-hole.webp", "2019 年公布 · M87 星系中心的黑洞", "上图整合观测，下排比较不同日期的重建。亮环来自黑洞周围的辐射，不能把它读成视界本身在发光。", "事件视界望远镜合作组 · 网页版已缩放转码", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Apjlab0ec7f3_EHT-image-of-M87-black-hole.jpg"]});
   const glossary=[
+    ["偏序", "partial order", "只给有根据的对子排先后。甲早于乙、乙早于丙，就知道甲早于丙。若丁和三者都不能比较，仍然是一套完整的偏序关系。"],
+    ["时空体积", "spacetime volume", "同时计算一片区域有多大、延续多久。在平直时空中，同一房间开放两小时，对应的时空体积是开放一小时的两倍。"],
+    ["同时性", "simultaneity", "给相隔两地的事件标上相同的时间。要判断两地是否同时，得先规定用哪个参考系、如何对钟。"],
+    ["块宇宙", "block universe", "把过去、现在和未来都看作四维时空中同样真实的部分的一种哲学立场。相对论本身没有判定只有这种解释可行。"],
+    ["因果关系", "causal relation", "在时空问题里，问从一个事件发出的影响是否来得及抵达另一个事件。能抵达只说明有可能，不能证明前者真的造成了后者。"],
+    ["条件概率", "conditional probability", "先筛出满足条件的那部分记录，再在其中求比例。例如只数乘客而不数车次，分母就变成了人的总数。"],
+    ["统计态", "statistical state", "给出系统各种测量结果如何分布的描述。它能保留许多量之间的关联，比单独报一个温度包含更多信息。"],
+    ["热时间假说", "thermal time hypothesis", "尝试利用系统的统计状态与可测物理量来选定时间演化的理论设想。它还需要解释这种演化何时对应真实钟表。"],
+    ["惠勒–德威特方程", "Wheeler–DeWitt equation", "在一种量子引力方法里，宇宙状态必须满足的约束。式中没有通常放在系统外的钟，怎样读出变化就成了问题。"],
+    ["贝尔测量", "Bell measurement", "把两个量子比特作为一对，区分四种纠缠状态的联合测量。传态时得到的两个普通比特告诉接收方该如何修正。"],
+    ["量子隐形传态", "quantum teleportation", "借助事先共享的纠缠和后来送达的普通消息，在另一处恢复未知量子态。原态没有在发送端保留第二份。"],
+    ["测量基底", "measurement basis", "给量子系统选定一组能分辨的结果。沿 Z 轴问 0 或 1 与沿 X 轴问正或负，是两种不同的问法。"],
+    ["相对相位", "relative phase", "两个概率幅的相位差。把其中一个振幅的符号翻转，两条路径再相遇时，原来的增强就可能变成抵消。"],
+    ["完全混合态", "maximally mixed state", "对单个量子比特，沿任意轴做两结果的投影测量都各占一半。只检查一个方向不足以确认这种状态。"],
+    ["虫洞", "wormhole", "某些引力方程解中连接两个区域的几何结构。方程允许这样的几何，与现实中能否穿行是两个问题。"],
+    ["热化", "thermalization", "系统经历相互作用后，局部的测量统计逐渐接近热平衡时的样子，即使整体仍保留初态的某些信息。"],
+    ["掩码", "mask", "在这里是给密码加上的随机数。单看一张卡，无法区分哪部分来自密码，哪部分来自随机数。"],
+    ["取余", "modulo", "除法中只保留余数。绕有 11 格的圆走 13 步和走 2 步会到同一格，记作 13 mod 11＝2。"],
+    ["电偶极矩", "electric dipole moment · EDM", "描述正负电荷分布偏离的大小和方向。等量异号的两点电荷，电荷量的大小乘间距就是偶极矩的大小。"],
+    ["CP 破坏", "CP violation", "把粒子换成反粒子，再把空间方向翻转，若实验规律仍有差别，就出现了 CP 破坏。"],
+    ["强 CP 问题", "strong CP problem", "强作用理论允许一项使镜像加粒子替换后结果不同的效应，实验却把它限制得极小。原因尚未确定。"],
+    ["超对称", "supersymmetry · SUSY", "尝试把费米子和玻色子联系起来的对称性。常见模型预言新的伙伴粒子，三条曲线靠近本身无法证实它们存在。"],
+    ["超荷", "hypercharge", "在电弱理论里，描述粒子如何参与其中一种相互作用的量子数。它与弱同位旋的一个分量共同决定电荷。"],
+    ["一圈近似", "one-loop approximation", "在最简单的计算上加入带一个闭合回路的量子修正。若要求更高精度，往往还需算更多层修正。"],
+    ["逆耦合", "inverse coupling", "把作用强度参数取倒数。强度从 0.05 增到 0.1，图上的逆耦合便从 20 降到 10。"],
+    ["结合能", "binding energy", "把结合在一起的系统拆成彼此远离的部分至少要提供的能量。氢原子里要把电子从原子核旁带到远方。"],
+    ["精细结构", "fine structure", "用更高分辨率看，原来的一条谱线可能分成很近的几条。与电子的相对论效应和自旋有关的这类细分称为精细结构。"],
+    ["参数不可辨识", "parameter non-identifiability", "同一组观测允许不同参数给出相同预言。原样重复实验未必有效，换一个能让预言分开的条件才有帮助。"],
+    ["选择效应", "selection effect", "进入样本的机会不同，样本比例会随之改变。随机选一位乘客，满座列车比空车更容易被选中。"],
+    ["测度问题", "measure problem", "当一类模型给出无限多种情形，想比较它们的比例就得先规定如何计数和加权。不同办法可能得出不同答案。"],
+    ["光谱仪", "spectrograph", "把收到的光按波长分开并记录各处强弱的仪器，能量出照片上难以分辨的谱线和吸收边界。"],
+    ["热浴", "heat bath", "大到能吸收或释放一小笔热量而温度几乎不变的环境。例如实验中包围微小样品的大水槽。"],
+    ["纳焦耳", "nanojoule", "十亿分之一焦耳。一万亿次操作若每次耗能一仄焦，总计就是一纳焦耳。", "单位", "M L² T⁻²", "nJ"],
+    ["微电子伏每光速平方", "microelectronvolt divided by c squared", "把百万分之一电子伏的能量除以光速平方，得到一个很小的质量单位。轴子搜寻常用它标记质量。", "单位", "M", "μeV/c²"],
+
     ["椭圆", "Ellipse", "到两个焦点的距离之和固定的平面曲线。行星轨道近似椭圆，太阳在其中一个焦点。"],
     ["轨道", "Orbit", "天体相对选定参考系运动时画出的路径。"],
     ["木卫一", "Io", "木星的四颗伽利略卫星中最靠近木星的一颗。进出木星阴影的时刻可用于研究光的传播。"],
@@ -1248,7 +1283,7 @@
   }
 
   const dimensions={
-    '热力学熵':'M L² T⁻² Θ⁻¹','角速度':'T⁻¹','引力势':'L² T⁻²','转矩':'M L² T⁻²','立体角':'1','质量':'M','时间':'T','长度':'L','面积':'L²','体积':'L³','温度':'Θ','温升':'Θ','电流':'I',
+    '热力学熵':'M L² T⁻² Θ⁻¹','角速度':'T⁻¹','电偶极矩':'I T L','结合能':'M L² T⁻²','引力势':'L² T⁻²','转矩':'M L² T⁻²','立体角':'1','质量':'M','时间':'T','长度':'L','面积':'L²','体积':'L³','温度':'Θ','温升':'Θ','电流':'I',
     '光速':'L T⁻¹','速度':'L T⁻¹','加速度':'L T⁻²','频率':'T⁻¹','周期':'T','波长':'L','焦距':'L','物距':'L','光程':'L','光年':'L','秒差距':'L','普朗克长度':'L','施瓦西半径':'L',
     '力':'M L T⁻²','重量':'M L T⁻²','动量':'M L T⁻¹','角动量':'M L² T⁻¹','普朗克常数':'M L² T⁻¹','作用量':'M L² T⁻¹',
     '密度':'M L⁻³','功率':'M L² T⁻³','引力常数':'L³ M⁻¹ T⁻²','哈勃常数':'T⁻¹','扩散系数':'L² T⁻¹',
@@ -1463,7 +1498,7 @@
     if(window.physicsText||loading)return;
     loading=true;
     const script=document.createElement('script');
-    script.src=new URL('search-data.js?v=57',url);
+    script.src=new URL('search-data.js?v=58',url);
     script.onload=()=>{loading=false;filter()};
     script.onerror=()=>{loading=false;hitInfo.textContent='全文索引暂不可用，仍可搜章名'};
     document.head.append(script);

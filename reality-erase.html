@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>把一个比特清零，热去了哪里？ · 现实的底层结构</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=57"><script defer src="deep.js"></script><script defer src="contents.js?v=57"></script></head>
+<title>把一个比特清零，热去了哪里？ · 现实的底层结构</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=57"><script defer src="deep.js?v=58"></script><script defer src="contents.js?v=58"></script></head>
 <body><header><a href="./">◎　宇宙是怎样被读懂的</a><a href="book.html">全书目录</a></header>
 <main class="equations"><nav><a href="book.html#reality">现实的底层结构</a><span>10 / 13</span></nav>
 <article><small>现实的底层结构　 /　宇宙与信息 · 信息的代价</small><h1>把一个比特清零，热去了哪里？</h1>
@@ -9,8 +9,8 @@
 <h2>麦克斯韦的妖也要清理桌面</h2><p>设想一只小妖守着气体两侧的小门，看准分子速度，挑时机开门，让快分子往一边聚。它仿佛能从温度均匀的气体里白得一份温差。如果它每次判断都记一笔，账本迟早会满。为了周而复始地工作，它得把账本恢复到能重新使用的状态。</p>
 <p>1961 年，在 IBM 工作的兰道尔把注意力放到一种很具体的操作上。把 0 变成 1，同时把 1 变成 0，知道输出就能反推输入。把两者都送到 0，单看输出便恢复不了原来的区别。若存储器本身的熵减少了，环境必须接下相应的熵。</p>
 <h2>把一位存储器放大到显微镜下</h2><p>2012 年，贝吕等人用激光给液体中的微粒造出两口势阱。小球在左边算 0，在右边算 1。实验者降低中间的壁垒，把势能面向一侧倾斜，再恢复原来的形状。重复许多次，沿着轨迹统计放出的热。操作越慢，平均耗散越能逼近理论下限。</p>
-<section class="lab31" id="demo" data-case="erase"><small>动手检验　 /　教学模型</small><h3>同样清零一万亿次，需要多少热？</h3><p>初态两种状态能量相同，假设每次输入独立，已知概率分布，没有可利用的旁信息。改变温度和 1 出现的概率，比较理想可逆极限。</p>
-<svg aria-hidden="true" viewBox="0 0 340 190"></svg><div class="inputs31"></div><div class="answer31" role="status"></div><button class="reset32">恢复初始值</button></section><p>当 0 和 1 各占一半，每次擦除至少平均向温度为 T 的热浴排出 kᵦT ln 2 的热。若一开始就知道每一位必定是 1，只要统一翻转，便能全部归零。终点相同，丢失的信息量却不同。实际芯片给电容充放电、搬运数据、维持时钟，还要付出远多于这个下限的能量。</p>
+<section class="lab31" id="demo" data-case="erase"><small>动手检验　 /　教学模型</small><h3>同样清零一万亿次，需要多少热？</h3><p>先在 300 K 下把输入为 1 的概率从 50% 拖到 100%。两次操作结束后，屏幕都只剩 0。哪次只要把每一位翻个面就够了？再把概率调回 50%，将温度减半，看下限怎样变。</p><p>这里假定两个存储状态能量相同，各次输入相互独立。你知道 1 出现的概率，手里却没有记录每一位原值的副本。图上画的是操作做得足够缓慢、额外损耗可以忽略时的平均下限。</p>
+<svg aria-hidden="true" viewBox="0 0 340 190"></svg><div class="inputs31"></div><div class="answer31" role="status"></div><button class="reset32">恢复初始值</button></section><p>拿四个同样常见的两位输入 00、01、10、11 来试。把它们都改成 00，做完以后已分不清原来是哪一种。四选一需要两个是非问题才能问清，所以共丢掉两比特信息。若事先知道每次送来的都是 11，统一翻转两位就行，根本没有四选一的悬念。</p><p>每擦掉一比特这样的未知信息，环境平均至少收到 kᵦT ln 2 的热。kᵦ 是玻尔兹曼常数，T 用开尔文表示，ln 2 约为 0.693。室温取 300 K，乘起来约为 2.87×10⁻²¹ 焦耳。做一万亿次也才约 2.87 纳焦耳。</p><p>为什么电脑还要装风扇？这个数只管在理想条件下丢掉信息的代价。芯片还要在规定时间内给电容充放电、驱动时钟、把数据送到别处。哪怕一条指令没有抹掉任何有用的信息，这些过程也会发热。</p>
 <h2>从比特能推到整个宇宙吗</h2><p>惠勒用 It from Bit 这个短语提出一种激进的设想。物理对象的意义能否追溯到一系列可以记录的“是或否”？小球实验给这句话加了一道很好的检查题。若你说一条信息消失了，先指出保存它的物理系统，再看它与什么环境交换了热。</p>
 <section class="boundary42"><small>证据边界　 /　实验事实与哲学猜想</small><p>擦除的热力学代价可以测量。由此可以说，信息的存储和处理受物理规律约束。若再主张物理世界本身由比特生成，还需要说明空间、粒子和相互作用怎样从这些回答中出现。</p>
 </section>

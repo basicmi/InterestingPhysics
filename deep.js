@@ -25,14 +25,37 @@
     bridge:['扣住消息','送达并纠正'],
     landscape:['隐藏观测','揭开第四次观测']
   }[key];
-  let active=false;
+  let active=false, axis='Z', forecast=null;
+  const axisButtons=[];
+  if(key==='bridge'){
+    const row=document.createElement('div');
+    row.setAttribute('role','group');
+    row.setAttribute('aria-label','测量基底');
+    for(const name of ['Z','X']){
+      const btn=document.createElement('button');
+      btn.type='button';btn.textContent='沿 '+name+' 轴测';
+      btn.onclick=()=>{axis=name;draw()};
+      row.append(btn);axisButtons.push(btn);
+    }
+    const examples=document.createElement('div');
+    for(const angle of [60,300]){
+      const btn=document.createElement('button');
+      btn.type='button';btn.textContent='输入 '+angle+'°';
+      btn.onclick=()=>{sliders[0].value=angle;draw()};
+      examples.append(btn);
+    }
+    inputs.append(examples,row);
+  }
   const buttons=[];
   if(toggleNames){
     const row=document.createElement('div');
     toggleNames.forEach((name,i)=>{
       const btn=document.createElement('button');
       btn.textContent=name;
-      btn.onclick=()=>{active=!!i;draw()};
+      btn.onclick=()=>{
+        if(key==='landscape'&&i===1&&forecast===null)forecast=Number(sliders[0].value);
+        active=!!i;draw();
+      };
       row.append(btn);
       buttons.push(btn);
     });
@@ -77,15 +100,19 @@
       const q=energy*H(b/100);
       msg=`每位减少 ${H(b/100).toFixed(3)} 比特的信息熵。每次平均至少排热 ${q.toFixed(3)} zJ，一万亿次共 ${q.toFixed(3)} 纳焦耳。`;
     }else if(key==='bridge'){
-      const initial=(1+Math.cos(a*Math.PI/180))/2;
+      axisButtons.forEach((btn,i)=>btn.setAttribute('aria-pressed',axis===(i?'X':'Z')));
+      const first=axis==='Z'?'0':'＋',second=axis==='Z'?'1':'−';
+      const initial=(1+Math.cos((a-(axis==='X'?90:0))*Math.PI/180))/2;
       const p=active?initial:.5;
       [initial,p].forEach((v,i)=>{
         const y=36+i*79;
-        g+=label(18,y,(i?'乙接收':'甲输入')+'　0 占 '+(v*100).toFixed(1)+'%')
+        g+=label(18,y,(i?'乙接收':'甲输入')+'　'+first+' 占 '+(v*100).toFixed(1)+'%')
           +bar(18,y+14,304*v,gold)+bar(18+304*v,y+14,304*(1-v),green);
       });
-      g+=label(18,175,'金色 · 0',gold)+label(210,175,'绿色 · 1',green);
-      msg=active?'纠正后，乙测到 0 的概率为 '+(100*p).toFixed(1)+'%。只检查一个基底还不能验证完整量子态，试比较 60° 和 300°。':'乙测到 0 和 1 的概率各为 50%。甲改变输入角度，乙的统计仍然不变。';
+      g+=label(18,175,'金色 · '+first,gold)+label(210,175,'绿色 · '+second,green);
+      msg=active?'纠正后，乙沿 '+axis+' 轴测得「'+first+'」的概率为 '+(100*p).toFixed(1)+'%。'+
+        (axis==='Z'?'切换 60° 和 300°，两次都是 75%。再沿 X 轴试试。':'60° 和 300° 的「＋」概率分别约为 93.3% 和 6.7%。换个方向就能看出差别。'):
+        '消息未到。乙沿 '+axis+' 轴测，两种结果仍各占 50%。甲改变输入角度，乙的统计不会跟着改变。';
     }else if(key==='alpha'){
       [2,4].forEach((power,i)=>{
         const y=33+i*72,c=i?green:gold;
@@ -100,16 +127,23 @@
       g+=path(pts,green)+line(197,Y(9),277,Y(next),gold,'5 4');
       pts.forEach(([x,y],i)=>{g+=dot(x,y,i===3?green:white)+label(x-4,177,i+1)});
       g+=dot(277,Y(next));
-      if(active)g+=line(303,Y(18),303,Y(20),white)+dot(303,Y(19),white)+label(249,23,'19 ± 1');
-      msg='第四次预言为 '+next.toFixed(2)+'。'+(active?
-        (Math.abs(next-19)<=1?'落在模拟观测 19 ± 1 的区间内。':'落在模拟观测 19 ± 1 的区间外。')+'白点横向错开以便对照。揭晓后再改参数属于拟合，仍需新数据检验。':'前三次都得到 1、4、9。记下这个预言，再揭开观测。');
+      if(active)g+=line(303,Y(18),303,Y(20),white)+dot(303,Y(19),gold)+label(249,23,'19 ± 1');
+      if(forecast===null){
+        msg='第四次预言为 '+next.toFixed(2)+'。揭晓时会保留这次选择，再调滑块也不会覆盖它。';
+      }else{
+        const saved=16+6*forecast;
+        msg='首次预言　λ＝'+forecast+'，结果 '+saved.toFixed(2)+'。'+
+          (active?'模拟观测为 19 ± 1，首次预言在区间'+(Math.abs(saved-19)<=1?'内':'外')+'。':'观测暂时隐藏。')+
+          '当前试算为 '+next.toFixed(2)+'，用当前参数预言第五次是 '+(25+24*a).toFixed(2)+'。';
+        g+=dot(277,Y(saved),white)+label(12,48,'白点 · 首次预言',white);
+      }
     }
     graph.innerHTML=g;
     status.textContent=msg;
   }
   inputs.addEventListener('input',draw);
   lab.querySelector('.reset32').onclick=()=>{
-    sliders.forEach((el,i)=>el.value=params[i][4]);active=false;draw();
+    sliders.forEach((el,i)=>el.value=params[i][4]);active=false;axis="Z";forecast=null;draw();
   };
   draw();
 })();

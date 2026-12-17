@@ -96,7 +96,19 @@
         g+=label(x-6,155,j,possible.includes(j)?gold:'#91a8a7');
         if(possible.includes(j))g+=dot(x,124);
       }
-      msg=possible.length===1?'唯一相容的密码是 '+possible[0]+'。试试保留另外两张。':'11 种密码都成立。还需要至少两张有效卡片才能恢复密码。';
+      if(possible.length===1){
+        const [i,j]=kept.flatMap((on,index)=>on?[index]:[]);
+        const delta=(shares[j]-shares[i]+11)%11;
+        const step=i+1, gap=j-i;
+        // 6 is the multiplicative inverse of 2 modulo 11.
+        const r=gap===1?delta:delta*6%11;
+        const undo=gap===1?'相邻两张相差一步。':
+          '中间隔了一张，两步合计走 '+delta+' 格。'+(delta%2?'绕回一圈，加上 11 再除以 2。':'直接除以 2。');
+        msg='用卡 '+(i+1)+' 和卡 '+(j+1)+'。从 '+shares[i]+' 到 '+shares[j]+'，往前数 '+delta+' 格。'+
+          undo+'每步走 '+r+' 格。从 '+shares[i]+' 往回退 '+step+' × '+r+' 格，得到密码 '+possible[0]+'。';
+      }else{
+        msg='11 种密码都成立。还需要至少两张有效卡片才能恢复密码。';
+      }
     }else if(key==='meet'){
       const start=Math.log10(91.2),cut=susy?a:18;
       const coeff=[4.1,-19/6,-7],alt=[6.6,1,-3],init=[59,29.6,8.5],colors=[gold,green,'#dfb7fc'];

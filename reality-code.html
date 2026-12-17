@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>撕掉一角，里面的消息还在吗？ · 现实的底层结构</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=57"><script defer src="reality.js"></script><script defer src="contents.js?v=57"></script></head>
+<title>撕掉一角，里面的消息还在吗？ · 现实的底层结构</title><link rel="stylesheet" href="archive.css"><link rel="stylesheet" href="contents.css?v=57"><script defer src="reality.js?v=58"></script><script defer src="contents.js?v=58"></script></head>
 <body><header><a href="./">◎　宇宙是怎样被读懂的</a><a href="book.html">全书目录</a></header>
 <main class="equations"><nav><a href="book.html#reality">现实的底层结构</a><span>03 / 13</span></nav>
 <article><small>现实的底层结构　 /　宇宙与信息</small><h1>撕掉一角，里面的消息还在吗？</h1>
@@ -7,8 +7,8 @@
 <details class="plain-example"><summary>拿两份怎么消掉随机数？</summary><div>假设密码是 3，随机数是 2，头两张写 5 和 7。两倍的 5 减 7 得 3。超出范围时按 11 取余。</div></details>
 
 <h2>把消息写在关系里</h2><p>假设密码 s 是 0 到 10 的整数。随机抽一个同样范围的数 r，把 s＋r、s＋2r、s＋3r 分给三个人。发出去之前，每个数都只保留除以 11 的余数。第一位收到 6，可能是 2 加 4，也可能是 10 加 7 再绕过 11。只要 r 均匀随机，每个密码都说得通。</p>
-<p>若第一位和第二位碰头，就拿第一张的两倍减去第二张。随机数恰好被消掉。可要是第一张不见了，第二位和第三位还有办法吗？</p>
-<section class="lab31" id="demo" data-case="code"><small>动手检验　 /　教学模型</small><h3>亲手擦掉两张卡片</h3><p>点卡片切换保留或擦除，再换一组密文。下方逐一检查哪些密码仍和手里的卡片相容。每轮独立抽取密码与掩码。</p>
+<p>如果第一张丢了，只剩第二张的 9 和第三张的 2，你会从哪儿下手？把数字排成一圈，走到 10 再走一步就回到 0。从 9 走到 2，依次经过 10、0、1、2，恰好四步。相邻两张卡只差一份随机数，所以 r 是 4。</p><p>第二张已经往前走了两次，每次四步。从 9 往回退八步，起点是 1。拿这个答案检查一下，三张卡依次该是 5、9、2。要是你手里只有一张 9，连每步走多远都不知道，十一个起点就又全有可能了。</p>
+<section class="lab31" id="demo" data-case="code"><small>动手检验　 /　教学模型</small><h3>亲手擦掉两张卡片</h3><p>先点掉第一张卡，照着下面的算式倒推一次。再点掉一张，看看有多少个密码还说得通。重新发牌后数字会变，规则不变。所有加减都在 0 到 10 组成的圆圈上进行。</p>
 <svg aria-hidden="true" viewBox="0 0 340 190"></svg><div class="inputs31"></div><div class="answer31" role="status"></div><button class="reset32">恢复初始值</button></section><h2>黑洞外的人碰到相似的麻烦</h2><p>在全息对偶的某些模型里，空间深处一个局部操作，可以用边界上不同区域的操作来表示。今天你用左边大半圈边界重建它，明天别人用右边大半圈也能办到。看上去，同一个量子态似乎被复制了两次。可未知量子态不能被完美复制。</p>
 <p>留意两片“大半圈”重叠的地方。两种读法要用到共同的资源。2015 年，研究者用量子纠错的语言解释这种冗余，并构造了由许多小张量拼接成的 HaPPY 玩具模型。内部自由度被编码进边界的整体关联。损失一部分边界，某些内部操作依然可以恢复。损失扩大，能够恢复的内部区域也会改变。</p>
 <section class="boundary42"><small>证据边界　 /　研究假说</small><p>手里的卡片是经典秘密分享，读卡不会破坏量子相位。真正的量子纠错还要保住叠加态及其与外界的纠缠。模型展示了几何和信息保护怎样同时出现。要把它变成对真实时空的解释，还得说明这套编码为什么会遵守引力的动力学方程。</p>
