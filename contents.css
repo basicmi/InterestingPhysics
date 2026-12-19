@@ -195,6 +195,28 @@ html.rd-dark{background:#12201f}
 .rd-dark body.rd-paper .rp-plate img,.rd-dark body.rd-paper .chapter-bench svg,.rd-dark .rp-dialog img,.rd-dark .hearings img{filter:invert(1) hue-rotate(180deg)}
 body.rd-paper details:not(.chapter-bench details,.lab details,.story-lab details){background:var(--bg);color:var(--ink)}
 body.rd-paper details.rd-fold{padding:0;border-left:0}
+.cycle-list{margin:12px 0 18px;padding-left:1.3em}
+.cycle-list li{margin:0.45em 0}
+.cycle-list b{margin-right:0.4em}
+.cycle-home{padding:22px 0 8px;border-bottom:1px solid var(--line)}
+.cycle-home h2{margin:0 0 12px;font-size:clamp(22px,2vw,30px)}
+.cycle-home .cycle-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:0;list-style:none}
+.cycle-home .cycle-list li{margin:0;padding:10px 10px 12px;border-top:3px solid #487c70;background:#eef3ea;font-size:14px;line-height:1.45}
+.cycle-home .cycle-list b{display:block;margin:0 0 4px}
+.cycle-home p{margin:10px 0 0}
+.cycle-step{display:inline-block;margin:0 0.35em;padding:0 0.45em;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--accent);letter-spacing:0.04em}
+.side-read{margin:22px 0}
+.side-read h3{margin:0 0 6px;font-size:22px}
+.cycle-strip{display:block;margin:14px 0 22px;padding:12px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cycle-strip .cycle-scale{margin:0 0 8px;font-size:13px;letter-spacing:0.08em;color:var(--muted)}
+.cycle-strip ol{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}
+.cycle-strip li{padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted)}
+.cycle-strip li[aria-current="step"]{background:#184e46;border-color:#184e46;color:#fff9e8}
+.cycle-strip p{margin:0;font-size:15px;line-height:1.7}
+.cycle-strip a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#reader-index .ri-method{display:block;margin:0 16px 8px;font-size:14px;color:#24564f}
+@media(max-width:900px){.cycle-home .cycle-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.cycle-strip ol{gap:6px}.cycle-strip li{font-size:13px}.cycle-home .cycle-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body[data-math] .formula{font-family:Cambria Math,"STIX Two Math",Georgia,serif;font-weight:500;overflow-wrap:anywhere;font-variant-numeric:lining-nums}
 body[data-math] .rd-steps{margin:0 0 20px;border-block:1px solid #b9c9bc;padding:10px 2px;color:#234741;overflow-wrap:anywhere}
 body[data-math] .rd-steps summary{cursor:pointer;font:600 15px/1.7 system-ui;color:#18594f}
