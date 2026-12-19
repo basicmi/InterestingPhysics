@@ -195,6 +195,10 @@ html.rd-dark{background:#12201f}
 .rd-dark body.rd-paper .rp-plate img,.rd-dark body.rd-paper .chapter-bench svg,.rd-dark .rp-dialog img,.rd-dark .hearings img{filter:invert(1) hue-rotate(180deg)}
 body.rd-paper details:not(.chapter-bench details,.lab details,.story-lab details){background:var(--bg);color:var(--ink)}
 body.rd-paper details.rd-fold{padding:0;border-left:0}
+.read-first{margin:1.1em 0 1.4em;padding:.85em 1em 1em;border:1px solid var(--line);border-radius:8px;background:#f4f7f1}
+.read-first h2{margin:0 0 .45em;font-size:1.15em}
+.read-first p{margin:.4em 0;line-height:1.75}
+.read-first b{color:var(--accent)}
 .cycle-list{margin:12px 0 18px;padding-left:1.3em}
 .cycle-list li{margin:0.45em 0}
 .cycle-list b{margin-right:0.4em}
